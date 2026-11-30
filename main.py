@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 import uvicorn
@@ -133,6 +133,10 @@ PAGE_ROUTES = {
     "/portal/institutional": "portal-institutional.html",
     "/admin": "admin.html",
     "/admin.html": "admin.html",
+    "/app": "app.html",
+    "/app.html": "app.html",
+    "/mobile": "app.html",
+    "/mobile.html": "app.html",
     # Legacy alias mappings to upgraded institutional pages
     "/blog": "research.html",
     "/blog.html": "research.html",
@@ -151,12 +155,37 @@ PAGE_ROUTES = {
 }
 
 
+@app.get("/manifest.json")
+async def serve_pwa_manifest():
+    target = (BASE_DIR / "manifest.json").resolve()
+    if target.exists():
+        return FileResponse(str(target), media_type="application/manifest+json")
+    raise HTTPException(status_code=404, detail="Manifest not found.")
+
+
+@app.get("/sw.js")
+async def serve_service_worker():
+    target = (BASE_DIR / "sw.js").resolve()
+    if target.exists():
+        return FileResponse(str(target), media_type="application/javascript")
+    raise HTTPException(status_code=404, detail="Service worker not found.")
+
+
 @app.get("/{full_path:path}")
-async def serve_spa_or_page(full_path: str):
-    """Serves mapped institutional HTML pages safely with 404 fallback."""
+async def serve_spa_or_page(full_path: str, request: Request):
+    """Serves mapped institutional HTML pages safely with automatic Android/iOS Mobile App routing."""
     clean = "/" + (full_path or "").strip("/")
     if clean.startswith("/instrument/"):
         clean = "/instrument"
+
+    # Route Android & iOS Phone browsers directly to the dedicated Mobile App unless ?desktop=1 is set
+    ua = (request.headers.get("user-agent") or "").lower()
+    is_phone_ua = ("iphone" in ua or "ipod" in ua or ("android" in ua and "mobile" in ua)) and "ipad" not in ua
+    if is_phone_ua and clean in ("/", "/index.html") and request.query_params.get("desktop") != "1":
+        app_target = (BASE_DIR / "app.html").resolve()
+        if app_target.exists():
+            return FileResponse(str(app_target), media_type="text/html; charset=utf-8")
+
     if clean in PAGE_ROUTES:
         target = (BASE_DIR / PAGE_ROUTES[clean]).resolve()
         if target.exists() and target.is_file():

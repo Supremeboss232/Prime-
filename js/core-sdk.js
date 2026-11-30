@@ -255,6 +255,22 @@
     return `<svg width="68" height="22" viewBox="0 0 68 22" fill="none" aria-hidden="true"><polyline points="${pts.join(" ")}" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
 
+  async function logout(redirect = false) {
+    try {
+      await api("/api/v1/auth/logout", { method: "POST", authRedirect: false });
+    } catch (_) {}
+    clearSession();
+    if (redirect) window.location.href = "/login";
+  }
+
+  function setUser(userObj) {
+    setSession(getToken(), userObj);
+  }
+
+  function apiFetch(url, opts = {}) {
+    return api(url, Object.assign({ authRedirect: false }, opts));
+  }
+
   window.StockerSDK = {
     esc,
     fmtNum,
@@ -264,12 +280,16 @@
     getCachedUser,
     getUserHomeRoute,
     setSession,
+    setUser,
     clearSession,
+    logout,
     toast,
     api,
+    apiFetch,
     applyBrand,
     matchesAssetClass,
     matchesNewsTag,
     buildSparklineSvg,
   };
+  window.PrimeSDK = window.StockerSDK;
 })();

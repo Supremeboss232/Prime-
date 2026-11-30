@@ -1305,8 +1305,45 @@
       .join("");
   }
 
+  function initMobileAppRoutingAndButton() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("desktop") === "1") {
+      try {
+        sessionStorage.setItem("prime_force_desktop", "1");
+      } catch (_e) {}
+    }
+    const forceDesktop = (() => {
+      try {
+        return sessionStorage.getItem("prime_force_desktop") === "1";
+      } catch (_e) {
+        return false;
+      }
+    })();
+
+    const ua = (navigator.userAgent || "").toLowerCase();
+    const isPhoneScreen = window.innerWidth > 0 && window.innerWidth < 768;
+    const isPhoneUa = ("iphone" in window || /iphone|ipod|android.*mobile/.test(ua)) && !/ipad/.test(ua);
+
+    if ((isPhoneScreen || isPhoneUa) && !forceDesktop && window.location.pathname !== "/app") {
+      window.location.replace("/app");
+      return;
+    }
+
+    // Add "Mobile App" button into iPad/Laptop navbar action group
+    const navActionGroup = document.querySelector("#navbarCollapse .d-flex.align-items-center.gap-2");
+    if (navActionGroup && !navActionGroup.querySelector('a[href="/app"]')) {
+      const appLink = document.createElement("a");
+      appLink.href = "/app";
+      appLink.className = "btn btn-dark rounded-pill py-2 px-3";
+      appLink.style.fontSize = "13px";
+      appLink.innerHTML = '<i class="fas fa-mobile-alt text-primary me-1"></i>Mobile App';
+      navActionGroup.insertBefore(appLink, navActionGroup.firstChild);
+    }
+  }
+
   /* ── Boot Public Lifecycle ──────────────────────────────────────────────── */
   document.addEventListener("DOMContentLoaded", () => {
+    initMobileAppRoutingAndButton();
     initNavigation();
     initPublicOverlappingModalsAndDock();
     initHeroTabs();

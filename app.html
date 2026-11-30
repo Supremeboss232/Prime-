@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Prime Mobile App | Android &amp; iOS</title>
+  <meta name="theme-color" content="#060b14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Prime">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/img/header-1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" rel="stylesheet">
+  <style>
+    :root {
+      --app-bg: #060b14;
+      --app-surface: #0d1526;
+      --app-card: #121d33;
+      --app-border: rgba(148, 163, 184, 0.16);
+      --app-emerald: #00d084;
+      --app-emerald-soft: rgba(0, 208, 132, 0.14);
+      --app-blue: #38bdf8;
+      --app-amber: #f59e0b;
+      --app-violet: #a78bfa;
+      --app-rose: #f43f5e;
+      --app-text: #f8fafc;
+      --app-muted: #94a3b8;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #03060c;
+      color: var(--app-text);
+      font-family: var(--font-sans);
+      height: 100%;
+      overflow: hidden;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* Centered Phone Frame on iPad/Laptop, Full-Bleed Native Shell on Android/iOS */
+    .app-outer-stage {
+      display: flex;
+       flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100dvh;
+      background: radial-gradient(circle at 50% 0%, rgba(0,208,132,0.12), transparent 60%), #03060c;
+    }
+    .app-phone-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      background: var(--app-bg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-left: 1px solid var(--app-border);
+      border-right: 1px solid var(--app-border);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
+    }
+    @media (min-width: 768px) {
+      .app-phone-shell {
+        height: min(860px, 94dvh);
+        border-radius: 34px;
+        border: 2px solid rgba(148, 163, 184, 0.24);
+      }
+    }
+
+    /* Live Marquee Ticker Strip inside App */
+    .app-ticker-strip {
+      height: 28px;
+      background: #040811;
+      border-bottom: 1px solid var(--app-border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .app-ticker-track {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      animation: appMarquee 34s linear infinite;
+    }
+    @keyframes appMarquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .app-tick-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 10px;
+      border-right: 1px solid rgba(148,163,184,0.12);
+      color: #cbd5e1;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .app-tick-up { color: #34d399; }
+    .app-tick-down { color: #fb7185; }
+
+    /* Top App Header */
+    .app-topbar {
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+      background: rgba(13, 21, 38, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--app-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .app-brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #00d084, #059669);
+      color: #022c22;
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .app-brand-name { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; display: block; line-height: 1.1; }
+    .app-brand-sub { font-size: 10px; color: var(--app-emerald); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .app-pill-btn {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--app-border);
+      color: #e2e8f0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+    .app-pill-btn.emerald {
+      background: var(--app-emerald-soft);
+      border-color: rgba(0, 208, 132, 0.4);
+      color: #34d399;
+    }
+    .app-pill-btn.amber {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+    }
+
+    /* Scrollable App Content Viewport */
+    .app-viewport {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 14px 14px 24px;
+      scroll-behavior: smooth;
+    }
+    .app-tab-pane { display: none; animation: appFadeIn 0.16s ease; }
+    .app-tab-pane.active { display: block; }
+    @keyframes appFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* App Cards */
+    .app-card {
+      background: var(--app-card);
+      border: 1px solid var(--app-border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .app-hero-card {
+      background: linear-gradient(145deg, #0f292a 0%, #0d1526 60%, #131c31 100%);
+      border: 1px solid rgba(0, 208, 132, 0.32);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .app-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--app-emerald);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .app-balance-big {
+      font-size: 27px;
+      font-weight: 800;
+      margin: 6px 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .app-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148,163,184,0.16);
+      font-size: 11px;
+    }
+    .app-stat-grid span { color: var(--app-muted); display: block; font-size: 10px; }
+    .app-stat-grid strong { font-size: 12.5px; color: #fff; }
+
+    /* 4 Quick Action Circle/Tile Buttons */
+    .app-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .app-quick-btn {
+      background: var(--app-surface);
+      border: 1px solid var(--app-border);
+      border-radius: 16px;
+      padding: 11px 6px;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .app-quick-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    /* Market Quote Rows */
+    .app-quote-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      background: var(--app-surface);
+      border: 1px solid var(--app-border);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .app-quote-sym { font-weight: 800; font-size: 13.5px; color: #fff; }
+    .app-quote-name { font-size: 11px; color: var(--app-muted); display: block; }
+    .app-quote-price { font-weight: 700; font-size: 13.5px; text-align: right; }
+    .app-pct-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .app-pct-up { background: rgba(16,185,129,0.16); color: #34d399; }
+    .app-pct-down { background: rgba(244,63,94,0.16); color: #fb7185; }
+
+    /* Form Controls */
+    .app-input, .app-select {
+      width: 100%;
+      background: #070d19;
+      border: 1px solid rgba(148,163,184,0.26);
+      color: #f8fafc;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .app-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+    .app-btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .app-btn-emerald { background: linear-gradient(135deg, #00d084, #059669); color: #022c22; }
+    .app-btn-rose { background: linear-gradient(135deg, #f43f5e, #e11d48); color: #fff; }
+    .app-btn-outline { background: rgba(255,255,255,0.06); border: 1px solid var(--app-border); color: #e2e8f0; }
+
+    /* Bottom 5-Tab Navigation Bar */
+    .app-bottom-nav {
+      height: calc(62px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: rgba(10, 16, 29, 0.96);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--app-border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      flex-shrink: 0;
+      z-index: 20;
+    }
+    .app-nav-item {
+      background: none;
+      border: none;
+      color: var(--app-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+    }
+    .app-nav-item i { font-size: 16px; }
+    .app-nav-item.active { color: var(--app-emerald); }
+    .app-nav-item.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 28px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--app-emerald);
+    }
+
+    /* Overlapping Bottom-Sheet Modals */
+    .app-sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 90;
+    }
+    .app-sheet-backdrop.open { display: flex; }
+    .app-sheet {
+      width: 100%;
+      max-height: 86%;
+      background: #0f172a;
+      border-top: 1.5px solid rgba(0, 208, 132, 0.4);
+      border-radius: 24px 24px 0 0;
+      padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      animation: sheetSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes sheetSlideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .app-sheet-handle {
+      width: 38px;
+      height: 4px;
+      background: rgba(148,163,184,0.35);
+      border-radius: 999px;
+      margin: 0 auto 12px;
+    }
+
+    /* Toast alert */
+    .app-toast {
+      position: absolute;
+      top: 82px;
+      left: 14px;
+      right: 14px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 120;
+      display: none;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+    }
+    .app-toast.ok { display: block; background: #064e3b; border: 1px solid #10b981; color: #a7f3d0; }
+    .app-toast.err { display: block; background: #7f1d1d; border: 1px solid #f43f5e; color: #fecaca; }
+  </style>
+</head>
+<body>
+
+  <div class="app-outer-stage">
+    <div class="app-phone-shell">
+
+      <!-- 1. Continuous Live Marquee Ticker Tape -->
+      <div class="app-ticker-strip">
+        <div class="app-ticker-track" id="mobTickerTrack">
+          <span class="app-tick-item"><strong style="color:#00d084;">LIVE</strong> Connecting to Prime Liquidity Stream...</span>
+        </div>
+      </div>
+
+      <!-- 2. Compact Native App Top Bar -->
+      <header class="app-topbar">
+        <a href="/app" class="app-brand">
+          <div class="app-brand-badge" data-company-badge>SP</div>
+          <div>
+            <span class="app-brand-name" data-company-name>Prime</span>
+            <span class="app-brand-sub" id="mobTrackBadge">Android &amp; iOS App</span>
+          </div>
+        </a>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="app-pill-btn emerald" id="mobInstallBtn" data-sheet-open="sheetInstallApp">
+            <i class="fas fa-mobile-alt"></i> Install
+          </button>
+          <button type="button" class="app-pill-btn" id="mobTopAuthBtn" data-sheet-open="sheetQuickAccounts">
+            <i class="fas fa-bolt"></i> Accounts
+          </button>
+        </div>
+      </header>
+
+      <!-- Floating Toast Notification -->
+      <div id="mobToast" class="app-toast"></div>
+
+      <!-- 3. Main Scrollable App Viewport -->
+      <main class="app-viewport">
+
+        <!-- ===================================================================
+             TAB 1: HOME & PORTFOLIO
+             =================================================================== -->
+        <section class="app-tab-pane active" id="tab-home">
+          <div class="app-hero-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="app-kicker"><i class="fas fa-shield-alt"></i> <span id="mobHeroTrackLabel">LIVE MULTI-ASSET VAULT</span></span>
+              <span class="app-pill-btn" id="mobKycPill" data-sheet-open="sheetKycVerify" style="font-size:10px;padding:3px 8px;">ID: UNVERIFIED</span>
+            </div>
+            <div class="app-balance-big mono" id="mobTotalEquity">$0.00</div>
+            <div style="font-size:11.5px;color:#cbd5e1;margin-bottom:10px;" id="mobWelcomeLine">
+              Tap <strong>Accounts</strong> or <strong>Sign In</strong> to access Personal, Family, Corporate, Institutional, or Owner Admin controls.
+            </div>
+            <div class="app-stat-grid">
+              <div>
+                <span>Available Cash</span>
+                <strong class="mono" id="mobCashBal">$0.00</strong>
+              </div>
+              <div>
+                <span>Invested Vaults</span>
+                <strong class="mono" id="mobInvestedBal">$0.00</strong>
+              </div>
+              <div>
+                <span>Yield Earnings</span>
+                <strong class="mono" id="mobEarningsBal" style="color:#34d399;">$0.00</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Thumb-Friendly Quick Actions (Overlapping Sheets) -->
+          <div class="app-quick-grid">
+            <button type="button" class="app-quick-btn" data-sheet-open="sheetDeposit">
+              <div class="app-quick-icon" style="background:rgba(0,208,132,0.16);color:#34d399;"><i class="fas fa-arrow-down"></i></div>
+              <span>Deposit</span>
+            </button>
+            <button type="button" class="app-quick-btn" data-sheet-open="sheetWithdraw">
+              <div class="app-quick-icon" style="background:rgba(56,189,248,0.16);color:#38bdf8;"><i class="fas fa-paper-plane"></i></div>
+              <span>Withdraw</span>
+            </button>
+            <button type="button" class="app-quick-btn" data-sheet-open="sheetKycVerify">
+              <div class="app-quick-icon" style="background:rgba(245,158,11,0.16);color:#fbbf24;"><i class="fas fa-id-card"></i></div>
+              <span>Verify ID</span>
+            </button>
+            <button type="button" class="app-quick-btn" data-sheet-open="sheetPortalFeature">
+              <div class="app-quick-icon" style="background:rgba(167,139,250,0.16);color:#c4b5fd;"><i class="fas fa-layer-group"></i></div>
+              <span id="mobQuickFeatureBtnLabel">4 Portals</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Track Smart Card (Adapts to Personal / Joint / Corporate / Institutional / Admin) -->
+          <div class="app-card" id="mobTrackSmartCard">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <div>
+                <span class="app-kicker" id="mobSmartKicker">4 DEDICATED PORTALS IN ONE APP</span>
+                <h3 style="margin:3px 0 0;font-size:14.5px;font-weight:800;" id="mobSmartTitle">Personal, Family, Corporate &amp; Fund</h3>
+              </div>
+              <button type="button" class="app-pill-btn emerald" data-sheet-open="sheetPortalFeature" id="mobSmartActionBtn">Open &rarr;</button>
+            </div>
+            <p style="margin:0;font-size:12px;color:var(--app-muted);line-height:1.45;" id="mobSmartDesc">
+              Switch seamlessly between Personal Auto-Save, Joint 2-Owner Family Approvals, Corporate FX Rate Locks, Institutional Algo Orders, and Owner Admin Desk.
+            </p>
+          </div>
+
+          <!-- Live Hot Markets Preview -->
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 2px 8px;">
+            <strong style="font-size:13px;">Live Institutional Markets</strong>
+            <button type="button" class="app-pill-btn" data-nav-target="tab-markets" style="font-size:10.5px;">View All 27 &rarr;</button>
+          </div>
+          <div id="mobHomeMarketsList"></div>
+        </section>
+
+        <!-- ===================================================================
+             TAB 2: LIVE MARKETS (ALL 27 INSTRUMENTS)
+             =================================================================== -->
+        <section class="app-tab-pane" id="tab-markets">
+          <div class="app-card" style="padding:12px;">
+            <input type="text" id="mobMarketSearch" class="app-input" placeholder="Search symbol or company (e.g. BRK-B, GOOGL, GLD, BTC)..." style="margin-bottom:10px;">
+            <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;" id="mobCatPills">
+              <button type="button" class="app-pill-btn emerald mob-cat-btn" data-cat="ALL">All (27)</button>
+              <button type="button" class="app-pill-btn mob-cat-btn" data-cat="EQUITIES">Stocks</button>
+              <button type="button" class="app-pill-btn mob-cat-btn" data-cat="FOREX">Forex</button>
+              <button type="button" class="app-pill-btn mob-cat-btn" data-cat="CRYPTO">Crypto</button>
+              <button type="button" class="app-pill-btn mob-cat-btn" data-cat="INDICES">Indices</button>
+              <button type="button" class="app-pill-btn mob-cat-btn" data-cat="COMMODITIES">Gold &amp; Oil</button>
+            </div>
+          </div>
+          <div id="mobFullMarketsList"></div>
+        </section>
+
+        <!-- ===================================================================
+             TAB 3: MOBILE ORDER EXECUTION & POSITIONS
+             =================================================================== -->
+        <section class="app-tab-pane" id="tab-trade">
+          <div class="app-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <div>
+                <span class="app-kicker">INSTANT ECN ORDER TICKET</span>
+                <h3 style="margin:2px 0 0;font-size:15px;font-weight:800;" id="mobTradeHeaderSym">EUR/USD</h3>
+              </div>
+              <span class="app-pill-btn emerald mono" id="mobTradeSpreadBadge">Spread: 0.6 pips</span>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <label class="app-label" for="mobTradeSymbol">Select Instrument</label>
+              <select id="mobTradeSymbol" class="app-select"></select>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+              <div style="background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.35);border-radius:12px;padding:10px;text-align:center;">
+                <span style="font-size:10px;color:#fda4af;font-weight:700;display:block;">SELL / BID</span>
+                <strong class="mono" style="font-size:16px;color:#fb7185;" id="mobTradeBid">--</strong>
+              </div>
+              <div style="background:rgba(0,208,132,0.12);border:1px solid rgba(0,208,132,0.35);border-radius:12px;padding:10px;text-align:center;">
+                <span style="font-size:10px;color:#a7f3d0;font-weight:700;display:block;">BUY / ASK</span>
+                <strong class="mono" style="font-size:16px;color:#34d399;" id="mobTradeAsk">--</strong>
+              </div>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                <label class="app-label" for="mobTradeLots" style="margin:0;">Volume (Lots)</label>
+                <div style="display:flex;gap:4px;">
+                  <button type="button" class="app-pill-btn mob-lot-chip" data-lot="0.01" style="padding:3px 7px;font-size:10px;">0.01</button>
+                  <button type="button" class="app-pill-btn mob-lot-chip" data-lot="0.10" style="padding:3px 7px;font-size:10px;">0.10</button>
+                  <button type="button" class="app-pill-btn mob-lot-chip" data-lot="0.50" style="padding:3px 7px;font-size:10px;">0.50</button>
+                  <button type="button" class="app-pill-btn mob-lot-chip" data-lot="1.00" style="padding:3px 7px;font-size:10px;">1.00</button>
+                </div>
+              </div>
+              <input type="number" id="mobTradeLots" class="app-input mono" value="0.10" min="0.01" step="0.01">
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+              <div>
+                <label class="app-label" for="mobTradeSL">Stop Loss (Optional)</label>
+                <input type="number" id="mobTradeSL" class="app-input mono" placeholder="None" step="any">
+              </div>
+              <div>
+                <label class="app-label" for="mobTradeTP">Take Profit (Optional)</label>
+                <input type="number" id="mobTradeTP" class="app-input mono" placeholder="None" step="any">
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" class="app-btn app-btn-rose" id="mobBtnSell">
+                <i class="fas fa-arrow-trend-down"></i> SELL / SHORT
+              </button>
+              <button type="button" class="app-btn app-btn-emerald" id="mobBtnBuy">
+                <i class="fas fa-arrow-trend-up"></i> BUY / LONG
+              </button>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 2px 8px;">
+            <strong style="font-size:13px;">Active Open Positions</strong>
+            <span class="app-pill-btn mono" id="mobOpenPosCount" style="font-size:10.5px;">0 Open</span>
+          </div>
+          <div id="mobPositionsList"></div>
+        </section>
+
+        <!-- ===================================================================
+             TAB 4: WALLET, PAYOUTS & MANAGED MANDATES
+             =================================================================== -->
+        <section class="app-tab-pane" id="tab-wallet">
+          <div class="app-card">
+            <span class="app-kicker">CUSTODY &amp; TREASURY SETTLEMENT</span>
+            <h3 style="margin:4px 0 10px;font-size:15px;font-weight:800;">Fund &amp; Withdraw</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" class="app-btn app-btn-emerald" data-sheet-open="sheetDeposit">
+                <i class="fas fa-plus-circle"></i> Deposit Funds
+              </button>
+              <button type="button" class="app-btn app-btn-outline" data-sheet-open="sheetWithdraw">
+                <i class="fas fa-paper-plane"></i> Withdraw
+              </button>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 2px 8px;">
+            <strong style="font-size:13px;">Prime Managed Yield Vaults</strong>
+            <span style="font-size:11px;color:var(--app-emerald);font-weight:700;">Daily Accrual</span>
+          </div>
+          <div id="mobMandatesList"></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 2px 8px;">
+            <strong style="font-size:13px;">Recent Ledger &amp; Payout Activity</strong>
+          </div>
+          <div id="mobLedgerList"></div>
+        </section>
+
+        <!-- ===================================================================
+             TAB 5: ACCOUNT, 4-PORTAL SWITCHER & MOBILE ADMIN CONTROL PANEL
+             =================================================================== -->
+        <section class="app-tab-pane" id="tab-account">
+
+          <!-- Shown when Signed Out -->
+          <div id="mobGuestAuthCard" class="app-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="app-kicker">ENCRYPTED MOBILE SIGN IN</span>
+              <button type="button" class="app-pill-btn emerald" data-sheet-open="sheetQuickAccounts">1-Tap Quick Fill</button>
+            </div>
+            <h3 style="margin:0 0 6px;font-size:16px;font-weight:800;">Sign In to Your Portal</h3>
+            <p style="margin:0 0 12px;font-size:12px;color:var(--app-muted);">Access your Personal, Joint Family, Corporate, Institutional, or Owner Admin account.</p>
+
+            <form id="mobLoginForm" style="display:grid;gap:10px;">
+              <div>
+                <label class="app-label" for="mobLoginEmail">Email Address</label>
+                <input type="email" id="mobLoginEmail" class="app-input" placeholder="you@email.com" required>
+              </div>
+              <div>
+                <label class="app-label" for="mobLoginPassword">Password</label>
+                <input type="password" id="mobLoginPassword" class="app-input" placeholder="Enter password" required>
+              </div>
+              <div id="mobLoginTotpWrap" style="display:none;">
+                <label class="app-label" for="mobLoginTotp">6-Digit 2FA Authenticator Code</label>
+                <input type="text" id="mobLoginTotp" class="app-input mono" placeholder="000000" maxlength="10">
+              </div>
+              <button type="submit" class="app-btn app-btn-emerald" id="mobLoginSubmitBtn">Sign In &rarr;</button>
+            </form>
+
+            <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--app-border);display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;color:var(--app-muted);">New to Prime?</span>
+              <button type="button" class="app-pill-btn emerald" data-sheet-open="sheetRegister">Open Account (60s) &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Shown when Signed In -->
+          <div id="mobUserAccountCard" class="app-card" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+              <div>
+                <span class="app-kicker" id="mobProfileRoleBadge">CLIENT ACCOUNT</span>
+                <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;" id="mobProfileName">--</h3>
+                <span style="font-size:11.5px;color:var(--app-muted);" id="mobProfileEmail">--</span>
+              </div>
+              <button type="button" class="app-pill-btn" id="mobLogoutBtn" style="color:#fda4af;border-color:rgba(244,63,94,0.35);">
+                <i class="fas fa-sign-out-alt"></i> Sign Out
+              </button>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;font-size:11.5px;">
+              <div style="background:var(--app-surface);padding:9px 10px;border-radius:11px;border:1px solid var(--app-border);">
+                <span style="color:var(--app-muted);display:block;font-size:10px;">Account Number</span>
+                <strong class="mono" id="mobProfileAccNum">--</strong>
+              </div>
+              <div style="background:var(--app-surface);padding:9px 10px;border-radius:11px;border:1px solid var(--app-border);">
+                <span style="color:var(--app-muted);display:block;font-size:10px;">Portal Classification</span>
+                <strong id="mobProfileEntity">--</strong>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" class="app-btn app-btn-outline" data-sheet-open="sheetKycVerify" style="font-size:12px;padding:10px;">
+                <i class="fas fa-user-check"></i> 5-Step ID Check
+              </button>
+              <button type="button" class="app-btn app-btn-outline" data-sheet-open="sheetPortalFeature" style="font-size:12px;padding:10px;">
+                <i class="fas fa-sliders-h"></i> Portal Controls
+              </button>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               MOBILE OWNER & ADMIN CONTROL CENTER (VISIBLE WHEN ADMIN)
+               =============================================================== -->
+          <div id="mobAdminControlCenter" style="display:none;">
+            <div class="app-card" style="border-color:rgba(245,158,11,0.45);background:linear-gradient(145deg,#1e1b18,#121d33);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="app-kicker" style="color:#fbbf24;"><i class="fas fa-crown"></i> MOBILE OWNER &amp; ADMIN DESK</span>
+                <button type="button" class="app-pill-btn amber" id="mobRefreshAdminBtn"><i class="fas fa-sync-alt"></i> Refresh</button>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px;font-size:11px;">
+                <div style="background:rgba(0,0,0,0.3);padding:8px 10px;border-radius:10px;">
+                  <span style="color:var(--app-muted);display:block;">Registered Users</span>
+                  <strong class="mono" style="font-size:15px;" id="mobAdmUsersCount">0</strong>
+                </div>
+                <div style="background:rgba(0,0,0,0.3);padding:8px 10px;border-radius:10px;">
+                  <span style="color:var(--app-muted);display:block;">Pending Approvals</span>
+                  <strong class="mono" style="font-size:15px;color:#fbbf24;" id="mobAdmPendingCount">0</strong>
+                </div>
+              </div>
+              <button type="button" class="app-btn app-btn-emerald" data-sheet-open="sheetAdminBalance" style="font-size:12.5px;padding:10px;">
+                <i class="fas fa-coins"></i> Add / Remove User Money
+              </button>
+            </div>
+
+            <div class="app-card">
+              <strong style="font-size:13px;display:block;margin-bottom:8px;">1. Pending Deposits &amp; Withdrawals</strong>
+              <div id="mobAdmPayoutsList" style="font-size:12px;color:var(--app-muted);">No pending requests.</div>
+            </div>
+
+            <div class="app-card">
+              <strong style="font-size:13px;display:block;margin-bottom:8px;">2. Users &amp; 1-Tap ID Approval</strong>
+              <div id="mobAdmUsersList" style="font-size:12px;color:var(--app-muted);">Loading users...</div>
+            </div>
+          </div>
+
+          <!-- iPad & Laptop Desktop Mode Switcher -->
+          <div class="app-card" style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <strong style="font-size:12.5px;display:block;">On an iPad or Laptop?</strong>
+              <span style="font-size:11px;color:var(--app-muted);">Switch to the wide multi-panel desktop web interface.</span>
+            </div>
+            <a href="/?desktop=1" class="app-pill-btn">Desktop Web &rarr;</a>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- 4. Fixed 5-Tab Bottom App Bar -->
+      <nav class="app-bottom-nav">
+        <button type="button" class="app-nav-item active" data-nav-target="tab-home">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </button>
+        <button type="button" class="app-nav-item" data-nav-target="tab-markets">
+          <i class="fas fa-chart-line"></i>
+          <span>Markets</span>
+        </button>
+        <button type="button" class="app-nav-item" data-nav-target="tab-trade">
+          <i class="fas fa-exchange-alt"></i>
+          <span>Trade</span>
+        </button>
+        <button type="button" class="app-nav-item" data-nav-target="tab-wallet">
+          <i class="fas fa-wallet"></i>
+          <span>Wallet</span>
+        </button>
+        <button type="button" class="app-nav-item" data-nav-target="tab-account">
+          <i class="fas fa-user-shield"></i>
+          <span id="mobNavAccountLabel">Account</span>
+        </button>
+      </nav>
+
+      <!-- =====================================================================
+           OVERLAPPING BOTTOM SHEET 1: 1-TAP QUICK FILL & PORTAL ACCOUNTS
+           ===================================================================== -->
+      <div class="app-sheet-backdrop" id="sheetQuickAccounts">
+        <div class="app-sheet">
+          <div class="app-sheet-handle"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <span class="app-kicker">INSTANT MOBILE ACCESS</span>
+              <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;">Sign In or Pick a Portal</h3>
+            </div>
+            <button type="button" class="app-pill-btn" data-sheet-close="sheetQuickAccounts">Close &times;</button>
+          </div>
+
+          <div style="display:grid;gap:8px;margin-bottom:12px;">
+            <button type="button" class="app-quote-row mob-quick-login-btn" data-email="admin@stockerprime.com" data-pass="StockerAdmin#2026!" style="cursor:pointer;text-align:left;width:100%;">
+              <div>
+                <span class="app-kicker" style="color:#fbbf24;">OWNER &amp; SUPER ADMIN DESK</span>
+                <strong class="app-quote-sym" style="display:block;">admin@stockerprime.com</strong>
+                <span class="app-quote-name">1-Tap Sign In to Mobile Admin Control Panel</span>
+              </div>
+              <span class="app-pill-btn amber">Tap &rarr;</span>
+            </button>
+
+            <button type="button" class="app-quote-row mob-quick-login-btn" data-email="admin@stocker.global" data-pass="Admin@Stocker2026!" style="cursor:pointer;text-align:left;width:100%;">
+              <div>
+                <span class="app-kicker" style="color:#34d399;">GLOBAL OPERATIONS PRINCIPAL</span>
+                <strong class="app-quote-sym" style="display:block;">admin@stocker.global</strong>
+                <span class="app-quote-name">1-Tap Sign In to Principal Operations</span>
+              </div>
+              <span class="app-pill-btn emerald">Tap &rarr;</span>
+            </button>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--app-border);">
+            <span style="font-size:12px;color:var(--app-muted);">Want a Personal, Joint, Corporate, or Fund account?</span>
+            <button type="button" class="app-pill-btn emerald" data-sheet-close="sheetQuickAccounts" data-sheet-open="sheetRegister">Register &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           OVERLAPPING BOTTOM SHEET 2: 60-SECOND 4-PORTAL REGISTRATION
+           ===================================================================== -->
+      <div class="app-sheet-backdrop" id="sheetRegister">
+        <div class="app-sheet">
+          <div class="app-sheet-handle"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <span class="app-kicker">60-SECOND MOBILE ONBOARDING</span>
+              <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;">Open Your Account</h3>
+            </div>
+            <button type="button" class="app-pill-btn" data-sheet-close="sheetRegister">Close &times;</button>
+          </div>
+
+          <form id="mobRegisterForm" style="display:grid;gap:10px;">
+            <div>
+              <label class="app-label" for="mobRegEntity">1. Pick Your Account Type</label>
+              <select id="mobRegEntity" class="app-select">
+                <option value="INDIVIDUAL">1. Personal Account (Stocks, FX, Crypto &amp; Auto-Save)</option>
+                <option value="JOINT">2. Joint Family Account (50/50 Shared 2-Owner Vault)</option>
+                <option value="CORPORATE">3. Corporate Business (FX Rate Locks &amp; Treasury)</option>
+                <option value="INSTITUTIONAL">4. Institutional Fund (Prime ECN &amp; TWAP/VWAP Algos)</option>
+              </select>
+            </div>
+            <div>
+              <label class="app-label" for="mobRegName">2. Full Legal or Entity Name</label>
+              <input type="text" id="mobRegName" class="app-input" placeholder="e.g. Alex Morgan" required>
+            </div>
+            <div>
+              <label class="app-label" for="mobRegEmail">3. Email Address</label>
+              <input type="email" id="mobRegEmail" class="app-input" placeholder="you@email.com" required>
+            </div>
+            <div>
+              <label class="app-label" for="mobRegPassword">4. Create Password (8+ chars, Upper, Lower, Number)</label>
+              <input type="password" id="mobRegPassword" class="app-input" placeholder="StrongPassword1!" required>
+            </div>
+            <button type="submit" class="app-btn app-btn-emerald">Create Account &amp; Enter App &rarr;</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           OVERLAPPING BOTTOM SHEET 3: DEPOSIT FUNDS
+           ===================================================================== -->
+      <div class="app-sheet-backdrop" id="sheetDeposit">
+        <div class="app-sheet">
+          <div class="app-sheet-handle"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <span class="app-kicker">INSTANT TREASURY FUNDING</span>
+              <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;">Deposit Cash or Crypto</h3>
+            </div>
+            <button type="button" class="app-pill-btn" data-sheet-close="sheetDeposit">Close &times;</button>
+          </div>
+          <form id="mobDepositForm" style="display:grid;gap:10px;">
+            <div>
+              <label class="app-label" for="mobDepAsset">Asset / Currency</label>
+              <select id="mobDepAsset" class="app-select">
+                <option value="USD">USD — Bank Wire / Fedwire / SWIFT</option>
+                <option value="USDT">USDT — Tether (ERC-20 / TRC-20)</option>
+                <option value="BTC">BTC — Bitcoin Custody Vault</option>
+                <option value="ETH">ETH — Ethereum Custody Vault</option>
+              </select>
+            </div>
+            <div>
+              <label class="app-label" for="mobDepAmount">Deposit Amount (USD Equivalent)</label>
+              <input type="number" id="mobDepAmount" class="app-input mono" value="1000" min="50" step="any" required>
+            </div>
+            <div>
+              <label class="app-label" for="mobDepRef">Transfer Reference / TX Hash</label>
+              <input type="text" id="mobDepRef" class="app-input" placeholder="e.g. WIRE-2026-PRIME or 0x..." required>
+            </div>
+            <button type="submit" class="app-btn app-btn-emerald">Submit Deposit for Credit &rarr;</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           OVERLAPPING BOTTOM SHEET 4: WITHDRAW FUNDS
+           ===================================================================== -->
+      <div class="app-sheet-backdrop" id="sheetWithdraw">
+        <div class="app-sheet">
+          <div class="app-sheet-handle"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <span class="app-kicker">VERIFIED PAYOUT DESK</span>
+              <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;">Request Withdrawal</h3>
+            </div>
+            <button type="button" class="app-pill-btn" data-sheet-close="sheetWithdraw">Close &times;</button>
+          </div>
+          <form id="mobWithdrawForm" style="display:grid;gap:10px;">
+            <div>
+              <label class="app-label" for="mobWdrAsset">Payout Rail</label>
+              <select id="mobWdrAsset" class="app-select">
+                <option value="USD">USD — Bank Wire / SWIFT</option>
+                <option value="USDT">USDT — On-Chain Settlement</option>
+                <option value="BTC">BTC — Bitcoin Network</option>
+              </select>
+            </div>
+            <div>
+              <label class="app-label" for="mobWdrAmount">Withdrawal Amount (USD)</label>
+              <input type="number" id="mobWdrAmount" class="app-input mono" value="500" min="25" step="any" required>
+            </div>
+            <div>
+              <label class="app-label" for="mobWdrDest">Destination IBAN / Account or Wallet Address</label>
+              <input type="text" id="mobWdrDest" class="app-input" placeholder="Enter destination account or wallet" required>
+            </div>
+            <button type="submit" class="app-btn app-btn-emerald">Submit Withdrawal Request &rarr;</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           OVERLAPPING BOTTOM SHEET 5: 5-STEP MOBILE ID VERIFICATION (KYC)
+           ===================================================================== -->
+      <div class="app-sheet-backdrop" id="sheetKycVerify">
+        <div class="app-sheet">
+          <div class="app-sheet-handle"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <span class="app-kicker">FAST MOBILE COMPLIANCE</span>
+              <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;">Verify Your Identity</h3>
+            </div>
+            <button type="button" class="app-pill-btn" data-sheet-close="sheetKycVerify">Close &times;</button>
+          </div>
+          <form id="mobKycForm" style="display:grid;gap:10px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label class="app-label" for="mobKycCountry">Tax Country</label>
+                <input type="text" id="mobKycCountry" class="app-input" value="United States" required>
+              </div>
+              <div>
+                <label class="app-label" for="mobKycTaxId">National / Tax ID</label>
+                <input type="text" id="mobKycTaxId" class="app-input" placeholder="SSN / NIN / EIN" required>
+              </div>
+            </div>
+            <div>
+              <label class="app-label" for="mobKycSource">Primary Source of Funds</label>
+              <select id="mobKycSource" class="app-select">
+                <option value="EMPLOYMENT_INCOME">Salary &amp; Employment Income</option>
+                <option value="BUSINESS_REVENUE">Corporate &amp; Business Revenue</option>
+                <option value="INVESTMENT_GAINS">Savings &amp; Investment Dividends</option>
+              </select>
+            </div>
+            <div>
+              <label class="app-label" for="mobKycSign">Digital Signature (Type Your Full Legal Name)</label>
+              <input type="text" id="mobKycSign" class="app-input" placeholder="Type your full name to sign" required>
+            </div>
+            <button type="submit" class="app-btn app-btn-emerald">Submit Verification Dossier &rarr;</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           OVERLAPPING BOTTOM SHEET 6: 4-PORTAL SMART FEATURE LAUNCHER
+           ===================================================================== -->
+      <div class="app-sheet-backdrop" id="sheetPortalFeature">
+        <div class="app-sheet">
+          <div class="app-sheet-handle"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <span class="app-kicker" id="mobFeatSheetKicker">PORTAL SPECIALIZED MODULE</span>
+              <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;" id="mobFeatSheetTitle">4-Portal Specialized Controls</h3>
+            </div>
+            <button type="button" class="app-pill-btn" data-sheet-close="sheetPortalFeature">Close &times;</button>
+          </div>
+          <div id="mobFeatSheetBody"></div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           OVERLAPPING BOTTOM SHEET 7: ADMIN ADD / REMOVE USER MONEY
+           ===================================================================== -->
+      <div class="app-sheet-backdrop" id="sheetAdminBalance">
+        <div class="app-sheet">
+          <div class="app-sheet-handle"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <span class="app-kicker" style="color:#fbbf24;">OWNER TREASURY CONTROL</span>
+              <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;">Add or Remove User Money</h3>
+            </div>
+            <button type="button" class="app-pill-btn" data-sheet-close="sheetAdminBalance">Close &times;</button>
+          </div>
+          <form id="mobAdminBalForm" style="display:grid;gap:10px;">
+            <div>
+              <label class="app-label" for="mobAdmUserSelect">Select User Account</label>
+              <select id="mobAdmUserSelect" class="app-select"></select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label class="app-label" for="mobAdmActionType">Operation</label>
+                <select id="mobAdmActionType" class="app-select">
+                  <option value="CREDIT">Add Money (+)</option>
+                  <option value="DEBIT">Remove Money (-)</option>
+                </select>
+              </div>
+              <div>
+                <label class="app-label" for="mobAdmTargetField">Wallet Bucket</label>
+                <select id="mobAdmTargetField" class="app-select">
+                  <option value="cash_balance">Available Cash</option>
+                  <option value="earnings_balance">Yield Earnings</option>
+                  <option value="invested_balance">Invested Vault</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="app-label" for="mobAdmAmount">Amount (USD)</label>
+              <input type="number" id="mobAdmAmount" class="app-input mono" value="5000" min="1" step="any" required>
+            </div>
+            <div>
+              <label class="app-label" for="mobAdmNote">Audit Note</label>
+              <input type="text" id="mobAdmNote" class="app-input" value="Mobile Owner Desk Adjustment" required>
+            </div>
+            <button type="submit" class="app-btn app-btn-emerald">Execute Balance Adjustment &rarr;</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           OVERLAPPING BOTTOM SHEET 8: INSTALL ON ANDROID & iOS
+           ===================================================================== -->
+      <div class="app-sheet-backdrop" id="sheetInstallApp">
+        <div class="app-sheet">
+          <div class="app-sheet-handle"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <span class="app-kicker">ANDROID &amp; iOS APP INSTALLATION</span>
+              <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;">Install Prime on Your Phone</h3>
+            </div>
+            <button type="button" class="app-pill-btn" data-sheet-close="sheetInstallApp">Close &times;</button>
+          </div>
+          <div style="display:grid;gap:10px;font-size:12.5px;color:#cbd5e1;">
+            <button type="button" class="app-btn app-btn-emerald" id="mobNativePromptBtn" style="display:none;">
+              <i class="fas fa-download"></i> 1-Tap Install Prime App Now
+            </button>
+            <div style="background:var(--app-surface);padding:12px;border-radius:14px;border:1px solid var(--app-border);">
+              <strong style="color:#34d399;display:block;margin-bottom:4px;"><i class="fab fa-android"></i> Android (Chrome / Edge / Samsung)</strong>
+              Tap the browser menu (<strong>&#8942;</strong>) and tap <strong>"Install App"</strong> or <strong>"Add to Home Screen"</strong> to launch Prime full-screen like a native APK.
+            </div>
+            <div style="background:var(--app-surface);padding:12px;border-radius:14px;border:1px solid var(--app-border);">
+              <strong style="color:#38bdf8;display:block;margin-bottom:4px;"><i class="fab fa-apple"></i> iPhone / iOS (Safari)</strong>
+              Tap the <strong>Share</strong> icon at the bottom of Safari and tap <strong>"Add to Home Screen"</strong> to install Prime with full-screen iOS safe-area support.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/js/core-sdk.js"></script>
+  <script src="/js/mobile-app.js"></script>
+</body>
+</html>

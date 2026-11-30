@@ -1,0 +1,25 @@
+{
+  "name": "Prime — Personal, Family, Corporate & Institutional App",
+  "short_name": "Prime",
+  "description": "Mobile multi-asset trading, wealth vaults, corporate FX treasury, and institutional prime brokerage app.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060b14",
+  "theme_color": "#060b14",
+  "icons": [
+    {
+      "src": "/img/header-1.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/img/header-1.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
