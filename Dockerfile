@@ -21,7 +21,7 @@ RUN mkdir -p /app/data /app/storage/kyc_docs && \
 
 USER brokeruser
 
-EXPOSE 8000
+EXPOSE 8000 8080
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD sh -c "curl -f http://127.0.0.1:${PORT:-8000}/api/v1/system/health || exit 1"

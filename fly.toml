@@ -1,4 +1,4 @@
-app = "prime-institutional-broker"
+app = "prime-j"
 primary_region = "iad"
 
 [build]

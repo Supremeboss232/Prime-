@@ -1,5 +1,6 @@
 import asyncio
 from contextlib import asynccontextmanager
+import os
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -13,12 +14,62 @@ from app.routes_api import router as api_router
 from app.worker import background_worker_loop
 
 
+async def _pipe_stream(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+    try:
+        while not reader.at_eof():
+            chunk = await reader.read(65536)
+            if not chunk:
+                break
+            writer.write(chunk)
+            await writer.drain()
+    except Exception:
+        pass
+    finally:
+        try:
+            writer.close()
+        except Exception:
+            pass
+
+
+async def _start_dual_port_relay(primary_port: int, alt_port: int):
+    """Bridges alt_port (e.g. Fly.io 8080) to primary_port (8000) so cloud proxies never 503 on port mismatch."""
+
+    async def _handle_client(client_reader: asyncio.StreamReader, client_writer: asyncio.StreamWriter) -> None:
+        try:
+            backend_reader, backend_writer = await asyncio.open_connection("127.0.0.1", primary_port)
+        except Exception:
+            try:
+                client_writer.close()
+            except Exception:
+                pass
+            return
+        await asyncio.gather(
+            _pipe_stream(client_reader, backend_writer),
+            _pipe_stream(backend_reader, client_writer),
+            return_exceptions=True,
+        )
+
+    try:
+        return await asyncio.start_server(_handle_client, host="0.0.0.0", port=alt_port)
+    except OSError:
+        return None
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     worker_task = asyncio.create_task(background_worker_loop())
+    primary_port = int(os.getenv("PORT", "8000"))
+    alt_port = 8080 if primary_port == 8000 else 8000
+    relay_server = await _start_dual_port_relay(primary_port, alt_port)
     try:
         yield
     finally:
+        if relay_server is not None:
+            relay_server.close()
+            try:
+                await relay_server.wait_closed()
+            except Exception:
+                pass
         worker_task.cancel()
         try:
             await worker_task
