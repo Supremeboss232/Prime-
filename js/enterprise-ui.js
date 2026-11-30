@@ -44,6 +44,25 @@
       }
     });
 
+    /* Inject Native iOS / Android Bottom App Navigation Dock on Public Pages (< 992px) */
+    if (document.querySelector(".navbar.navbar-light") && !document.querySelector(".tfx-mobile-bottom-nav")) {
+      const mobNav = document.createElement("nav");
+      mobNav.className = "tfx-mobile-bottom-nav";
+      mobNav.setAttribute("aria-label", "Mobile Bottom Navigation");
+      const isHome = path === "/" || path === "/index.html";
+      const isMarkets = path.startsWith("/market") || path.startsWith("/instrument");
+      const isAccounts = path.startsWith("/account") || path.startsWith("/tier") || path.startsWith("/platform") || path.startsWith("/tool");
+      const isAbout = path.startsWith("/about") || path.startsWith("/research") || path.startsWith("/contact") || path.startsWith("/legal");
+      mobNav.innerHTML = `
+        <a href="/" class="${isHome ? "active" : ""}"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="/markets" class="${isMarkets ? "active" : ""}"><i class="fas fa-chart-line"></i><span>Markets</span></a>
+        <a href="/accounts" class="${isAccounts ? "active" : ""}"><i class="fas fa-vault fa-university"></i><span>Accounts</span></a>
+        <a href="/about" class="${isAbout ? "active" : ""}"><i class="fas fa-shield-alt"></i><span>Governance</span></a>
+        <a href="/login" class="tfx-mob-cta" id="tfxMobPortalLink"><i class="fas fa-user-lock"></i><span>Portal</span></a>
+      `;
+      document.body.appendChild(mobNav);
+    }
+
     /* Session-Aware Public Header: Keep logged-in users connected and show "Return to My Account" */
     const hydrateActiveSessionNav = async () => {
       let user = SDK.getCachedUser();
@@ -65,6 +84,11 @@
         a.href = homeRoute;
         a.textContent = label;
       });
+      const mobPortalLink = document.getElementById("tfxMobPortalLink");
+      if (mobPortalLink) {
+        mobPortalLink.href = homeRoute;
+        mobPortalLink.innerHTML = `<i class="fas fa-th-large"></i><span>My App</span>`;
+      }
       document.querySelectorAll('.ent-nav-actions a[href="/register"], .lov-topbar-links a[href="/register"], #mobileNavDrawer a[href="/register"], .topbar a[href="/register"]').forEach((a) => {
         a.href = "/onboarding";
         a.textContent = `Logged in: ${(user.full_name || user.email).split(" ")[0]}`;
@@ -1305,45 +1329,8 @@
       .join("");
   }
 
-  function initMobileAppRoutingAndButton() {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("desktop") === "1") {
-      try {
-        sessionStorage.setItem("prime_force_desktop", "1");
-      } catch (_e) {}
-    }
-    const forceDesktop = (() => {
-      try {
-        return sessionStorage.getItem("prime_force_desktop") === "1";
-      } catch (_e) {
-        return false;
-      }
-    })();
-
-    const ua = (navigator.userAgent || "").toLowerCase();
-    const isPhoneScreen = window.innerWidth > 0 && window.innerWidth < 768;
-    const isPhoneUa = ("iphone" in window || /iphone|ipod|android.*mobile/.test(ua)) && !/ipad/.test(ua);
-
-    if ((isPhoneScreen || isPhoneUa) && !forceDesktop && window.location.pathname !== "/app") {
-      window.location.replace("/app");
-      return;
-    }
-
-    // Add "Mobile App" button into iPad/Laptop navbar action group
-    const navActionGroup = document.querySelector("#navbarCollapse .d-flex.align-items-center.gap-2");
-    if (navActionGroup && !navActionGroup.querySelector('a[href="/app"]')) {
-      const appLink = document.createElement("a");
-      appLink.href = "/app";
-      appLink.className = "btn btn-dark rounded-pill py-2 px-3";
-      appLink.style.fontSize = "13px";
-      appLink.innerHTML = '<i class="fas fa-mobile-alt text-primary me-1"></i>Mobile App';
-      navActionGroup.insertBefore(appLink, navActionGroup.firstChild);
-    }
-  }
-
   /* ── Boot Public Lifecycle ──────────────────────────────────────────────── */
   document.addEventListener("DOMContentLoaded", () => {
-    initMobileAppRoutingAndButton();
     initNavigation();
     initPublicOverlappingModalsAndDock();
     initHeroTabs();

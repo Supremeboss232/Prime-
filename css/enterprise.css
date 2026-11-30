@@ -3943,6 +3943,329 @@ body.enterprise-body .ent-table-wrap {
   }
 }
 
+/* ============================================================================
+   9. ANDROID & iOS MOBILE BROWSER RESPONSIVE SYSTEM (<= 767.98px)
+      Collapses Inline Desktop Grids, Prevents iOS Auto-Zoom, Adds Fixed
+      Bottom App Docks Across All 4 Client Portals, Auth & Admin Console
+   ============================================================================ */
+@media (max-width: 767.98px) {
+  /* Prevent iOS Safari Auto-Zoom on Input Focus */
+  input,
+  select,
+  textarea,
+  .ent-input-dark,
+  .ent-select-dark,
+  .ent-textarea-dark,
+  .lov-input,
+  .lov-select,
+  .ind-field,
+  .jnt-field,
+  .crp-input,
+  .ins-input,
+  .ws-input {
+    font-size: 16px !important;
+  }
+
+  /* Universal Inline Multi-Column Grid Collapse on Phone Viewports (320px - 767px) */
+  .ent-grid-2,
+  .ent-grid-3,
+  .ent-grid-4,
+  .ind-encyclopedia-grid,
+  .ind-playbook-grid,
+  .ind-stock-shelf,
+  .tier-channel-grid,
+  div[style*="grid-template-columns:400px"],
+  div[style*="grid-template-columns: 400px"],
+  div[style*="minmax(370px"],
+  div[style*="minmax(360px"],
+  div[style*="minmax(340px"],
+  div[style*="minmax(320px"],
+  div[style*="minmax(300px"],
+  div[style*="minmax(280px"],
+  div[style*="minmax(275px"],
+  div[style*="minmax(260px"],
+  div[style*="minmax(245px"],
+  div[style*="1.2fr 1fr"],
+  div[style*="1.3fr 1fr"],
+  div[style*="1.5fr 0.9fr"],
+  div[style*="1fr 1.4fr"],
+  div[style*="1.2fr 1.2fr"],
+  div[style*="1fr 1fr auto"],
+  div[style*="repeat(4,1fr)"],
+  div[style*="repeat(4, 1fr)"],
+  div[style*="repeat(3,1fr)"],
+  div[style*="repeat(3, 1fr)"],
+  div[style*="grid-template-columns:1fr 1fr"],
+  div[style*="grid-template-columns: 1fr 1fr"],
+  form[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Keep compact 3-cell metric summaries inside cards in a neat 2-column or 3-column fit without overflow */
+  .ind-enc-grid-6 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Ensure all grid/flex children can shrink below content width on 360px screens */
+  div[style*="display:grid"] > *,
+  div[style*="display: grid"] > *,
+  .ind-box,
+  .jnt-box,
+  .crp-sheet,
+  .ins-pane,
+  .ent-card,
+  .ent-card-dark {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Horizontally Scrollable Data Tables inside Cards */
+  .ent-table-wrap,
+  .lov-pub-table-wrap,
+  .ind-box table,
+  .jnt-box table,
+  .crp-sheet table,
+  .ins-pane table,
+  .adm-content table {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* Auth, Login, Register & Onboarding Mobile Refinements */
+  .lov-topbar {
+    padding: 10px 14px !important;
+    gap: 8px !important;
+  }
+
+  .lov-topbar .ent-brand-sub {
+    display: none !important;
+  }
+
+  .lov-topbar > div:last-child {
+    width: 100%;
+    display: flex !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .lov-topbar > div:last-child::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lov-topbar .lov-pill-btn {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    padding: 6px 11px !important;
+    font-size: 11px !important;
+  }
+
+  .lov-stage-wrap,
+  .lov-stage {
+    padding: 8px 12px 24px !important;
+    align-items: flex-start !important;
+  }
+
+  .lov-card {
+    padding: 18px 16px !important;
+    border-radius: 20px !important;
+  }
+
+  .lov-title {
+    font-size: 1.35rem !important;
+  }
+
+  .lov-sub {
+    font-size: 12.5px !important;
+    margin-bottom: 14px !important;
+  }
+
+  /* Product 1: Individual Portal (/portal/individual) Mobile Refinements */
+  body.ind-app-body {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .ind-header {
+    padding: 10px 14px !important;
+    gap: 10px !important;
+  }
+
+  .ind-canvas {
+    padding: 8px 12px 28px !important;
+  }
+
+  .ind-stage,
+  .ind-box,
+  .ind-encyclopedia-card {
+    padding: 16px 14px !important;
+    border-radius: 18px !important;
+  }
+
+  .ind-bucket-cell {
+    padding: 11px 12px !important;
+  }
+
+  .ind-bucket-cell strong {
+    font-size: 15px !important;
+  }
+
+  /* Product 2: Joint Family Office (/portal/joint) — Convert Pillar Bar into Fixed Bottom App Dock */
+  body.jnt-app-body {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .jnt-crest-header {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+  }
+
+  .jnt-serif-title {
+    font-size: 20px !important;
+  }
+
+  .jnt-holder-badge {
+    padding: 8px 12px !important;
+  }
+
+  .jnt-quorum-strip {
+    padding: 8px 12px !important;
+    font-size: 11px !important;
+  }
+
+  .jnt-pillar-bar {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 1380 !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    gap: 6px !important;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    background: rgba(7, 23, 26, 0.96) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-top: 1px solid var(--jnt-border) !important;
+    border-bottom: none !important;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55) !important;
+  }
+
+  .jnt-pillar-btn {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    padding: 9px 13px !important;
+    font-size: 11.5px !important;
+    border-radius: 999px !important;
+  }
+
+  .jnt-viewport,
+  .jnt-box,
+  .jnt-owner-wing,
+  .jnt-estate-vault-core {
+    padding: 14px 12px !important;
+  }
+
+  /* Product 3: Corporate CFO ERP (/portal/corporate) — Compact Header & Fixed Bottom Module Dock */
+  body.crp-app-body {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .crp-tier1-bar {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+  }
+
+  .crp-tier1-bar > div:first-child > span {
+    display: none !important;
+  }
+
+  .crp-tier1-bar > div:last-child {
+    width: 100%;
+    display: flex !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    padding-bottom: 2px;
+  }
+
+  .crp-tier1-bar > div:last-child > * {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .crp-tier2-bar {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 1380 !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 6px !important;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    background: rgba(15, 23, 42, 0.96) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-top: 1px solid rgba(217, 119, 6, 0.45) !important;
+    border-bottom: none !important;
+    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.35) !important;
+  }
+
+  .crp-module-tab {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    padding: 8px 13px !important;
+    font-size: 11.5px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #cbd5e1 !important;
+    background: rgba(30, 41, 59, 0.75) !important;
+  }
+
+  .crp-module-tab.active {
+    background: #d97706 !important;
+    border-color: #f59e0b !important;
+    color: #ffffff !important;
+  }
+
+  .crp-ledger-strip {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .crp-ledger-cell {
+    padding: 12px 12px !important;
+  }
+
+  .crp-ledger-cell strong {
+    font-size: 16px !important;
+  }
+
+  .crp-sheet {
+    padding: 14px 12px !important;
+  }
+
+  /* Product 4: Institutional Prime Terminal (/portal/institutional) Mobile Refinements */
+  .ins-telemetry-strip {
+    display: flex !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    scrollbar-width: none;
+  }
+
+  .ins-telemetry-strip::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+
 
 
 

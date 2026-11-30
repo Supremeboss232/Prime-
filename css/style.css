@@ -1022,3 +1022,375 @@ select.tfx-input-dark::picker-icon {
 .tfx-toast.error {
     border-left-color: #ff3b5c;
 }
+
+/* ==========================================================================
+   ANDROID & iOS MOBILE BROWSER OPTIMIZATION SYSTEM (PHONES & SMALL TABLETS)
+   ========================================================================== */
+html, body {
+    max-width: 100vw;
+    overflow-x: hidden !important;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* Mobile Bottom App Dock (Hidden on Desktop >= 992px, Shown on Android & iOS < 992px) */
+.tfx-mobile-bottom-nav {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    body {
+        padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    /* Always-Solid Sticky Top Navbar on Android & iOS */
+    .navbar.navbar-light,
+    .sticky-top.navbar-light {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1040 !important;
+        background: #ffffff !important;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08) !important;
+        padding: 10px 16px !important;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+    }
+
+    .navbar-light .navbar-brand h1 {
+        font-size: 1.3rem !important;
+    }
+
+    .navbar-light .navbar-brand h1 i {
+        margin-right: 8px !important;
+    }
+
+    .navbar.navbar-expand-lg .navbar-toggler {
+        padding: 7px 13px !important;
+        border-radius: 10px !important;
+        font-size: 1rem !important;
+    }
+
+    .navbar-light .navbar-collapse {
+        margin-top: 10px !important;
+        padding: 8px 4px 12px !important;
+        border-top: 1px solid rgba(15, 23, 42, 0.1) !important;
+        background: #ffffff !important;
+    }
+
+    .navbar-light .navbar-nav .nav-link,
+    .sticky-top.navbar-light .navbar-nav .nav-link {
+        padding: 10px 6px !important;
+        font-size: 15px !important;
+        font-weight: 600 !important;
+        color: #0f172a !important;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+    }
+
+    .navbar-light .navbar-nav .nav-link.active {
+        color: var(--bs-primary) !important;
+    }
+
+    #navbarCollapse > .d-flex {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+        width: 100% !important;
+        margin-top: 12px !important;
+    }
+
+    #navbarCollapse > .d-flex .btn {
+        width: 100% !important;
+        text-align: center !important;
+        padding: 10px 12px !important;
+        font-size: 13.5px !important;
+    }
+
+    /* Native Android / iOS Fixed Bottom Tab Bar */
+    .tfx-mobile-bottom-nav {
+        display: grid !important;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 1080;
+        background: rgba(11, 15, 25, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid rgba(0, 208, 132, 0.28);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .tfx-mobile-bottom-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 6px 2px;
+        border-radius: 10px;
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        transition: all 0.15s ease;
+    }
+
+    .tfx-mobile-bottom-nav a i {
+        font-size: 15px;
+    }
+
+    .tfx-mobile-bottom-nav a.active {
+        color: #00d084;
+        background: rgba(0, 208, 132, 0.12);
+    }
+
+    .tfx-mobile-bottom-nav a.tfx-mob-cta {
+        color: #070a12;
+        background: linear-gradient(135deg, #00d084 0%, #00a86b 100%);
+        font-weight: 800;
+    }
+
+    .back-to-top {
+        bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+        right: 16px !important;
+        width: 40px !important;
+        height: 40px !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    /* Prevent iOS Safari Auto-Zoom on Input Focus */
+    input,
+    select,
+    textarea,
+    .form-control,
+    .form-select {
+        font-size: 16px !important;
+    }
+
+    /* Compact Live Marquee Ticker Tape for Phone Screens */
+    .tfx-ticker-tape {
+        font-size: 0.74rem !important;
+        padding: 5px 0 !important;
+    }
+
+    .tfx-ticker-item {
+        padding: 2px 8px !important;
+        gap: 6px !important;
+    }
+
+    /* Compact Hero Carousel for Android & iOS Phones */
+    .header-carousel .header-carousel-item,
+    .header-carousel .header-carousel-item img {
+        height: 450px !important;
+        min-height: 430px !important;
+    }
+
+    .header-carousel .header-carousel-item .carousel-caption {
+        padding: 16px 14px 22px !important;
+        align-items: center !important;
+    }
+
+    .header-carousel .carousel-caption h4 {
+        font-size: 0.75rem !important;
+        margin-bottom: 6px !important;
+        letter-spacing: 0.05em !important;
+    }
+
+    .header-carousel .carousel-caption h1,
+    .header-carousel .carousel-caption .display-4 {
+        font-size: 1.42rem !important;
+        line-height: 1.22 !important;
+        margin-bottom: 10px !important;
+    }
+
+    .header-carousel .carousel-caption p,
+    .header-carousel .carousel-caption .fs-5 {
+        font-size: 0.84rem !important;
+        line-height: 1.42 !important;
+        margin-bottom: 14px !important;
+    }
+
+    .header-carousel .carousel-caption .d-flex.flex-shrink-0 {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+        width: 100% !important;
+        margin-bottom: 0 !important;
+    }
+
+    .header-carousel .carousel-caption .d-flex.flex-shrink-0 .btn {
+        margin: 0 !important;
+        padding: 11px 10px !important;
+        font-size: 0.80rem !important;
+        width: 100% !important;
+        white-space: nowrap !important;
+    }
+
+    /* Hide large circular carousel arrows & social row on small phones so they never block CTA buttons */
+    .header-carousel .owl-nav,
+    .header-carousel .carousel-caption .d-flex.align-items-center.justify-content-center {
+        display: none !important;
+    }
+
+    /* Subpage Hero Breadcrumb Header */
+    .bg-breadcrumb {
+        padding: 32px 12px 26px !important;
+    }
+
+    .bg-breadcrumb .display-4 {
+        font-size: 1.55rem !important;
+        margin-bottom: 8px !important;
+    }
+
+    /* Compact Section Spacing & Card Padding on Phone Screens */
+    .container-fluid.py-5,
+    .container.py-5 {
+        padding-top: 1.65rem !important;
+        padding-bottom: 1.65rem !important;
+    }
+
+    .container-fluid.pb-5,
+    .container.pb-5,
+    .pb-5 {
+        padding-bottom: 1.5rem !important;
+    }
+
+    .p-5 {
+        padding: 1.2rem !important;
+    }
+
+    .p-4 {
+        padding: 1.05rem !important;
+    }
+
+    .px-5 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    .display-5 {
+        font-size: 1.42rem !important;
+        line-height: 1.25 !important;
+    }
+
+    /* Prevent wide pill buttons from overflowing 360px screens */
+    .btn.rounded-pill {
+        max-width: 100% !important;
+        white-space: normal !important;
+        padding-left: 1.2rem !important;
+        padding-right: 1.2rem !important;
+        font-size: 0.88rem !important;
+    }
+
+    /* Fix Team / Four-Eyes Desk Cards Overlapping Circular Images on Mobile */
+    .team .row.g-4 > div {
+        width: 100% !important;
+    }
+
+    .team .team-item {
+        padding: 18px 16px 20px !important;
+        margin-top: 0 !important;
+        height: auto !important;
+    }
+
+    .team .team-item .team-img {
+        width: 96px !important;
+        height: 96px !important;
+        margin: 0 auto 10px !important;
+        transform: none !important;
+    }
+
+    .team .team-item .team-title {
+        padding: 6px 0 10px !important;
+    }
+
+    .team .team-item .team-title h4 {
+        font-size: 1.08rem !important;
+    }
+
+    .team .team-item .team-title p {
+        font-size: 0.84rem !important;
+        line-height: 1.45 !important;
+    }
+
+    /* Blog Carousel Mobile Nav Buttons */
+    .blog-carousel .owl-stage-outer {
+        margin-top: 44px !important;
+    }
+
+    .blog .owl-nav .owl-prev,
+    .blog .owl-nav .owl-next {
+        top: -44px !important;
+        padding: 4px 18px !important;
+        font-size: 12.5px !important;
+    }
+
+    /* Horizontally Scrollable Market Filter Pills */
+    .nav.nav-pills {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        justify-content: flex-start !important;
+        padding-bottom: 6px !important;
+        scrollbar-width: none;
+    }
+
+    .nav.nav-pills::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav.nav-pills .nav-item {
+        flex-shrink: 0 !important;
+    }
+
+    .nav.nav-pills .nav-link {
+        white-space: nowrap !important;
+        padding: 6px 14px !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* Mobile-Optimized Live Market Table */
+    .table-responsive {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tfx-market-table thead th,
+    .tfx-market-table tbody td {
+        padding: 9px 8px !important;
+        font-size: 0.78rem !important;
+        white-space: nowrap !important;
+    }
+
+    .tfx-btn-buy,
+    .tfx-btn-sell {
+        padding: 5px 10px !important;
+        font-size: 0.75rem !important;
+    }
+
+    /* Footer & Toast adjustments on Phone */
+    .footer .row.g-5 {
+        --bs-gutter-y: 1.5rem !important;
+    }
+
+    #tfx-toast-container {
+        left: 12px !important;
+        right: 12px !important;
+        bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+        max-width: calc(100vw - 24px) !important;
+    }
+}
+
+/* On compact phone screens (<= 640px), hide non-essential desktop columns in 8-column market matrix so Instrument, Bid, Ask, Change & Trade fit cleanly */
+@media (max-width: 640px) {
+    #home-market-tbody tr td:nth-child(2),
+    #home-market-tbody tr td:nth-child(5),
+    #home-market-tbody tr td:nth-child(7),
+    .tfx-market-table thead tr th:nth-child(2),
+    .tfx-market-table thead tr th:nth-child(5),
+    .tfx-market-table thead tr th:nth-child(7) {
+        display: none !important;
+    }
+}
