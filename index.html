@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Prime | Institutional Forex, Crypto &amp; Automated Wealth Brokerage</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="Forex Broker, Trade Forex &amp; Crypto Online, Automated Daily ROI Investment Plans, Instant Crypto Payouts" name="keywords">
+        <meta content="Trade 80+ Forex pairs, Spot Gold, and Crypto with raw ECN spreads from 0.8 pips, allocate into automated daily ROI portfolios, and receive instant crypto &amp; bank payouts." name="description">
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link rel="stylesheet" href="/lib/animate/animate.min.css"/>
+        <link href="/lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+        <link href="/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="/css/enterprise.css" rel="stylesheet">
+        <link href="/css/bootstrap.min.css" rel="stylesheet">
+        <link href="/css/style.css" rel="stylesheet">
+    </head>
+
+    <body>
+
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+        <!-- Live ECN FX & Crypto Ticker Tape -->
+        <div id="tfx-live-ticker-tape" class="tfx-ticker-tape">
+            <span class="text-primary fw-bold"><span class="tfx-pulse-dot me-2"></span>Connecting to Live Global Forex &amp; Crypto Liquidity Stream...</span>
+        </div>
+
+        <!-- Navbar & Hero Start -->
+        <div class="container-fluid position-relative p-0">
+            <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
+                <a href="/" class="navbar-brand p-0">
+                    <h1 class="text-primary"><i class="fas fa-search-dollar me-3"></i><span data-company-name>Prime</span></h1>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto py-0">
+                        <a href="/" class="nav-item nav-link active">Home</a>
+                        <a href="/markets" class="nav-item nav-link">Markets</a>
+                        <a href="/platforms" class="nav-item nav-link">Platforms</a>
+                        <a href="/accounts" class="nav-item nav-link">Accounts &amp; Vaults</a>
+                        <a href="/tools" class="nav-item nav-link">Tools</a>
+                        <a href="/research" class="nav-item nav-link">Research</a>
+                        <a href="/about" class="nav-item nav-link">About</a>
+                        <a href="/contact" class="nav-item nav-link">Contact</a>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 my-3 my-lg-0 flex-shrink-0">
+                        <a href="/login" class="btn btn-light rounded-pill py-2 px-4">Client Portal</a>
+                        <a href="/register" class="btn btn-primary rounded-pill py-2 px-4">Open Account</a>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Carousel Start -->
+            <div class="header-carousel owl-carousel">
+                <div class="header-carousel-item">
+                    <img src="/img/carousel-1.jpg" class="img-fluid w-100" alt="Institutional Forex &amp; Crypto Trading">
+                    <div class="carousel-caption">
+                        <div class="container">
+                            <div class="row gy-0 gx-5">
+                                <div class="col-lg-0 col-xl-5"></div>
+                                <div class="col-xl-7 animated fadeInLeft">
+                                    <div class="text-sm-center text-md-end">
+                                        <h4 class="text-primary text-uppercase fw-bold mb-4">Welcome To <span data-company-name>Prime</span></h4>
+                                        <h1 class="display-4 text-uppercase text-white mb-4">Invest your money with higher return</h1>
+                                        <p class="mb-5 fs-5">Execute live ECN Forex, Stocks, Spot Gold, Bitcoin, and Ethereum orders from 0.8 pips—or allocate capital into automated daily ROI portfolios across our 4 specialized portals.</p>
+                                        <div class="d-flex justify-content-center justify-content-md-end flex-shrink-0 mb-4">
+                                            <a class="btn btn-light rounded-pill py-3 px-4 px-md-5 me-2" href="/register"><i class="fas fa-user-plus me-2"></i> Open Account</a>
+                                            <a class="btn btn-primary rounded-pill py-3 px-4 px-md-5 ms-2" href="/dashboard">Launch Portal</a>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-center justify-content-md-end">
+                                            <h2 class="text-white me-2">Portals:</h2>
+                                            <div class="d-flex justify-content-end ms-2">
+                                                <a class="btn btn-md-square btn-light rounded-circle me-2" href="/portal/individual" title="Personal Portal"><i class="fas fa-user"></i></a>
+                                                <a class="btn btn-md-square btn-light rounded-circle mx-2" href="/portal/joint" title="Joint Family Portal"><i class="fas fa-users"></i></a>
+                                                <a class="btn btn-md-square btn-light rounded-circle mx-2" href="/portal/corporate" title="Corporate Treasury"><i class="fas fa-building"></i></a>
+                                                <a class="btn btn-md-square btn-light rounded-circle ms-2" href="/portal/institutional" title="Institutional Fund"><i class="fas fa-university"></i></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-carousel-item">
+                    <img src="/img/carousel-2.jpg" class="img-fluid w-100" alt="Automated Crypto &amp; Forex Wealth Portfolios">
+                    <div class="carousel-caption">
+                        <div class="container">
+                            <div class="row g-5">
+                                <div class="col-12 animated fadeInUp">
+                                    <div class="text-center">
+                                        <h4 class="text-primary text-uppercase fw-bold mb-4">Welcome To <span data-company-name>Prime</span></h4>
+                                        <h1 class="display-4 text-uppercase text-white mb-4">Trade Global Markets &amp; Earn Daily ROI</h1>
+                                        <p class="mb-5 fs-5">Deposit USD, USDT, Bitcoin, or Ethereum into segregated institutional portfolios. Watch your earnings accrue daily and withdraw your profits anytime with full blockchain &amp; bank wire transparency.</p>
+                                        <div class="d-flex justify-content-center flex-shrink-0 mb-4">
+                                            <a class="btn btn-light rounded-pill py-3 px-4 px-md-5 me-2" href="/accounts"><i class="fas fa-seedling me-2"></i> Explore ROI Plans</a>
+                                            <a class="btn btn-primary rounded-pill py-3 px-4 px-md-5 ms-2" href="/markets">View Live Markets</a>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <h2 class="text-white me-2">Connect:</h2>
+                                            <div class="d-flex justify-content-end ms-2">
+                                                <a class="btn btn-md-square btn-light rounded-circle me-2" href="/markets"><i class="fas fa-chart-line"></i></a>
+                                                <a class="btn btn-md-square btn-light rounded-circle mx-2" href="/tools"><i class="fas fa-calculator"></i></a>
+                                                <a class="btn btn-md-square btn-light rounded-circle mx-2" href="/research"><i class="fas fa-newspaper"></i></a>
+                                                <a class="btn btn-md-square btn-light rounded-circle ms-2" href="/contact"><i class="fas fa-headset"></i></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Carousel End -->
+        </div>
+        <!-- Navbar & Hero End -->
+
+        <!-- About Start -->
+        <div class="container-fluid about py-5">
+            <div class="container py-5">
+                <div class="row g-5 align-items-center">
+                    <div class="col-xl-7 wow fadeInLeft" data-wow-delay="0.2s">
+                        <div>
+                            <h4 class="text-primary">Corporate Entity &bull; Segregated Controls</h4>
+                            <h1 class="display-5 mb-4">Engineered for Commercial Trust &amp; Financial Accountability.</h1>
+                            <p class="mb-4"><strong data-company-legal>Prime Markets LLC</strong> operates an institutional brokerage, digital asset custody, and structured wealth administration infrastructure governed by strict separation of duties.</p>
+                            <div class="row g-4">
+                                <div class="col-md-6 col-lg-6 col-xl-6">
+                                    <div class="d-flex">
+                                        <div><i class="fas fa-user-check fa-3x text-primary"></i></div>
+                                        <div class="ms-4">
+                                            <h4>Four-Eyes Operations Model</h4>
+                                            <p>No single administrative operator holds unchecked unilateral control across client onboarding, treasury payouts, and market execution risk.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-6 col-xl-6">
+                                    <div class="d-flex">
+                                        <div><i class="bi bi-shield-lock-fill fa-3x text-primary"></i></div>
+                                        <div class="ms-4">
+                                            <h4>Cryptographic Custody Safeguards</h4>
+                                            <p>Fernet AES-128-CBC + HMAC-SHA256 PII field encryption, RFC-6238 TOTP 2FA, and private out-of-webroot KYC document vaults.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <a href="/about" class="btn btn-primary rounded-pill py-3 px-5 flex-shrink-0">Segregated Institutional Governance</a>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="d-flex">
+                                        <i class="fas fa-phone-alt fa-2x text-primary me-4"></i>
+                                        <div>
+                                            <h4>Call Us</h4>
+                                            <p class="mb-0 fs-5" style="letter-spacing: 1px;" data-company-phone>+1 (312) 981-0499</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-5 wow fadeInRight" data-wow-delay="0.2s">
+                        <div class="bg-primary rounded position-relative overflow-hidden">
+                            <img src="/img/about-2.png" class="img-fluid rounded w-100" alt="Trading Platform">
+                            <div style="position: absolute; top: -15px; right: -15px;">
+                                <img src="/img/about-3.png" class="img-fluid" style="width: 150px; height: 150px; opacity: 0.7;" alt="">
+                            </div>
+                            <div style="position: absolute; top: -20px; left: 10px; transform: rotate(90deg);">
+                                <img src="/img/about-4.png" class="img-fluid" style="width: 100px; height: 150px; opacity: 0.9;" alt="">
+                            </div>
+                            <div class="rounded-bottom">
+                                <img src="/img/about-5.jpg" class="img-fluid rounded-bottom w-100" alt="Institutional Desk">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- About End -->
+
+        <!-- Services Start -->
+        <div class="container-fluid service pb-5">
+            <div class="container pb-5">
+                <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.2s" style="max-width: 800px;">
+                    <h4 class="text-primary">Security Controls &amp; Institutional Services</h4>
+                    <h1 class="display-5 mb-4">Cryptographic Data &amp; Custody Safeguards</h1>
+                    <p class="mb-0">Engineered for rapid ECN order execution, automated daily ROI wealth growth, and defense-in-depth cryptographic custody protection.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="service-item h-100">
+                            <div class="service-img">
+                                <img src="/img/service-1.jpg" class="img-fluid rounded-top w-100" alt="Fernet PII Field Encryption">
+                            </div>
+                            <div class="rounded-bottom p-4">
+                                <a href="/legal" class="h4 d-inline-block mb-3">Fernet PII Field Encryption</a>
+                                <p class="mb-4">National tax IDs, SSNs, and registration identifiers are encrypted at rest via AES-128-CBC + HMAC-SHA256 before database persistence and displayed masked.</p>
+                                <a class="btn btn-primary rounded-pill py-2 px-4" href="/legal">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.4s">
+                        <div class="service-item h-100">
+                            <div class="service-img">
+                                <img src="/img/service-2.jpg" class="img-fluid rounded-top w-100" alt="RFC-6238 TOTP &amp; Session Revocation">
+                            </div>
+                            <div class="rounded-bottom p-4">
+                                <a href="/login" class="h4 d-inline-block mb-3">RFC-6238 TOTP &amp; Session Revocation</a>
+                                <p class="mb-4">Hardware/App QR code 2FA with single-use hashed backup recovery codes and real-time remote JTI device revocation.</p>
+                                <a class="btn btn-primary rounded-pill py-2 px-4" href="/login">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.6s">
+                        <div class="service-item h-100">
+                            <div class="service-img">
+                                <img src="/img/service-3.jpg" class="img-fluid rounded-top w-100" alt="Private Out-of-Webroot KYC Vault">
+                            </div>
+                            <div class="rounded-bottom p-4">
+                                <a href="/onboarding" class="h4 d-inline-block mb-3">Private Out-of-Webroot KYC Vault</a>
+                                <p class="mb-4">Identity documents are stored outside public web paths, validated via binary magic headers, checksummed, and served only to authorized Compliance staff.</p>
+                                <a class="btn btn-primary rounded-pill py-2 px-4" href="/onboarding">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="service-item h-100">
+                            <div class="service-img">
+                                <img src="/img/service-4.jpg" class="img-fluid rounded-top w-100" alt="Multi-Asset ECN Execution">
+                            </div>
+                            <div class="rounded-bottom p-4">
+                                <a href="/markets" class="h4 d-inline-block mb-3">Multi-Asset ECN Execution</a>
+                                <p class="mb-4">Full HTML5 candlestick charting, EMA/RSI quant signals, Market/Limit/Stop orders, and automatic Stop-Loss/Take-Profit execution.</p>
+                                <a class="btn btn-primary rounded-pill py-2 px-4" href="/markets">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.4s">
+                        <div class="service-item h-100">
+                            <div class="service-img">
+                                <img src="/img/service-5.jpg" class="img-fluid rounded-top w-100" alt="Automated Daily ROI Plans">
+                            </div>
+                            <div class="rounded-bottom p-4">
+                                <a href="/accounts" class="h4 d-inline-block mb-3">Automated Daily ROI Plans</a>
+                                <p class="mb-4">Allocate capital into managed copy-trading and arbitrage vaults earning daily ROI distributions with 100% principal return at maturity.</p>
+                                <a class="btn btn-primary rounded-pill py-2 px-4" href="/accounts">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.6s">
+                        <div class="service-item h-100">
+                            <div class="service-img">
+                                <img src="/img/service-6.jpg" class="img-fluid rounded-top w-100" alt="4 Dedicated Client Portals">
+                            </div>
+                            <div class="rounded-bottom p-4">
+                                <a href="/platforms" class="h4 d-inline-block mb-3">4 Dedicated Client Portals</a>
+                                <p class="mb-4">Choose Personal Wealth, 2-Person Joint Family Office, Corporate Treasury ERP, or Institutional Fund Prime Terminal.</p>
+                                <a class="btn btn-primary rounded-pill py-2 px-4" href="/platforms">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Services End -->
+
+        <!-- Live Institutional Pricing & Spreads Matrix Start -->
+        <div class="container-fluid tfx-dark-section py-5" id="live-spreads-section">
+            <div class="container py-4">
+                <div class="row align-items-end mb-4">
+                    <div class="col-lg-7">
+                        <span class="tfx-badge-emerald mb-2 d-inline-block"><span class="tfx-pulse-dot me-2"></span>LIVE GLOBAL FOREX, STOCKS, GOLD &amp; CRYPTO LIQUIDITY FEED</span>
+                        <h2 class="display-6 text-white fw-bold mb-2">Live Market Prices &amp; Institutional Spreads</h2>
+                        <p class="text-muted mb-0">Real-time global pricing across G10 Forex pairs, Direct Equities, Spot Gold, Bitcoin, Ethereum, and Global Indices.</p>
+                    </div>
+                    <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
+                        <div class="btn-group btn-group-sm flex-wrap">
+                            <button type="button" class="btn btn-outline-light active btn-primary" data-tfx-cat="ALL">All Markets</button>
+                            <button type="button" class="btn btn-outline-light" data-tfx-cat="FOREX">FX Pairs</button>
+                            <button type="button" class="btn btn-outline-light" data-tfx-cat="EQUITIES">Equities</button>
+                            <button type="button" class="btn btn-outline-light" data-tfx-cat="METALS">Metals</button>
+                            <button type="button" class="btn btn-outline-light" data-tfx-cat="CRYPTO">Crypto</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tfx-card-dark p-3">
+                    <div class="table-responsive">
+                        <table class="tfx-market-table">
+                            <thead>
+                                <tr>
+                                    <th>Instrument</th>
+                                    <th>Asset Class</th>
+                                    <th>Sell (Bid)</th>
+                                    <th>Buy (Ask)</th>
+                                    <th>Min Spread</th>
+                                    <th>24h Chg</th>
+                                    <th>Margin (Leverage)</th>
+                                    <th>Cash Rebate</th>
+                                    <th class="text-end">Direct Execution</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tfx-pricing-tbody">
+                                <tr><td colspan="9" class="text-center text-muted py-4">Streaming live global prices...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Live Institutional Pricing & Spreads Matrix End -->
+
+        <!-- Blog Start -->
+        <div class="container-fluid blog py-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.2s" style="max-width: 800px;">
+                    <h4 class="text-primary">Our Blog &amp; News</h4>
+                    <h1 class="display-5 mb-4">Articles For Pro Traders</h1>
+                    <p class="mb-0">Daily macro commentary, G10 central bank analysis, and quantitative setups from our global research desk.</p>
+                </div>
+                <div class="owl-carousel blog-carousel wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="blog-item p-4">
+                        <div class="blog-img mb-4">
+                            <img src="/img/service-1.jpg" class="img-fluid w-100 rounded" alt="">
+                            <div class="blog-title">
+                                <a href="/research" class="btn">G10 FX &amp; Macro</a>
+                            </div>
+                        </div>
+                        <a href="/research" class="h4 d-inline-block mb-3">Central Bank Rate Path &amp; EUR/USD Liquidity Outlook</a>
+                        <p class="mb-4">Institutional FX flows across London and New York desks concentrate around key real-yield differentials with 50:1 leverage.</p>
+                        <div class="d-flex align-items-center">
+                            <img src="/img/testimonial-1.jpg" class="img-fluid rounded-circle" style="width: 60px; height: 60px;" alt="">
+                            <div class="ms-3">
+                                <h5>Global Macro Desk</h5>
+                                <p class="mb-0">Institutional Research</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="blog-item p-4">
+                        <div class="blog-img mb-4">
+                            <img src="/img/service-2.jpg" class="img-fluid w-100 rounded" alt="">
+                            <div class="blog-title">
+                                <a href="/research" class="btn">Direct Equities</a>
+                            </div>
+                        </div>
+                        <a href="/research" class="h4 d-inline-block mb-3">AI Semiconductor &amp; Sovereign Tech Basket Flows</a>
+                        <p class="mb-4">Direct fractional and institutional share execution on NVDA, AAPL, MSFT, and ASML with real-time portfolio margining.</p>
+                        <div class="d-flex align-items-center">
+                            <img src="/img/testimonial-2.jpg" class="img-fluid rounded-circle" style="width: 60px; height: 60px;" alt="">
+                            <div class="ms-3">
+                                <h5>Equities Strategy Desk</h5>
+                                <p class="mb-0">Quantitative Execution</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="blog-item p-4">
+                        <div class="blog-img mb-4">
+                            <img src="/img/service-3.jpg" class="img-fluid w-100 rounded" alt="">
+                            <div class="blog-title">
+                                <a href="/research" class="btn">Precious Metals</a>
+                            </div>
+                        </div>
+                        <a href="/research" class="h4 d-inline-block mb-3">Spot Gold (XAU/USD) Physical Bullion &amp; Reserve Demand</a>
+                        <p class="mb-4">Correlation models between sovereign real yields and XAU/USD highlight sustained institutional hedging demand.</p>
+                        <div class="d-flex align-items-center">
+                            <img src="/img/testimonial-3.jpg" class="img-fluid rounded-circle" style="width: 60px; height: 60px;" alt="">
+                            <div class="ms-3">
+                                <h5>Commodities Desk</h5>
+                                <p class="mb-0">Bullion &amp; Energy</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="blog-item p-4">
+                        <div class="blog-img mb-4">
+                            <img src="/img/service-4.jpg" class="img-fluid w-100 rounded" alt="">
+                            <div class="blog-title">
+                                <a href="/research" class="btn">Digital Assets</a>
+                            </div>
+                        </div>
+                        <a href="/research" class="h4 d-inline-block mb-3">Institutional BTC/USD &amp; ETH/USD Segregated Settlement</a>
+                        <p class="mb-4">Multi-signature custody vaults and instant stablecoin settlement rails power 24/7 digital asset execution.</p>
+                        <div class="d-flex align-items-center">
+                            <img src="/img/testimonial-1.jpg" class="img-fluid rounded-circle" style="width: 60px; height: 60px;" alt="">
+                            <div class="ms-3">
+                                <h5>Digital Asset Prime</h5>
+                                <p class="mb-0">24/7 Crypto Desk</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Blog End -->
+
+        <!-- Team Start -->
+        <div class="container-fluid team pb-5">
+            <div class="container pb-5">
+                <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.2s" style="max-width: 820px;">
+                    <h4 class="text-primary">Four-Eyes Operations Model</h4>
+                    <h1 class="display-5 mb-4">Segregated Back-Office Desks</h1>
+                    <p class="mb-0">No single administrative operator holds unchecked unilateral control across client onboarding, treasury payouts, and market execution risk.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="team-item">
+                            <div class="team-img">
+                                <img src="/img/team-1.jpg" class="img-fluid" alt="Compliance Officer Desk">
+                            </div>
+                            <div class="team-title">
+                                <h4 class="mb-2">Compliance Officer Desk</h4>
+                                <p class="mb-0 small">Reviews 5-step entity profiles, suitability scoring, PEP declarations, and SHA-256 verified KYC/KYB files prior to live enablement.</p>
+                            </div>
+                            <div class="team-icon">
+                                <a class="btn btn-primary btn-sm-square rounded-circle me-3" href="/onboarding"><i class="fas fa-id-card"></i></a>
+                                <a class="btn btn-primary btn-sm-square rounded-circle me-0" href="/contact"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.4s">
+                        <div class="team-item">
+                            <div class="team-img">
+                                <img src="/img/team-2.jpg" class="img-fluid" alt="Treasury Settlement Desk">
+                            </div>
+                            <div class="team-title">
+                                <h4 class="mb-2">Treasury Settlement Desk</h4>
+                                <p class="mb-0 small">Clears Fedwire, SWIFT, and on-chain payouts with address whitelist verification, TXHash capture, and double-entry ledger clearing.</p>
+                            </div>
+                            <div class="team-icon">
+                                <a class="btn btn-primary btn-sm-square rounded-circle me-3" href="/accounts"><i class="fas fa-university"></i></a>
+                                <a class="btn btn-primary btn-sm-square rounded-circle me-0" href="/contact"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.6s">
+                        <div class="team-item">
+                            <div class="team-img">
+                                <img src="/img/team-3.jpg" class="img-fluid" alt="Dealing &amp; Risk Desk">
+                            </div>
+                            <div class="team-title">
+                                <h4 class="mb-2">Dealing &amp; Risk Desk</h4>
+                                <p class="mb-0 small">Monitors real-time symbol net long/short exposure, swap/spread curves, and automated 50% margin liquidation thresholds.</p>
+                            </div>
+                            <div class="team-icon">
+                                <a class="btn btn-primary btn-sm-square rounded-circle me-3" href="/markets"><i class="fas fa-chart-line"></i></a>
+                                <a class="btn btn-primary btn-sm-square rounded-circle me-0" href="/contact"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.8s">
+                        <div class="team-item">
+                            <div class="team-img">
+                                <img src="/img/team-4.jpg" class="img-fluid" alt="Principal Governance">
+                            </div>
+                            <div class="team-title">
+                                <h4 class="mb-2">Principal Governance</h4>
+                                <p class="mb-0 small">Oversees white-label brand identity, segregated custody wallets, role assignments (RBAC), and immutable audit trail reviews.</p>
+                            </div>
+                            <div class="team-icon">
+                                <a class="btn btn-primary btn-sm-square rounded-circle me-3" href="/legal"><i class="fas fa-shield-alt"></i></a>
+                                <a class="btn btn-primary btn-sm-square rounded-circle me-0" href="/contact"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Team End -->
+
+        <!-- Footer Start -->
+        <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
+            <div class="container py-5 border-start-0 border-end-0" style="border: 1px solid; border-color: rgb(255, 255, 255, 0.08);">
+                <div class="row g-5">
+                    <div class="col-md-6 col-lg-6 col-xl-4">
+                        <div class="footer-item">
+                            <a href="/" class="p-0">
+                                <h4 class="text-white"><i class="fas fa-search-dollar me-3"></i><span data-company-name>Prime</span></h4>
+                            </a>
+                            <p class="text-primary fw-bold mb-2" data-company-legal>Prime Markets LLC</p>
+                            <p class="mb-4" data-company-tagline>Institutional Prime Brokerage, Digital Asset Custody &amp; Structured Wealth Administration.</p>
+                            <div class="d-flex">
+                                <a href="/dashboard" class="bg-primary d-flex rounded align-items-center py-2 px-3 me-2">
+                                    <i class="fas fa-desktop text-white"></i>
+                                    <div class="ms-3">
+                                        <small class="text-white">Launch Client</small>
+                                        <h6 class="text-white mb-0">Trading Portal</h6>
+                                    </div>
+                                </a>
+                                <a href="/admin" class="bg-dark d-flex rounded align-items-center py-2 px-3 ms-2">
+                                    <i class="fas fa-user-shield text-primary"></i>
+                                    <div class="ms-3">
+                                        <small class="text-white">Company Owner</small>
+                                        <h6 class="text-white mb-0">Admin Console</h6>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-2">
+                        <div class="footer-item">
+                            <h4 class="text-white mb-4">Trading</h4>
+                            <a href="/markets"><i class="fas fa-angle-right me-2"></i> Markets</a>
+                            <a href="/platforms"><i class="fas fa-angle-right me-2"></i> Platforms</a>
+                            <a href="/tools"><i class="fas fa-angle-right me-2"></i> Tools</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-3">
+                        <div class="footer-item">
+                            <h4 class="text-white mb-4">Onboarding</h4>
+                            <a href="/accounts"><i class="fas fa-angle-right me-2"></i> Account Tiers</a>
+                            <a href="/onboarding"><i class="fas fa-angle-right me-2"></i> KYC Intake</a>
+                            <a href="/dashboard"><i class="fas fa-angle-right me-2"></i> Terminal</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-3">
+                        <div class="footer-item">
+                            <h4 class="text-white mb-4">Governance</h4>
+                            <a href="/about"><i class="fas fa-angle-right me-2"></i> About Us</a>
+                            <a href="/legal"><i class="fas fa-angle-right me-2"></i> Risk Disclosures</a>
+                            <a href="/contact"><i class="fas fa-angle-right me-2"></i> Contact Desk</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+
+        <!-- Copyright Start -->
+        <div class="container-fluid copyright py-4">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-md-6 text-center text-md-start mb-md-0">
+                        <span class="text-body"><a href="/" class="border-bottom text-white"><i class="fas fa-copyright text-light me-2"></i><span data-company-name>Prime</span></a>, All rights reserved.</span>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end text-body">
+                        <span data-company-license>Tier-1 Segregated Institutional Custody</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Copyright End -->
+
+        <!-- Back to Top -->
+        <a href="/" class="btn btn-primary btn-lg-square rounded-circle back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+        <!-- JavaScript Libraries -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/lib/wow/wow.min.js"></script>
+        <script src="/lib/easing/easing.min.js"></script>
+        <script src="/lib/waypoints/waypoints.min.js"></script>
+        <script src="/lib/counterup/counterup.min.js"></script>
+        <script src="/lib/lightbox/js/lightbox.min.js"></script>
+        <script src="/lib/owlcarousel/owl.carousel.min.js"></script>
+
+        <!-- Template Javascript -->
+        <script src="/js/main.js"></script>
+        <script src="/js/core-sdk.js"></script>
+        <script src="/js/enterprise-ui.js"></script>
+    </body>
+
+</html>

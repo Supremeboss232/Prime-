@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple 5-Step ID Verification | Prime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <style>
+    .onb-panel { display: none; background: rgba(15,23,42,0.72); border: 1px solid rgba(148,163,184,0.22); border-radius: 18px; padding: 20px; }
+    .onb-panel.active { display: block; animation: lovModalPop 0.18s ease; }
+    .onb-dropzone { border: 2px dashed rgba(52,211,153,0.45); border-radius: 14px; padding: 20px; text-align: center; background: rgba(2,6,23,0.55); cursor: pointer; transition: 0.15s; }
+    .onb-dropzone:hover, .onb-dropzone.drag { border-color: #10b981; background: rgba(16,185,129,0.12); }
+    .onb-alert { padding: 11px 14px; border-radius: 12px; margin-bottom: 14px; font-size: 13px; display: none; font-weight: 600; }
+    .onb-alert.err { display: block; background: rgba(244,63,94,0.16); border: 1px solid rgba(244,63,94,0.45); color: #fecaca; }
+    .onb-alert.ok { display: block; background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.45); color: #a7f3d0; }
+    .onb-chk-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 12px; background: rgba(15,23,42,0.85); border: 1px solid rgba(148,163,184,0.2); font-size: 12.5px; margin-bottom: 8px; }
+    .onb-chk-row.pass { border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.1); }
+  </style>
+</head>
+<body class="lovable-auth-body">
+
+  <!-- Minimal Top Bar (Never logs the user out) -->
+  <header class="lov-topbar">
+    <a href="/dashboard" class="ent-brand">
+      <div class="ent-brand-mark" data-company-badge>SP</div>
+      <div class="ent-brand-text">
+        <span class="ent-brand-title" data-company-name>Prime</span>
+        <span class="ent-brand-sub">Simple 5-Step Account &amp; ID Verification</span>
+      </div>
+    </a>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span id="stageBadge" class="ent-badge ent-badge-amber">LOADING</span>
+      <button type="button" class="lov-pill-btn emerald" data-lov-open="onbChecklistModal">
+        Verification Progress (<span id="dossierPctLabel" class="mono-num">0%</span>) &#9745;
+      </button>
+      <button type="button" class="lov-pill-btn violet" data-lov-open="onbVaultDocsModal">Uploaded Files</button>
+      <a href="/dashboard" class="lov-pill-btn">Return to My Account &rarr;</a>
+    </div>
+  </header>
+
+  <!-- Centered Compact Lovable Onboarding Hub Card (Zero Spread) -->
+  <main class="lov-stage-wrap">
+    <div class="lov-card lov-card-onb">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+        <div>
+          <span class="lov-kicker" id="onbTrackEyebrow">Step-by-Step Account Verification</span>
+          <h1 class="lov-title" id="onbTrackTitle">Verify Your Identity</h1>
+          <p class="lov-sub" id="onbTrackSubtitle" style="margin-bottom:10px;">Tap through the 5 quick steps below to unlock deposits, trading, and withdrawals.</p>
+        </div>
+        <div id="suitScoreDisplay" style="background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);padding:8px 12px;border-radius:14px;display:none;text-align:right;">
+          <div style="font-size:10px;color:#a7f3d0;font-weight:700;">EXPERIENCE SCORE</div>
+          <strong id="suitScoreVal" class="mono-num" style="font-size:14px;color:#34d399;">0 / 100</strong>
+        </div>
+      </div>
+
+      <!-- Compact Progress Bar -->
+      <div style="height:7px;background:rgba(148,163,184,0.18);border-radius:999px;overflow:hidden;margin-bottom:14px;">
+        <div id="dossierPctBar" style="height:100%;width:0%;background:linear-gradient(90deg,#10b981,#38bdf8);transition:width 0.3s ease;"></div>
+      </div>
+
+      <div id="onbAlert" class="onb-alert"></div>
+
+      <!-- 5 Interactive Step Tiles -->
+      <div class="lov-step-grid">
+        <button type="button" class="lov-step-card onb-step-pill active" data-step="1">
+          <strong>Step 1</strong>
+          <span>Account Type</span>
+        </button>
+        <button type="button" class="lov-step-card onb-step-pill" data-step="2">
+          <strong>Step 2</strong>
+          <span>Your Details</span>
+        </button>
+        <button type="button" class="lov-step-card onb-step-pill" data-step="3">
+          <strong>Step 3</strong>
+          <span>Quick Quiz</span>
+        </button>
+        <button type="button" class="lov-step-card onb-step-pill" data-step="4">
+          <strong>Step 4</strong>
+          <span>Upload ID</span>
+        </button>
+        <button type="button" class="lov-step-card onb-step-pill" data-step="5">
+          <strong>Step 5</strong>
+          <span>Sign &amp; Finish</span>
+        </button>
+      </div>
+
+      <!-- =====================================================================
+           STEP 1 PANEL: ACCOUNT TYPE & OPTIONAL PARTNER / COMPANY MODAL
+           ===================================================================== -->
+      <section class="onb-panel active" data-panel="1">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;font-size:17px;font-weight:800;">Step 1: Confirm Your Account Type</h2>
+            <p style="color:#94a3b8;font-size:12.5px;margin:2px 0 0;">Choose whether this account is for yourself, a 2-person family account, a company, or a fund.</p>
+          </div>
+          <button type="button" class="lov-pill-btn violet" id="btnOpenOnbEntityModal" data-lov-open="onbEntityDetailsModal" style="display:none;">
+            + Edit Partner / Company Info
+          </button>
+        </div>
+
+        <div style="display:grid;gap:14px;">
+          <div>
+            <label for="onbEntityType" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:6px;">Which Portal Are You Using?</label>
+            <select id="onbEntityType" class="ent-input-dark ent-select" style="border-radius:12px;">
+              <option value="INDIVIDUAL">1. Personal Account (Individual Investor)</option>
+              <option value="JOINT">2. Joint Family Account (2-Person Shared Account)</option>
+              <option value="CORPORATE">3. Corporate Business Account (Company Treasury)</option>
+              <option value="INSTITUTIONAL">4. Institutional Fund Account (Hedge Fund / Pro)</option>
+            </select>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;">
+            <button type="button" class="lov-pill-btn emerald" data-lov-open="onbChecklistModal">View 5-Point Checklist</button>
+            <button type="button" class="ent-btn ent-btn-primary" data-go-step="2" style="padding:10px 18px;border-radius:12px;">Next: Step 2 (Your Details) &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           STEP 2 PANEL: PERSONAL DETAILS & ENCRYPTED TAX ID
+           ===================================================================== -->
+      <section class="onb-panel" data-panel="2">
+        <h2 style="margin:0 0 4px;font-size:17px;font-weight:800;">Step 2: Your Legal Name, Address &amp; Tax ID</h2>
+        <p style="color:#94a3b8;font-size:12.5px;margin:0 0 14px;">Your Tax ID / SSN is encrypted automatically so it stays 100% private.</p>
+
+        <div style="display:grid;gap:12px;">
+          <div class="ent-grid-2" style="gap:12px;">
+            <div>
+              <label for="onbLegalName" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:4px;">Full Legal Name (As on ID)</label>
+              <input id="onbLegalName" type="text" class="ent-input-dark" placeholder="Enter Full Legal Name" required style="border-radius:12px;">
+            </div>
+            <div>
+              <label for="onbDob" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:4px;">Date of Birth</label>
+              <input id="onbDob" type="date" class="ent-input-dark" value="1988-05-15" style="border-radius:12px;">
+            </div>
+          </div>
+
+          <div class="ent-grid-2" style="gap:12px;">
+            <div>
+              <label for="onbNationality" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:4px;">Country</label>
+              <input id="onbNationality" type="text" class="ent-input-dark" value="United States" style="border-radius:12px;">
+            </div>
+            <div>
+              <label for="onbTaxId" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:4px;">Tax ID / SSN / National ID <span id="maskedTaxHint" style="color:#34d399;"></span></label>
+              <input id="onbTaxId" type="password" class="ent-input-dark mono-num" placeholder="Enter SSN / Tax ID" style="border-radius:12px;">
+            </div>
+          </div>
+
+          <div>
+            <label for="onbAddress" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:4px;">Home or Company Street Address</label>
+            <input id="onbAddress" type="text" class="ent-input-dark" placeholder="Street, City, Postal Code" style="border-radius:12px;">
+          </div>
+
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#cbd5e1;cursor:pointer;">
+            <input id="onbPep" type="checkbox">
+            <span>Check only if you hold a senior government or public office (PEP).</span>
+          </label>
+
+          <div style="display:flex;justify-content:space-between;margin-top:4px;">
+            <button type="button" class="lov-pill-btn" data-go-step="1">&larr; Back</button>
+            <button type="button" id="saveProfileBtn" class="ent-btn ent-btn-primary" style="padding:10px 18px;border-radius:12px;">Save Details &amp; Go to Step 3 &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           STEP 3 PANEL: QUICK EXPERIENCE & SAFETY QUIZ
+           ===================================================================== -->
+      <section class="onb-panel" data-panel="3">
+        <h2 style="margin:0 0 4px;font-size:17px;font-weight:800;">Step 3: Quick Financial &amp; Safety Check</h2>
+        <p style="color:#94a3b8;font-size:12.5px;margin:0 0 14px;">Select your approximate income range and answer 2 quick safety questions.</p>
+
+        <div style="display:grid;gap:12px;">
+          <div class="ent-grid-2" style="gap:12px;">
+            <div>
+              <label for="onbIncome" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:4px;">Approximate Yearly Income</label>
+              <select id="onbIncome" class="ent-input-dark ent-select" style="border-radius:12px;">
+                <option value="$25,000 - $50,000">$25,000 - $50,000</option>
+                <option value="$50,000 - $100,000">$50,000 - $100,000</option>
+                <option value="$100,000 - $250,000" selected>$100,000 - $250,000</option>
+                <option value="$250,000 - $500,000">$250,000 - $500,000</option>
+                <option value="$500,000+">$500,000+</option>
+              </select>
+            </div>
+            <div>
+              <label for="onbNetWorth" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:4px;">Total Savings &amp; Investments</label>
+              <select id="onbNetWorth" class="ent-input-dark ent-select" style="border-radius:12px;">
+                <option value="$10,000 - $50,000">$10,000 - $50,000</option>
+                <option value="$50,000 - $250,000" selected>$50,000 - $250,000</option>
+                <option value="$250,000 - $1,000,000">$250,000 - $1,000,000</option>
+                <option value="$1,000,000+">$1,000,000+</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ent-grid-2" style="gap:12px;">
+            <div>
+              <label for="onbSource" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:4px;">Where Do Your Funds Come From?</label>
+              <select id="onbSource" class="ent-input-dark ent-select" style="border-radius:12px;">
+                <option value="Employment & Executive Compensation">Salary / Employment Income</option>
+                <option value="Corporate Treasury & Business Revenue">Business Revenue / Company Cash</option>
+                <option value="Realized Equities / Crypto Portfolio">Investments / Stocks / Crypto</option>
+                <option value="Inheritance / Family Trust">Family Savings / Inheritance</option>
+              </select>
+            </div>
+            <div>
+              <label for="onbExp" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:4px;">Investing Experience</label>
+              <select id="onbExp" class="ent-input-dark ent-select" style="border-radius:12px;">
+                <option value="Under 1 Year">Under 1 Year</option>
+                <option value="1-3 Years Active" selected>1-3 Years</option>
+                <option value="3-5 Years Multi-Asset">3-5 Years</option>
+                <option value="5+ Years Institutional FX">5+ Years</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ent-grid-2" style="gap:12px;">
+            <div>
+              <label for="quizMargin" style="display:block;font-size:11.5px;font-weight:700;color:#cbd5e1;margin-bottom:4px;">Question 1: What happens if trade safety margin drops below 50%?</label>
+              <select id="quizMargin" class="ent-input-dark ent-select" style="border-radius:12px;">
+                <option value="Automatic margin liquidation stops out open positions">Automatic margin liquidation stops out open positions</option>
+                <option value="Nothing happens until month end">Nothing happens until month end</option>
+              </select>
+            </div>
+            <div>
+              <label for="quizLev" style="display:block;font-size:11.5px;font-weight:700;color:#cbd5e1;margin-bottom:4px;">Question 2: How does leverage affect your trade?</label>
+              <select id="quizLev" class="ent-input-dark ent-select" style="border-radius:12px;">
+                <option value="Amplifies both potential profits and potential losses">Amplifies both potential profits and potential losses</option>
+                <option value="Guarantees fixed risk regardless of volatility">Guarantees fixed risk regardless of volatility</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;margin-top:4px;">
+            <button type="button" class="lov-pill-btn" data-go-step="2">&larr; Back</button>
+            <button type="button" id="saveSuitabilityBtn" class="ent-btn ent-btn-primary" style="padding:10px 18px;border-radius:12px;">Save Quiz &amp; Go to Step 4 &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           STEP 4 PANEL: UPLOAD PHOTO ID & PROOF OF ADDRESS
+           ===================================================================== -->
+      <section class="onb-panel" data-panel="4">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0;font-size:17px;font-weight:800;">Step 4: Upload Photo ID &amp; Proof of Address</h2>
+            <p style="color:#94a3b8;font-size:12.5px;margin:2px 0 0;">Upload 1 Photo ID (`GOV_ID_FRONT`) and 1 Address Document (`PROOF_OF_ADDRESS`).</p>
+          </div>
+          <button type="button" class="lov-pill-btn violet" data-lov-open="onbVaultDocsModal">View Uploaded Files &nearr;</button>
+        </div>
+
+        <div style="display:grid;gap:12px;margin-bottom:14px;">
+          <div>
+            <label for="kycDocType" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:5px;">1. Pick Which Document You Are Uploading</label>
+            <select id="kycDocType" class="ent-input-dark ent-select" style="border-radius:12px;">
+              <option value="GOV_ID_FRONT">1. Photo ID / Passport / Driver's License (Required *)</option>
+              <option value="PROOF_OF_ADDRESS">2. Proof of Address — Bank Statement or Utility Bill (Required *)</option>
+              <option value="GOV_ID_BACK">3. Back of ID Card (Optional)</option>
+              <option value="CORPORATE_CERT">4. Company Registration Certificate (For Companies)</option>
+            </select>
+          </div>
+
+          <div id="kycDropzone" class="onb-dropzone">
+            <div style="font-weight:800;font-size:14px;color:#34d399;margin-bottom:4px;">Tap Here to Choose File (or Drag &amp; Drop)</div>
+            <div style="font-size:11.5px;color:#94a3b8;">Accepts PDF, PNG, or JPG (up to 8 MB)</div>
+            <input id="kycFileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" style="display:none;">
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;">
+          <button type="button" class="lov-pill-btn" data-go-step="3">&larr; Back</button>
+          <button type="button" class="ent-btn ent-btn-primary" data-go-step="5" style="padding:10px 18px;border-radius:12px;">Next: Step 5 (Sign &amp; Finish) &rarr;</button>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           STEP 5 PANEL: SIGN & SUBMIT FOR APPROVAL
+           ===================================================================== -->
+      <section class="onb-panel" data-panel="5">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0;font-size:17px;font-weight:800;">Step 5: Type Your Name to Sign &amp; Finish</h2>
+            <p style="color:#94a3b8;font-size:12.5px;margin:2px 0 0;">Check the agreement box, type your full legal name, and click Submit.</p>
+          </div>
+          <button type="button" class="lov-pill-btn amber" data-lov-open="onbAgreementModal">Read Full Agreement &nearr;</button>
+        </div>
+
+        <div style="display:grid;gap:12px;">
+          <label style="display:flex;align-items:center;gap:10px;font-size:12.5px;color:#e2e8f0;cursor:pointer;padding:10px 12px;border-radius:12px;background:rgba(2,6,23,0.5);border:1px solid rgba(148,163,184,0.2);">
+            <input id="onbRiskAck" type="checkbox">
+            <span>I confirm my details are accurate and agree to the <button type="button" data-lov-open="onbAgreementModal" style="background:none;border:none;color:#34d399;font-weight:700;text-decoration:underline;cursor:pointer;padding:0;">Account &amp; Risk Agreement</button>.</span>
+          </label>
+
+          <div>
+            <label for="onbSignature" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:5px;">Digital Signature (Type Your Full Legal Name)</label>
+            <input id="onbSignature" type="text" class="ent-input-dark" placeholder="Type your Full Legal Name" style="font-style:italic;font-size:15px;border-radius:12px;">
+          </div>
+
+          <div style="display:flex;justify-content:space-between;margin-top:4px;">
+            <button type="button" class="lov-pill-btn" data-go-step="4">&larr; Back</button>
+            <button type="button" id="submitOnboardingBtn" class="ent-btn ent-btn-primary" style="padding:11px 20px;border-radius:12px;font-weight:800;">Submit My Verification Now &check;</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       OVERLAPPING MODAL 1: PARTNER / COMPANY DETAILS (FOR JOINT / CORP / FUND)
+       ========================================================================= -->
+  <div class="lov-modal-backdrop" id="onbEntityDetailsModal">
+    <div class="lov-modal-window">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <span class="lov-kicker" style="margin-bottom:4px;">PORTAL OWNERSHIP DETAILS</span>
+          <h3 style="margin:0;font-size:18px;font-weight:800;">Partner or Company Information</h3>
+        </div>
+        <button type="button" class="lov-pill-btn" data-lov-close="onbEntityDetailsModal">Done &check;</button>
+      </div>
+
+      <!-- Dynamic Joint Co-Applicant Block -->
+      <div id="jointFields" style="display:none;gap:12px;">
+        <div>
+          <label for="onbCoName" style="display:block;font-size:12px;color:#38bdf8;font-weight:700;margin-bottom:5px;">Second Account Owner's Full Legal Name *</label>
+          <input id="onbCoName" type="text" class="ent-input-dark" placeholder="Spouse / Partner Full Legal Name" style="border-radius:12px;">
+        </div>
+        <div>
+          <label for="onbCoEmail" style="display:block;font-size:12px;color:#38bdf8;font-weight:700;margin-bottom:5px;">Second Account Owner's Email Address *</label>
+          <input id="onbCoEmail" type="email" class="ent-input-dark" placeholder="partner@domain.com" style="border-radius:12px;">
+        </div>
+      </div>
+
+      <!-- Dynamic Corporate / Institutional Block -->
+      <div id="corporateFields" style="display:none;gap:12px;">
+        <div>
+          <label for="onbCompanyName" style="display:block;font-size:12px;color:#34d399;font-weight:700;margin-bottom:5px;">Registered Company / Fund Legal Name *</label>
+          <input id="onbCompanyName" type="text" class="ent-input-dark" placeholder="e.g. Zurich Alpha Capital Partners AG" style="border-radius:12px;">
+        </div>
+        <div>
+          <label for="onbRegNum" style="display:block;font-size:12px;color:#34d399;font-weight:700;margin-bottom:5px;">Company Registration # or LEI *</label>
+          <input id="onbRegNum" type="text" class="ent-input-dark mono-num" placeholder="CHE-409.118.202 / LEI" style="border-radius:12px;">
+        </div>
+        <div>
+          <label for="onbUbo" style="display:block;font-size:12px;color:#34d399;font-weight:700;margin-bottom:5px;">Company Owners (25%+ Shareholders) &amp; Directors</label>
+          <textarea id="onbUbo" rows="2" class="ent-input-dark" placeholder="Full names and ownership % of company owners" style="border-radius:12px;"></textarea>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;display:flex;justify-content:flex-end;">
+        <button type="button" class="ent-btn ent-btn-primary" data-lov-close="onbEntityDetailsModal" style="padding:10px 18px;border-radius:12px;">Save &amp; Return &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       OVERLAPPING MODAL 2: LIVE 5-POINT VERIFICATION CHECKLIST
+       ========================================================================= -->
+  <div class="lov-modal-backdrop" id="onbChecklistModal">
+    <div class="lov-modal-window" style="max-width:480px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <span class="lov-kicker" style="margin-bottom:4px;">LIVE VERIFICATION PROGRESS</span>
+          <h3 style="margin:0;font-size:18px;font-weight:800;">5-Point Verification Checklist</h3>
+        </div>
+        <button type="button" class="lov-pill-btn" data-lov-close="onbChecklistModal">Close &times;</button>
+      </div>
+      <div id="dossierChecklist">
+        <div class="onb-chk-row" id="chkProfile">
+          <span>1. Your Name, Address &amp; Encrypted Tax ID</span>
+          <span class="ent-badge ent-badge-amber" id="chkProfileBadge">PENDING</span>
+        </div>
+        <div class="onb-chk-row" id="chkSuit">
+          <span>2. Quick Safety &amp; Experience Quiz</span>
+          <span class="ent-badge ent-badge-amber" id="chkSuitBadge">PENDING</span>
+        </div>
+        <div class="onb-chk-row" id="chkGovId">
+          <span>3. Photo ID Uploaded (GOV_ID_FRONT)</span>
+          <span class="ent-badge ent-badge-amber" id="chkGovIdBadge">MISSING</span>
+        </div>
+        <div class="onb-chk-row" id="chkPoa">
+          <span>4. Address Proof Uploaded (PROOF_OF_ADDRESS)</span>
+          <span class="ent-badge ent-badge-amber" id="chkPoaBadge">MISSING</span>
+        </div>
+        <div class="onb-chk-row" id="chkSig">
+          <span>5. Digital Signature Submitted</span>
+          <span class="ent-badge ent-badge-amber" id="chkSigBadge">PENDING</span>
+        </div>
+      </div>
+      <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;">
+        <button type="button" class="lov-pill-btn violet" data-lov-open="onbVaultDocsModal">Inspect Uploaded Files &nearr;</button>
+        <button type="button" class="lov-pill-btn emerald" data-lov-close="onbChecklistModal">Continue Steps &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       OVERLAPPING MODAL 3 (LAYER 2): UPLOADED DOCUMENTS VAULT INSPECTOR
+       ========================================================================= -->
+  <div class="lov-modal-backdrop lov-layer-2" id="onbVaultDocsModal">
+    <div class="lov-modal-window" style="max-width:500px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <span class="lov-kicker" style="margin-bottom:4px;">ENCRYPTED DOCUMENT VAULT</span>
+          <h3 style="margin:0;font-size:18px;font-weight:800;">Your Uploaded Verification Files</h3>
+        </div>
+        <button type="button" class="lov-pill-btn" data-lov-close="onbVaultDocsModal">Close &times;</button>
+      </div>
+      <div id="uploadedDocsList" style="display:grid;gap:8px;font-size:12.5px;">
+        <span style="color:#94a3b8;">No documents uploaded yet. Upload your Photo ID and Proof of Address in Step 4.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       OVERLAPPING MODAL 4 (LAYER 2): CUSTODY & RISK DISCLOSURE AGREEMENT
+       ========================================================================= -->
+  <div class="lov-modal-backdrop lov-layer-2" id="onbAgreementModal">
+    <div class="lov-modal-window" style="max-width:520px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <span class="lov-kicker" style="margin-bottom:4px;">CLIENT ACCOUNT TERMS</span>
+          <h3 style="margin:0;font-size:18px;font-weight:800;">Account, Custody &amp; Risk Agreement</h3>
+        </div>
+        <button type="button" class="lov-pill-btn" data-lov-close="onbAgreementModal">Close &times;</button>
+      </div>
+      <div style="font-size:12.5px;color:#cbd5e1;line-height:1.6;display:grid;gap:8px;">
+        <p style="margin:0;">1. You confirm that your legal name, tax ID, and uploaded verification documents are accurate.</p>
+        <p style="margin:0;">2. You understand that market prices can move up or down and that a 50% safety stop-out protects accounts from negative balances.</p>
+        <p style="margin:0;">3. All deposits, trades, savings plans, and withdrawals are recorded on a balanced double-entry money book.</p>
+      </div>
+      <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+        <button type="button" class="ent-btn ent-btn-primary" id="btnAgreeAndCloseModal" data-lov-close="onbAgreementModal" style="padding:9px 16px;border-radius:10px;">I Agree &amp; Return &check;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/core-sdk.js"></script>
+  <script src="/js/enterprise-ui.js"></script>
+  <script src="/js/auth-pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stocker Corporate ERP | CFO Balance Sheet, FX Invoice Hedging, Nostro Pools &amp; SWIFT MT103</title>
+  <link rel="icon" href="/images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <style>
+    /* =========================================================================
+       PRODUCT 3: CORPORATE CFO & FX TREASURY ERP (/portal/corporate)
+       2-Tier Horizontal ERP Ledger Architecture (Paper Stone, Navy & Bronze)
+       Zero Candlestick Clutter — Built for CFOs, Controllers & Treasurers
+       + 90-Day AP Maturity Ladder + Nostro Matrix + 4 Corporate ERP Modals
+       ========================================================================= */
+    :root {
+      --crp-bg: #eef2f6;
+      --crp-surface: #ffffff;
+      --crp-navy: #0f172a;
+      --crp-navy-mid: #1e293b;
+      --crp-amber: #b45309;
+      --crp-amber-bright: #d97706;
+      --crp-border: #cbd5e1;
+      --crp-muted: #64748b;
+    }
+    body.crp-app-body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--crp-bg);
+      color: var(--crp-navy);
+      font-family: "Inter", -apple-system, sans-serif;
+    }
+    .crp-tier1-bar {
+      background: var(--crp-navy);
+      color: #f8fafc;
+      padding: 12px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+    }
+    .crp-tier2-bar {
+      background: var(--crp-surface);
+      border-bottom: 2px solid var(--crp-border);
+      padding: 0 24px;
+      display: flex;
+      gap: 2px;
+      overflow-x: auto;
+    }
+    .crp-module-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--crp-muted);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 13px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .crp-module-tab:hover { color: var(--crp-navy); }
+    .crp-module-tab.active {
+      color: var(--crp-amber);
+      border-bottom-color: var(--crp-amber-bright);
+      background: #fffbeb;
+    }
+    .crp-workspace {
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 24px 32px 60px;
+    }
+    .crp-mod-view { display: none; }
+    .crp-mod-view.active { display: block; }
+
+    /* CFO 4-Metric Balance-Sheet Ledger Strip */
+    .crp-ledger-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--crp-surface);
+      border: 1px solid var(--crp-border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    @media (max-width: 960px) {
+      .crp-ledger-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    .crp-ledger-cell {
+      padding: 18px 22px;
+      border-right: 1px solid var(--crp-border);
+    }
+    .crp-ledger-cell:last-child { border-right: none; }
+    .crp-ledger-cell label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--crp-muted);
+      margin-bottom: 6px;
+    }
+    .crp-ledger-cell strong {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--crp-navy);
+    }
+
+    .crp-sheet {
+      background: var(--crp-surface);
+      border: 1px solid var(--crp-border);
+      border-radius: 10px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .crp-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      color: var(--crp-navy);
+      font-size: 13px;
+    }
+    .crp-btn {
+      background: var(--crp-navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .crp-btn:hover { background: var(--crp-amber-bright); }
+    .crp-btn-amber {
+      background: var(--crp-amber-bright);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 16px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .crp-btn-outline {
+      background: #f8fafc;
+      color: var(--crp-navy);
+      border: 1px solid var(--crp-border);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Corporate ERP Modals */
+    .crp-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 1400;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .crp-modal-backdrop.open { display: flex; }
+    .crp-modal-card {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 2px solid var(--crp-navy);
+      border-radius: 10px;
+      padding: 26px 30px;
+      box-shadow: 0 28px 65px rgba(15, 23, 42, 0.42);
+      color: var(--crp-navy);
+    }
+  </style>
+</head>
+<body class="crp-app-body p-corp-shell">
+
+  <!-- Tier 1: Corporate Entity KYB, LEI & Board Signatory Header -->
+  <header class="crp-tier1-bar">
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <a href="/portal/corporate" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;">
+        <div style="width:30px;height:30px;border-radius:6px;background:#d97706;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;" data-company-badge>SP</div>
+        <strong style="font-size:14.5px;letter-spacing:0.02em;" data-company-name>STOCKER CORPORATE BUSINESS PORTAL</strong>
+      </a>
+      <span style="background:rgba(217,119,6,0.25);border:1px solid #f59e0b;color:#fde68a;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:700;">BUSINESS ACCOUNT</span>
+      <span>Company: <strong id="crpTopCompany" style="color:#fbbf24;">Registered Corporate Entity</strong></span>
+      <span>Company Reg #: <strong id="crpTopLei" class="mono-num" style="color:#cbd5e1;">CHE-CORPORATE</strong></span>
+      <span>Manager: <strong id="crpTopSignatory">--</strong></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <button type="button" id="crpOpenIfrs9ModalBtn" class="crp-btn-outline" style="padding:6px 12px;font-size:11.5px;">Accounting Export</button>
+      <button type="button" id="crpOpenFxStressBtn" class="crp-btn-amber" style="padding:6px 12px;font-size:11.5px;">Currency Safety Check</button>
+      <button type="button" id="crpOpenBatchInvoiceBtn" class="crp-btn-outline" style="padding:6px 12px;font-size:11.5px;">+ Add Invoices</button>
+      <a href="/onboarding" id="crpTopKybBadge" class="ent-badge ent-badge-amber" style="text-decoration:none;">VERIFY COMPANY ID</a>
+      <button type="button" id="crpLogoutBtn" class="crp-btn-amber" style="padding:6px 12px;font-size:11.5px;">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- Tier 2: 5 CFO & Corporate Treasury ERP Modules -->
+  <nav class="crp-tier2-bar">
+    <button type="button" class="crp-module-tab active" data-crp-mod="invoices">1. Supplier Invoices &amp; Currency Lock</button>
+    <button type="button" class="crp-module-tab" data-crp-mod="reserves">2. Company Savings &amp; Cash Pools</button>
+    <button type="button" class="crp-module-tab" data-crp-mod="costcenters">3. Department Sub-Accounts &amp; APIs</button>
+    <button type="button" class="crp-module-tab" data-crp-mod="wires">4. Deposit, Bank Wires &amp; Statements</button>
+    <button type="button" class="crp-module-tab" data-crp-mod="tier">5. Business Membership Plans</button>
+  </nav>
+
+  <main class="crp-workspace">
+    <div id="crpToast" class="ent-alert" style="margin-bottom:16px;"></div>
+
+    <!-- Persistent 4-Column CFO Balance Sheet Strip -->
+    <div class="crp-ledger-strip">
+      <div class="crp-ledger-cell">
+        <label>Total Corporate Treasury Assets</label>
+        <strong id="crpMetricAum">$0.00</strong>
+      </div>
+      <div class="crp-ledger-cell">
+        <label>Operating Settlement Cash (USD)</label>
+        <strong id="crpMetricCash" style="color:#047857;">$0.00</strong>
+      </div>
+      <div class="crp-ledger-cell">
+        <label>Subsidiary Cost-Centers &amp; T-Bill Vaults</label>
+        <strong id="crpMetricReserves" style="color:#1d4ed8;">$0.00</strong>
+      </div>
+      <div class="crp-ledger-cell">
+        <label>Active FX Hedge Margin &amp; Credit Grade</label>
+        <strong id="crpMetricMargin">$0.00 &bull; BBB</strong>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         MODULE 01: ACCOUNTS-PAYABLE FX INVOICE REGISTRY, MATURITY LADDER & LOCK
+         ======================================================================= -->
+    <section class="crp-mod-view active" id="crp-mod-invoices">
+      <!-- 90-Day Working Capital Cash-Flow & AP Maturity Ladder Canvas -->
+      <div class="crp-sheet" style="margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:10px;">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:var(--crp-amber);text-transform:uppercase;letter-spacing:0.06em;">90-Day Corporate Working Capital &amp; AP Maturity Ladder</div>
+            <h3 style="margin:3px 0 0;font-size:16.5px;">Scheduled Foreign Supplier Outflows (30D / 60D / 90D) vs. Hedged Coverage &amp; Liquidity Buffer</h3>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="crpOpenBatchInvoiceBtn2" class="crp-btn">+ Batch Import ERP Invoices</button>
+            <button type="button" id="crpOpenFxStressBtn2" class="crp-btn-amber">Run ±10% FX Shock Matrix</button>
+          </div>
+        </div>
+        <div style="height:150px;background:#f8fafc;border:1px solid var(--crp-border);border-radius:8px;padding:8px;">
+          <canvas id="crpCashflowLadderCanvas" style="width:100%;height:100%;display:block;"></canvas>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:400px 1fr;gap:20px;align-items:start;">
+        <!-- Left: Register Supplier FX Payable -->
+        <div class="crp-sheet">
+          <div style="font-size:11px;font-weight:800;color:var(--crp-amber);text-transform:uppercase;letter-spacing:0.06em;">Accounts Payable FX Exposure</div>
+          <h3 style="margin:4px 0 8px;font-size:17px;">Register Foreign-Currency Supplier Invoice</h3>
+          <p style="margin:0 0 14px;font-size:12px;color:var(--crp-muted);">Stage an upcoming EUR, GBP, JPY, CAD, or MXN payable and lock the live interbank exchange rate in 1 click.</p>
+          <form id="cInvoiceForm" style="display:grid;gap:10px;">
+            <div>
+              <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">ERP Invoice Reference #</label>
+              <input type="text" id="crpInvRef" class="crp-input mono-num" placeholder="e.g. SAP-INV-2026-884" required>
+            </div>
+            <div>
+              <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Vendor / Subsidiary Beneficiary</label>
+              <input type="text" id="crpInvVendor" class="crp-input" placeholder="e.g. Siemens Industrial Munich GmbH" required>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Currency Pair</label>
+                <select id="crpInvPair" class="crp-input">
+                  <option value="EUR/USD">EUR/USD (Euro Payable)</option>
+                  <option value="GBP/USD">GBP/USD (Sterling Payable)</option>
+                  <option value="USD/JPY">USD/JPY (Yen Payable)</option>
+                  <option value="USD/CAD">USD/CAD (Canadian Payable)</option>
+                  <option value="USD/MXN">USD/MXN (Peso Payroll)</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Notional (USD)</label>
+                <input type="number" id="crpInvNotional" class="crp-input mono-num" value="100000" min="1000" step="5000" required>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Hedge Ratio %</label>
+                <input type="number" id="crpInvRatio" class="crp-input mono-num" value="100" min="10" max="100" step="10" required>
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Payment Due Date</label>
+                <input type="text" id="crpInvDue" class="crp-input mono-num" value="2026-12-31" required>
+              </div>
+            </div>
+            <button type="submit" class="crp-btn" style="margin-top:4px;">+ Add Payable to FX Hedge Schedule</button>
+          </form>
+        </div>
+
+        <!-- Right: FX Invoice Hedge Schedule Table + Active Locked Positions -->
+        <div style="display:grid;gap:18px;">
+          <div class="crp-sheet">
+            <h3 style="margin:0 0 12px;font-size:16.5px;">Corporate Accounts-Payable FX Hedge Schedule</h3>
+            <div class="ent-table-wrap">
+              <table class="ent-table" style="font-size:12.5px;">
+                <thead>
+                  <tr><th>Invoice Ref</th><th>Vendor / Beneficiary</th><th>Currency</th><th>Notional USD</th><th>Hedge Lots</th><th>Due Date</th><th>Status / Locked Rate</th><th>Treasury Action</th></tr>
+                </thead>
+                <tbody id="crpInvoicesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="crp-sheet">
+            <h3 style="margin:0 0 12px;font-size:16.5px;">Active Corporate FX Hedge Contracts &amp; Treasury Reserve Positions</h3>
+            <div class="ent-table-wrap">
+              <table class="ent-table" style="font-size:12.5px;">
+                <thead>
+                  <tr><th>Contract / Reserve</th><th>Side</th><th>Volume</th><th>Locked Rate</th><th>Current Mark</th><th>Mark-to-Market P&amp;L</th><th>Settlement</th></tr>
+                </thead>
+                <tbody id="crpPositionsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 45-Vendor SAP S/4HANA & Oracle NetSuite Master Accounts-Payable Registry -->
+      <div class="crp-sheet" style="margin-top:22px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:var(--crp-amber);text-transform:uppercase;">SAP S/4HANA &amp; ORACLE NETSUITE VENDOR MASTER</div>
+            <h3 style="margin:3px 0 0;font-size:17.5px;">45 Approved International Commercial Suppliers &amp; 1-Click Forward Rate Staging</h3>
+          </div>
+        </div>
+        <div class="ent-table-wrap" style="max-height:460px;overflow-y:auto;">
+          <table class="ent-table" style="font-size:12px;">
+            <thead>
+              <tr>
+                <th>ERP Voucher #</th>
+                <th>Approved Foreign Supplier &amp; ERP Connector</th>
+                <th>FX Pair</th>
+                <th>Beneficiary IBAN &amp; SWIFT BIC</th>
+                <th>Scheduled Payable</th>
+                <th>Terms</th>
+                <th>Treasury Execution</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-801</strong></td>
+                <td>
+                  <strong>Siemens Industrial Automation AG (Division 1)</strong>
+                  <div style="font-size:11px;color:#64748b;">Munich, Germany &bull; SAP S/4HANA IDoc</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">EUR/USD</span></td>
+                <td class="mono-num">DE89-3704-0044-0532-0130-00 <span style="color:#64748b;">(COBADEFFXXX)</span></td>
+                <td class="mono-num"><strong>$185,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-801" data-vendor="Siemens Industrial Automation AG" data-pair="EUR/USD" data-amt="185000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-801" data-vendor="Siemens Industrial Automation AG" data-pair="EUR/USD" data-amt="185000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-802</strong></td>
+                <td>
+                  <strong>BASF Chemical Processing SE (Division 1)</strong>
+                  <div style="font-size:11px;color:#64748b;">Ludwigshafen, Germany &bull; SAP Treasury TRM</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">EUR/USD</span></td>
+                <td class="mono-num">DE44-5001-0517-5407-3249-31 <span style="color:#64748b;">(DEUTDEFFXXX)</span></td>
+                <td class="mono-num"><strong>$240,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-45</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-802" data-vendor="BASF Chemical Processing SE" data-pair="EUR/USD" data-amt="240000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-802" data-vendor="BASF Chemical Processing SE" data-pair="EUR/USD" data-amt="240000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-803</strong></td>
+                <td>
+                  <strong>BMW Powertrain Components GmbH (Division 1)</strong>
+                  <div style="font-size:11px;color:#64748b;">Munich, Germany &bull; SAP S/4HANA IDoc</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">EUR/USD</span></td>
+                <td class="mono-num">DE12-7002-0270-0015-8842-00 <span style="color:#64748b;">(HYVEDEMMXXX)</span></td>
+                <td class="mono-num"><strong>$310,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-803" data-vendor="BMW Powertrain Components GmbH" data-pair="EUR/USD" data-amt="310000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-803" data-vendor="BMW Powertrain Components GmbH" data-pair="EUR/USD" data-amt="310000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-804</strong></td>
+                <td>
+                  <strong>ASML Photolithography Systems N.V. (Division 1)</strong>
+                  <div style="font-size:11px;color:#64748b;">Veldhoven, Netherlands &bull; ISO-20022 pain.001</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">EUR/USD</span></td>
+                <td class="mono-num">NL91-ABNA-0417-1643-00 <span style="color:#64748b;">(ABNANL2AXXX)</span></td>
+                <td class="mono-num"><strong>$520,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-60</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-804" data-vendor="ASML Photolithography Systems N.V." data-pair="EUR/USD" data-amt="520000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-804" data-vendor="ASML Photolithography Systems N.V." data-pair="EUR/USD" data-amt="520000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-805</strong></td>
+                <td>
+                  <strong>Schneider Electric Grid Systems SA (Division 1)</strong>
+                  <div style="font-size:11px;color:#64748b;">Rueil-Malmaison, France &bull; Kyriba API Connector</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">EUR/USD</span></td>
+                <td class="mono-num">FR76-3000-4008-0400-0107-28 <span style="color:#64748b;">(BNPAFRPPXXX)</span></td>
+                <td class="mono-num"><strong>$145,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-805" data-vendor="Schneider Electric Grid Systems SA" data-pair="EUR/USD" data-amt="145000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-805" data-vendor="Schneider Electric Grid Systems SA" data-pair="EUR/USD" data-amt="145000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-806</strong></td>
+                <td>
+                  <strong>Rolls-Royce Aero Turbines PLC (Division 1)</strong>
+                  <div style="font-size:11px;color:#64748b;">Derby, United Kingdom &bull; Oracle NetSuite ERP</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">GBP/USD</span></td>
+                <td class="mono-num">GB29-BARC-2000-0055-7799-11 <span style="color:#64748b;">(BARCGB22XXX)</span></td>
+                <td class="mono-num"><strong>$275,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-45</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-806" data-vendor="Rolls-Royce Aero Turbines PLC" data-pair="GBP/USD" data-amt="275000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-806" data-vendor="Rolls-Royce Aero Turbines PLC" data-pair="GBP/USD" data-amt="275000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-807</strong></td>
+                <td>
+                  <strong>BAE Systems Maritime Defense PLC (Division 1)</strong>
+                  <div style="font-size:11px;color:#64748b;">Farnborough, United Kingdom &bull; Oracle NetSuite ERP</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">GBP/USD</span></td>
+                <td class="mono-num">GB82-NWBK-6016-1331-9268-19 <span style="color:#64748b;">(NWBKGB2LXXX)</span></td>
+                <td class="mono-num"><strong>$195,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-807" data-vendor="BAE Systems Maritime Defense PLC" data-pair="GBP/USD" data-amt="195000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-807" data-vendor="BAE Systems Maritime Defense PLC" data-pair="GBP/USD" data-amt="195000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-808</strong></td>
+                <td>
+                  <strong>AstraZeneca Biologics Supply UK (Division 1)</strong>
+                  <div style="font-size:11px;color:#64748b;">Cambridge, United Kingdom &bull; SAP S/4HANA IDoc</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">GBP/USD</span></td>
+                <td class="mono-num">GB15-HBUK-4012-7622-9014-88 <span style="color:#64748b;">(HBUKGB4BXXX)</span></td>
+                <td class="mono-num"><strong>$160,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-60</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-808" data-vendor="AstraZeneca Biologics Supply UK" data-pair="GBP/USD" data-amt="160000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-808" data-vendor="AstraZeneca Biologics Supply UK" data-pair="GBP/USD" data-amt="160000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-809</strong></td>
+                <td>
+                  <strong>Tokyo Electron Wafer Etch Corp. (Division 1)</strong>
+                  <div style="font-size:11px;color:#64748b;">Tokyo, Japan &bull; ISO-20022 pacs.008</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/JPY</span></td>
+                <td class="mono-num">JP18-MUFG-0005-8821-4401 <span style="color:#64748b;">(BOTKJPJTXXX)</span></td>
+                <td class="mono-num"><strong>$290,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-809" data-vendor="Tokyo Electron Wafer Etch Corp." data-pair="USD/JPY" data-amt="290000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-809" data-vendor="Tokyo Electron Wafer Etch Corp." data-pair="USD/JPY" data-amt="290000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-810</strong></td>
+                <td>
+                  <strong>Fanuc Robotics CNC Automation (Division 1)</strong>
+                  <div style="font-size:11px;color:#64748b;">Yamanashi, Japan &bull; SAP Treasury TRM</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/JPY</span></td>
+                <td class="mono-num">JP42-SMBC-0009-3312-7740 <span style="color:#64748b;">(SMBCJPJTXXX)</span></td>
+                <td class="mono-num"><strong>$175,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-45</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-810" data-vendor="Fanuc Robotics CNC Automation" data-pair="USD/JPY" data-amt="175000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-810" data-vendor="Fanuc Robotics CNC Automation" data-pair="USD/JPY" data-amt="175000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-811</strong></td>
+                <td>
+                  <strong>Shin-Etsu Silicon Wafer Co. Ltd. (Division 1)</strong>
+                  <div style="font-size:11px;color:#64748b;">Tokyo, Japan &bull; Kyriba API Connector</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/JPY</span></td>
+                <td class="mono-num">JP77-MHCB-0002-1198-5502 <span style="color:#64748b;">(MHCBJPJTXXX)</span></td>
+                <td class="mono-num"><strong>$210,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-811" data-vendor="Shin-Etsu Silicon Wafer Co. Ltd." data-pair="USD/JPY" data-amt="210000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-811" data-vendor="Shin-Etsu Silicon Wafer Co. Ltd." data-pair="USD/JPY" data-amt="210000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-812</strong></td>
+                <td>
+                  <strong>Magna International Automotive (Division 1)</strong>
+                  <div style="font-size:11px;color:#64748b;">Aurora, Ontario, Canada &bull; Oracle NetSuite ERP</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/CAD</span></td>
+                <td class="mono-num">CA0003-01002-9981442 <span style="color:#64748b;">(ROYCCAT2XXX)</span></td>
+                <td class="mono-num"><strong>$135,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-812" data-vendor="Magna International Automotive" data-pair="USD/CAD" data-amt="135000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-812" data-vendor="Magna International Automotive" data-pair="USD/CAD" data-amt="135000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-813</strong></td>
+                <td>
+                  <strong>Cameco Uranium Fuel Services (Division 1)</strong>
+                  <div style="font-size:11px;color:#64748b;">Saskatoon, Canada &bull; SAP S/4HANA IDoc</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/CAD</span></td>
+                <td class="mono-num">CA0004-00412-7721908 <span style="color:#64748b;">(TDOMCATTTOR)</span></td>
+                <td class="mono-num"><strong>$225,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-60</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-813" data-vendor="Cameco Uranium Fuel Services" data-pair="USD/CAD" data-amt="225000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-813" data-vendor="Cameco Uranium Fuel Services" data-pair="USD/CAD" data-amt="225000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-814</strong></td>
+                <td>
+                  <strong>Monterrey Precision Assembly S.A. (Division 1)</strong>
+                  <div style="font-size:11px;color:#64748b;">Monterrey, Mexico &bull; SAP Payroll Bridge</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/MXN</span></td>
+                <td class="mono-num">MX012-5800-0192837465-1 <span style="color:#64748b;">(BCMRMXMMPYM)</span></td>
+                <td class="mono-num"><strong>$95,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-15</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-814" data-vendor="Monterrey Precision Assembly S.A." data-pair="USD/MXN" data-amt="95000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-814" data-vendor="Monterrey Precision Assembly S.A." data-pair="USD/MXN" data-amt="95000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-815</strong></td>
+                <td>
+                  <strong>Queretaro Aerospace Machining (Division 1)</strong>
+                  <div style="font-size:11px;color:#64748b;">Queretaro, Mexico &bull; Oracle NetSuite ERP</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/MXN</span></td>
+                <td class="mono-num">MX002-6800-0445566778-9 <span style="color:#64748b;">(BNMXMXMMXXX)</span></td>
+                <td class="mono-num"><strong>$115,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-815" data-vendor="Queretaro Aerospace Machining" data-pair="USD/MXN" data-amt="115000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-815" data-vendor="Queretaro Aerospace Machining" data-pair="USD/MXN" data-amt="115000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-816</strong></td>
+                <td>
+                  <strong>Siemens Industrial Automation AG (Division 2)</strong>
+                  <div style="font-size:11px;color:#64748b;">Munich, Germany &bull; SAP S/4HANA IDoc</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">EUR/USD</span></td>
+                <td class="mono-num">DE89-3704-0044-0532-0130-00 <span style="color:#64748b;">(COBADEFFXXX)</span></td>
+                <td class="mono-num"><strong>$210,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-816" data-vendor="Siemens Industrial Automation AG" data-pair="EUR/USD" data-amt="210000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-816" data-vendor="Siemens Industrial Automation AG" data-pair="EUR/USD" data-amt="210000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-817</strong></td>
+                <td>
+                  <strong>BASF Chemical Processing SE (Division 2)</strong>
+                  <div style="font-size:11px;color:#64748b;">Ludwigshafen, Germany &bull; SAP Treasury TRM</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">EUR/USD</span></td>
+                <td class="mono-num">DE44-5001-0517-5407-3249-31 <span style="color:#64748b;">(DEUTDEFFXXX)</span></td>
+                <td class="mono-num"><strong>$265,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-45</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-817" data-vendor="BASF Chemical Processing SE" data-pair="EUR/USD" data-amt="265000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-817" data-vendor="BASF Chemical Processing SE" data-pair="EUR/USD" data-amt="265000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-818</strong></td>
+                <td>
+                  <strong>BMW Powertrain Components GmbH (Division 2)</strong>
+                  <div style="font-size:11px;color:#64748b;">Munich, Germany &bull; SAP S/4HANA IDoc</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">EUR/USD</span></td>
+                <td class="mono-num">DE12-7002-0270-0015-8842-00 <span style="color:#64748b;">(HYVEDEMMXXX)</span></td>
+                <td class="mono-num"><strong>$335,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-818" data-vendor="BMW Powertrain Components GmbH" data-pair="EUR/USD" data-amt="335000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-818" data-vendor="BMW Powertrain Components GmbH" data-pair="EUR/USD" data-amt="335000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-819</strong></td>
+                <td>
+                  <strong>ASML Photolithography Systems N.V. (Division 2)</strong>
+                  <div style="font-size:11px;color:#64748b;">Veldhoven, Netherlands &bull; ISO-20022 pain.001</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">EUR/USD</span></td>
+                <td class="mono-num">NL91-ABNA-0417-1643-00 <span style="color:#64748b;">(ABNANL2AXXX)</span></td>
+                <td class="mono-num"><strong>$545,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-60</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-819" data-vendor="ASML Photolithography Systems N.V." data-pair="EUR/USD" data-amt="545000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-819" data-vendor="ASML Photolithography Systems N.V." data-pair="EUR/USD" data-amt="545000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-820</strong></td>
+                <td>
+                  <strong>Schneider Electric Grid Systems SA (Division 2)</strong>
+                  <div style="font-size:11px;color:#64748b;">Rueil-Malmaison, France &bull; Kyriba API Connector</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">EUR/USD</span></td>
+                <td class="mono-num">FR76-3000-4008-0400-0107-28 <span style="color:#64748b;">(BNPAFRPPXXX)</span></td>
+                <td class="mono-num"><strong>$170,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-820" data-vendor="Schneider Electric Grid Systems SA" data-pair="EUR/USD" data-amt="170000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-820" data-vendor="Schneider Electric Grid Systems SA" data-pair="EUR/USD" data-amt="170000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-821</strong></td>
+                <td>
+                  <strong>Rolls-Royce Aero Turbines PLC (Division 2)</strong>
+                  <div style="font-size:11px;color:#64748b;">Derby, United Kingdom &bull; Oracle NetSuite ERP</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">GBP/USD</span></td>
+                <td class="mono-num">GB29-BARC-2000-0055-7799-11 <span style="color:#64748b;">(BARCGB22XXX)</span></td>
+                <td class="mono-num"><strong>$300,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-45</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-821" data-vendor="Rolls-Royce Aero Turbines PLC" data-pair="GBP/USD" data-amt="300000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-821" data-vendor="Rolls-Royce Aero Turbines PLC" data-pair="GBP/USD" data-amt="300000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-822</strong></td>
+                <td>
+                  <strong>BAE Systems Maritime Defense PLC (Division 2)</strong>
+                  <div style="font-size:11px;color:#64748b;">Farnborough, United Kingdom &bull; Oracle NetSuite ERP</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">GBP/USD</span></td>
+                <td class="mono-num">GB82-NWBK-6016-1331-9268-19 <span style="color:#64748b;">(NWBKGB2LXXX)</span></td>
+                <td class="mono-num"><strong>$220,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-822" data-vendor="BAE Systems Maritime Defense PLC" data-pair="GBP/USD" data-amt="220000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-822" data-vendor="BAE Systems Maritime Defense PLC" data-pair="GBP/USD" data-amt="220000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-823</strong></td>
+                <td>
+                  <strong>AstraZeneca Biologics Supply UK (Division 2)</strong>
+                  <div style="font-size:11px;color:#64748b;">Cambridge, United Kingdom &bull; SAP S/4HANA IDoc</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">GBP/USD</span></td>
+                <td class="mono-num">GB15-HBUK-4012-7622-9014-88 <span style="color:#64748b;">(HBUKGB4BXXX)</span></td>
+                <td class="mono-num"><strong>$185,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-60</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-823" data-vendor="AstraZeneca Biologics Supply UK" data-pair="GBP/USD" data-amt="185000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-823" data-vendor="AstraZeneca Biologics Supply UK" data-pair="GBP/USD" data-amt="185000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-824</strong></td>
+                <td>
+                  <strong>Tokyo Electron Wafer Etch Corp. (Division 2)</strong>
+                  <div style="font-size:11px;color:#64748b;">Tokyo, Japan &bull; ISO-20022 pacs.008</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/JPY</span></td>
+                <td class="mono-num">JP18-MUFG-0005-8821-4401 <span style="color:#64748b;">(BOTKJPJTXXX)</span></td>
+                <td class="mono-num"><strong>$315,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-824" data-vendor="Tokyo Electron Wafer Etch Corp." data-pair="USD/JPY" data-amt="315000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-824" data-vendor="Tokyo Electron Wafer Etch Corp." data-pair="USD/JPY" data-amt="315000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-825</strong></td>
+                <td>
+                  <strong>Fanuc Robotics CNC Automation (Division 2)</strong>
+                  <div style="font-size:11px;color:#64748b;">Yamanashi, Japan &bull; SAP Treasury TRM</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/JPY</span></td>
+                <td class="mono-num">JP42-SMBC-0009-3312-7740 <span style="color:#64748b;">(SMBCJPJTXXX)</span></td>
+                <td class="mono-num"><strong>$200,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-45</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-825" data-vendor="Fanuc Robotics CNC Automation" data-pair="USD/JPY" data-amt="200000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-825" data-vendor="Fanuc Robotics CNC Automation" data-pair="USD/JPY" data-amt="200000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-826</strong></td>
+                <td>
+                  <strong>Shin-Etsu Silicon Wafer Co. Ltd. (Division 2)</strong>
+                  <div style="font-size:11px;color:#64748b;">Tokyo, Japan &bull; Kyriba API Connector</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/JPY</span></td>
+                <td class="mono-num">JP77-MHCB-0002-1198-5502 <span style="color:#64748b;">(MHCBJPJTXXX)</span></td>
+                <td class="mono-num"><strong>$235,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-826" data-vendor="Shin-Etsu Silicon Wafer Co. Ltd." data-pair="USD/JPY" data-amt="235000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-826" data-vendor="Shin-Etsu Silicon Wafer Co. Ltd." data-pair="USD/JPY" data-amt="235000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-827</strong></td>
+                <td>
+                  <strong>Magna International Automotive (Division 2)</strong>
+                  <div style="font-size:11px;color:#64748b;">Aurora, Ontario, Canada &bull; Oracle NetSuite ERP</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/CAD</span></td>
+                <td class="mono-num">CA0003-01002-9981442 <span style="color:#64748b;">(ROYCCAT2XXX)</span></td>
+                <td class="mono-num"><strong>$160,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-827" data-vendor="Magna International Automotive" data-pair="USD/CAD" data-amt="160000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-827" data-vendor="Magna International Automotive" data-pair="USD/CAD" data-amt="160000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-828</strong></td>
+                <td>
+                  <strong>Cameco Uranium Fuel Services (Division 2)</strong>
+                  <div style="font-size:11px;color:#64748b;">Saskatoon, Canada &bull; SAP S/4HANA IDoc</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/CAD</span></td>
+                <td class="mono-num">CA0004-00412-7721908 <span style="color:#64748b;">(TDOMCATTTOR)</span></td>
+                <td class="mono-num"><strong>$250,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-60</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-828" data-vendor="Cameco Uranium Fuel Services" data-pair="USD/CAD" data-amt="250000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-828" data-vendor="Cameco Uranium Fuel Services" data-pair="USD/CAD" data-amt="250000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-829</strong></td>
+                <td>
+                  <strong>Monterrey Precision Assembly S.A. (Division 2)</strong>
+                  <div style="font-size:11px;color:#64748b;">Monterrey, Mexico &bull; SAP Payroll Bridge</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/MXN</span></td>
+                <td class="mono-num">MX012-5800-0192837465-1 <span style="color:#64748b;">(BCMRMXMMPYM)</span></td>
+                <td class="mono-num"><strong>$120,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-15</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-829" data-vendor="Monterrey Precision Assembly S.A." data-pair="USD/MXN" data-amt="120000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-829" data-vendor="Monterrey Precision Assembly S.A." data-pair="USD/MXN" data-amt="120000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-830</strong></td>
+                <td>
+                  <strong>Queretaro Aerospace Machining (Division 2)</strong>
+                  <div style="font-size:11px;color:#64748b;">Queretaro, Mexico &bull; Oracle NetSuite ERP</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/MXN</span></td>
+                <td class="mono-num">MX002-6800-0445566778-9 <span style="color:#64748b;">(BNMXMXMMXXX)</span></td>
+                <td class="mono-num"><strong>$140,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-830" data-vendor="Queretaro Aerospace Machining" data-pair="USD/MXN" data-amt="140000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-830" data-vendor="Queretaro Aerospace Machining" data-pair="USD/MXN" data-amt="140000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-831</strong></td>
+                <td>
+                  <strong>Siemens Industrial Automation AG (Division 3)</strong>
+                  <div style="font-size:11px;color:#64748b;">Munich, Germany &bull; SAP S/4HANA IDoc</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">EUR/USD</span></td>
+                <td class="mono-num">DE89-3704-0044-0532-0130-00 <span style="color:#64748b;">(COBADEFFXXX)</span></td>
+                <td class="mono-num"><strong>$235,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-831" data-vendor="Siemens Industrial Automation AG" data-pair="EUR/USD" data-amt="235000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-831" data-vendor="Siemens Industrial Automation AG" data-pair="EUR/USD" data-amt="235000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-832</strong></td>
+                <td>
+                  <strong>BASF Chemical Processing SE (Division 3)</strong>
+                  <div style="font-size:11px;color:#64748b;">Ludwigshafen, Germany &bull; SAP Treasury TRM</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">EUR/USD</span></td>
+                <td class="mono-num">DE44-5001-0517-5407-3249-31 <span style="color:#64748b;">(DEUTDEFFXXX)</span></td>
+                <td class="mono-num"><strong>$290,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-45</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-832" data-vendor="BASF Chemical Processing SE" data-pair="EUR/USD" data-amt="290000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-832" data-vendor="BASF Chemical Processing SE" data-pair="EUR/USD" data-amt="290000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-833</strong></td>
+                <td>
+                  <strong>BMW Powertrain Components GmbH (Division 3)</strong>
+                  <div style="font-size:11px;color:#64748b;">Munich, Germany &bull; SAP S/4HANA IDoc</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">EUR/USD</span></td>
+                <td class="mono-num">DE12-7002-0270-0015-8842-00 <span style="color:#64748b;">(HYVEDEMMXXX)</span></td>
+                <td class="mono-num"><strong>$360,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-833" data-vendor="BMW Powertrain Components GmbH" data-pair="EUR/USD" data-amt="360000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-833" data-vendor="BMW Powertrain Components GmbH" data-pair="EUR/USD" data-amt="360000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-834</strong></td>
+                <td>
+                  <strong>ASML Photolithography Systems N.V. (Division 3)</strong>
+                  <div style="font-size:11px;color:#64748b;">Veldhoven, Netherlands &bull; ISO-20022 pain.001</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">EUR/USD</span></td>
+                <td class="mono-num">NL91-ABNA-0417-1643-00 <span style="color:#64748b;">(ABNANL2AXXX)</span></td>
+                <td class="mono-num"><strong>$570,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-60</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-834" data-vendor="ASML Photolithography Systems N.V." data-pair="EUR/USD" data-amt="570000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-834" data-vendor="ASML Photolithography Systems N.V." data-pair="EUR/USD" data-amt="570000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-835</strong></td>
+                <td>
+                  <strong>Schneider Electric Grid Systems SA (Division 3)</strong>
+                  <div style="font-size:11px;color:#64748b;">Rueil-Malmaison, France &bull; Kyriba API Connector</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">EUR/USD</span></td>
+                <td class="mono-num">FR76-3000-4008-0400-0107-28 <span style="color:#64748b;">(BNPAFRPPXXX)</span></td>
+                <td class="mono-num"><strong>$195,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-835" data-vendor="Schneider Electric Grid Systems SA" data-pair="EUR/USD" data-amt="195000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-835" data-vendor="Schneider Electric Grid Systems SA" data-pair="EUR/USD" data-amt="195000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-836</strong></td>
+                <td>
+                  <strong>Rolls-Royce Aero Turbines PLC (Division 3)</strong>
+                  <div style="font-size:11px;color:#64748b;">Derby, United Kingdom &bull; Oracle NetSuite ERP</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">GBP/USD</span></td>
+                <td class="mono-num">GB29-BARC-2000-0055-7799-11 <span style="color:#64748b;">(BARCGB22XXX)</span></td>
+                <td class="mono-num"><strong>$325,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-45</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-836" data-vendor="Rolls-Royce Aero Turbines PLC" data-pair="GBP/USD" data-amt="325000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-836" data-vendor="Rolls-Royce Aero Turbines PLC" data-pair="GBP/USD" data-amt="325000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-837</strong></td>
+                <td>
+                  <strong>BAE Systems Maritime Defense PLC (Division 3)</strong>
+                  <div style="font-size:11px;color:#64748b;">Farnborough, United Kingdom &bull; Oracle NetSuite ERP</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">GBP/USD</span></td>
+                <td class="mono-num">GB82-NWBK-6016-1331-9268-19 <span style="color:#64748b;">(NWBKGB2LXXX)</span></td>
+                <td class="mono-num"><strong>$245,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-837" data-vendor="BAE Systems Maritime Defense PLC" data-pair="GBP/USD" data-amt="245000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-837" data-vendor="BAE Systems Maritime Defense PLC" data-pair="GBP/USD" data-amt="245000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-838</strong></td>
+                <td>
+                  <strong>AstraZeneca Biologics Supply UK (Division 3)</strong>
+                  <div style="font-size:11px;color:#64748b;">Cambridge, United Kingdom &bull; SAP S/4HANA IDoc</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">GBP/USD</span></td>
+                <td class="mono-num">GB15-HBUK-4012-7622-9014-88 <span style="color:#64748b;">(HBUKGB4BXXX)</span></td>
+                <td class="mono-num"><strong>$210,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-60</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-838" data-vendor="AstraZeneca Biologics Supply UK" data-pair="GBP/USD" data-amt="210000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-838" data-vendor="AstraZeneca Biologics Supply UK" data-pair="GBP/USD" data-amt="210000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-839</strong></td>
+                <td>
+                  <strong>Tokyo Electron Wafer Etch Corp. (Division 3)</strong>
+                  <div style="font-size:11px;color:#64748b;">Tokyo, Japan &bull; ISO-20022 pacs.008</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/JPY</span></td>
+                <td class="mono-num">JP18-MUFG-0005-8821-4401 <span style="color:#64748b;">(BOTKJPJTXXX)</span></td>
+                <td class="mono-num"><strong>$340,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-839" data-vendor="Tokyo Electron Wafer Etch Corp." data-pair="USD/JPY" data-amt="340000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-839" data-vendor="Tokyo Electron Wafer Etch Corp." data-pair="USD/JPY" data-amt="340000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-840</strong></td>
+                <td>
+                  <strong>Fanuc Robotics CNC Automation (Division 3)</strong>
+                  <div style="font-size:11px;color:#64748b;">Yamanashi, Japan &bull; SAP Treasury TRM</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/JPY</span></td>
+                <td class="mono-num">JP42-SMBC-0009-3312-7740 <span style="color:#64748b;">(SMBCJPJTXXX)</span></td>
+                <td class="mono-num"><strong>$225,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-45</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-840" data-vendor="Fanuc Robotics CNC Automation" data-pair="USD/JPY" data-amt="225000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-840" data-vendor="Fanuc Robotics CNC Automation" data-pair="USD/JPY" data-amt="225000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-841</strong></td>
+                <td>
+                  <strong>Shin-Etsu Silicon Wafer Co. Ltd. (Division 3)</strong>
+                  <div style="font-size:11px;color:#64748b;">Tokyo, Japan &bull; Kyriba API Connector</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/JPY</span></td>
+                <td class="mono-num">JP77-MHCB-0002-1198-5502 <span style="color:#64748b;">(MHCBJPJTXXX)</span></td>
+                <td class="mono-num"><strong>$260,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-841" data-vendor="Shin-Etsu Silicon Wafer Co. Ltd." data-pair="USD/JPY" data-amt="260000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-841" data-vendor="Shin-Etsu Silicon Wafer Co. Ltd." data-pair="USD/JPY" data-amt="260000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-842</strong></td>
+                <td>
+                  <strong>Magna International Automotive (Division 3)</strong>
+                  <div style="font-size:11px;color:#64748b;">Aurora, Ontario, Canada &bull; Oracle NetSuite ERP</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/CAD</span></td>
+                <td class="mono-num">CA0003-01002-9981442 <span style="color:#64748b;">(ROYCCAT2XXX)</span></td>
+                <td class="mono-num"><strong>$185,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-842" data-vendor="Magna International Automotive" data-pair="USD/CAD" data-amt="185000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-842" data-vendor="Magna International Automotive" data-pair="USD/CAD" data-amt="185000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-843</strong></td>
+                <td>
+                  <strong>Cameco Uranium Fuel Services (Division 3)</strong>
+                  <div style="font-size:11px;color:#64748b;">Saskatoon, Canada &bull; SAP S/4HANA IDoc</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/CAD</span></td>
+                <td class="mono-num">CA0004-00412-7721908 <span style="color:#64748b;">(TDOMCATTTOR)</span></td>
+                <td class="mono-num"><strong>$275,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-60</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-843" data-vendor="Cameco Uranium Fuel Services" data-pair="USD/CAD" data-amt="275000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-843" data-vendor="Cameco Uranium Fuel Services" data-pair="USD/CAD" data-amt="275000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-844</strong></td>
+                <td>
+                  <strong>Monterrey Precision Assembly S.A. (Division 3)</strong>
+                  <div style="font-size:11px;color:#64748b;">Monterrey, Mexico &bull; SAP Payroll Bridge</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/MXN</span></td>
+                <td class="mono-num">MX012-5800-0192837465-1 <span style="color:#64748b;">(BCMRMXMMPYM)</span></td>
+                <td class="mono-num"><strong>$145,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-15</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-844" data-vendor="Monterrey Precision Assembly S.A." data-pair="USD/MXN" data-amt="145000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-844" data-vendor="Monterrey Precision Assembly S.A." data-pair="USD/MXN" data-amt="145000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>SAP-AP-2026-845</strong></td>
+                <td>
+                  <strong>Queretaro Aerospace Machining (Division 3)</strong>
+                  <div style="font-size:11px;color:#64748b;">Queretaro, Mexico &bull; Oracle NetSuite ERP</div>
+                </td>
+                <td><span class="ent-badge ent-badge-blue">USD/MXN</span></td>
+                <td class="mono-num">MX002-6800-0445566778-9 <span style="color:#64748b;">(BNMXMXMMXXX)</span></td>
+                <td class="mono-num"><strong>$165,000.00</strong></td>
+                <td><span class="ent-badge ent-badge-amber">Net-30</span></td>
+                <td>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="crp-btn btn-crp-stage-vendor" data-ref="SAP-AP-2026-845" data-vendor="Queretaro Aerospace Machining" data-pair="USD/MXN" data-amt="165000" style="padding:4px 9px;font-size:11px;">
+                      Stage &amp; Lock Forward
+                    </button>
+                    <button type="button" class="crp-btn-outline btn-crp-vendor-mt103" data-ref="SAP-AP-2026-845" data-vendor="Queretaro Aerospace Machining" data-pair="USD/MXN" data-amt="165000" style="padding:4px 8px;font-size:11px;">
+                      MT103
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         MODULE 02: SOVEREIGN T-BILL ETF (`TLT`), NOSTRO POOLS & RESERVES
+         ======================================================================= -->
+    <section class="crp-mod-view" id="crp-mod-reserves">
+      <!-- Multi-Currency Nostro / Vostro Liquidity Pool Matrix -->
+      <div class="crp-sheet" style="margin-bottom:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:var(--crp-amber);text-transform:uppercase;">Multi-Currency Nostro / Vostro Cash Pools</div>
+            <h3 style="margin:3px 0 0;font-size:18px;">Global Operating Currency Accounts &amp; Overnight Commercial Sweep Yield</h3>
+          </div>
+          <button type="button" id="crpClaimCouponBtn" class="crp-btn-amber">Credit Corporate Coupon &amp; Sweep Yield to Ledger</button>
+        </div>
+        <div class="ent-table-wrap">
+          <table class="ent-table" style="font-size:12.5px;">
+            <thead><tr><th>Currency Pool</th><th>Virtual Nostro IBAN</th><th>Clearing Bank</th><th>Overnight Sweep APY</th><th>Pool Allocation (USD Equiv)</th><th>Action</th></tr></thead>
+            <tbody id="crpNostroMatrix"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="crpReserveBasketsGrid" class="ent-grid-2" style="gap:16px;margin-bottom:20px;"></div>
+      <div id="crpReservesTableWrap" class="crp-sheet"></div>
+
+      <!-- 27-Security IFRS-9 Corporate Treasury Reserve & Collateral Haircut Directory -->
+      <div class="crp-sheet" style="margin-top:22px;">
+        <div style="font-size:11px;font-weight:800;color:var(--crp-amber);text-transform:uppercase;">IFRS-9 CORPORATE SURPLUS LIQUIDITY DIRECTORY</div>
+        <h3 style="margin:4px 0 14px;font-size:18px;">27 Exchange-Listed Treasury Reserve Assets &amp; Collateral Valuation Cards</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:16px;">
+          
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #01 &bull; NASDAQ</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 0.44%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">AAPL/USD &mdash; Apple Inc.</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US0378331005 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">iPhone 16 Pro neural cycle, Apple Intelligence services margin expansion, and $110B buyback authorization.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$228.65</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$440.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$3.46T</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="AAPL/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($228.65)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #02 &bull; NASDAQ</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 0.03%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">NVDA/USD &mdash; NVIDIA Corporation</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US67066G1040 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">Blackwell B200 data-center rack ramp, CUDA software ecosystem moat, and sovereign AI factory buildouts.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$139.40</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$30.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$3.38T</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="NVDA/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($139.40)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #03 &bull; NASDAQ</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 0.72%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">MSFT/USD &mdash; Microsoft Corporation</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US5949181045 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">Azure AI cloud commercial RPO backlog above $250B, M365 Copilot seat expansion, and 15-year dividend streak.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$428.50</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$720.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$3.18T</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="MSFT/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($428.50)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #04 &bull; NASDAQ</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 0.00%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">AMZN/USD &mdash; Amazon.com Inc.</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US0231351067 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">AWS Trainium2 custom silicon, regionalized fulfillment margin expansion, and high-margin Prime video ad tier.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$210.80</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$0.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$2.21T</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="AMZN/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($210.80)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #05 &bull; NASDAQ</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 0.44%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">GOOGL/USD &mdash; Alphabet Inc.</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US02079K3059 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">Google Cloud operating leverage, Gemini multimodal search integration, Waymo autonomous robotaxi scale, and dividend.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$181.20</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$440.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$2.24T</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="GOOGL/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($181.20)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #06 &bull; NASDAQ</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 0.34%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">META/USD &mdash; Meta Platforms Inc.</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US30303M1027 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">AI-ranked ad monetization across 3.29B daily active users, WhatsApp click-to-message commerce, and Llama AI.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$589.50</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$340.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$1.49T</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="META/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($589.50)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #07 &bull; NASDAQ</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 0.00%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">TSLA/USD &mdash; Tesla Inc.</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US88160R1014 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">Megapack utility grid storage deployment surge, FSD v13 end-to-end neural autonomy, and Cybercab fleet roadmap.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$342.10</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$0.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$1.08T</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="TSLA/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($342.10)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #08 &bull; NYSE</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 0.00%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">BRK.B/USD &mdash; Berkshire Hathaway Inc.</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US0846707026 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">Fortress $325B US Treasury bill liquidity reserve, Geico underwriting profitability, and BNSF railway cash flow.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$456.80</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$0.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$985B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="BRK.B/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($456.80)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #09 &bull; NASDAQ</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 1.22%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">AVGO/USD &mdash; Broadcom Inc.</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US11135F1012 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">Hyperscaler custom AI ASIC accelerators, Tomahawk 5 Ethernet AI switching fabric, and VMware cloud subscriptions.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$174.60</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$1,220.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$815B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="AVGO/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($174.60)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #10 &bull; NYSE</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 0.65%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">LLY/USD &mdash; Eli Lilly and Company</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US5324571083 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">Mounjaro and Zepbound global sterile fill-finish expansion, oral Orforglipron phase-3 trials, and immunology.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$798.40</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$650.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$758B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="LLY/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($798.40)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #11 &bull; NYSE</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 2.07%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">JPM/USD &mdash; JPMorgan Chase & Co.</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US46625H1005 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">Fortress CET1 capital ratio above 15%, record net interest income, investment banking fee recovery, and buybacks.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$241.30</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$2,070.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$682B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="JPM/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($241.30)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #12 &bull; NYSE</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 0.76%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">V/USD &mdash; Visa Inc.</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US92826C8394 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">Cross-border travel settlement growth, Visa Direct real-time push payments, and institutional tokenization.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$308.90</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$760.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$604B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="V/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($308.90)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #13 &bull; NYSE</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 1.41%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">UNH/USD &mdash; UnitedHealth Group Inc.</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US91324P1021 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">OptumHealth value-based care patient expansion, OptumInsight revenue cycle software, and 14% dividend CAGR.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$594.20</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$1,410.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$548B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="UNH/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($594.20)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #14 &bull; NYSE</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 3.31%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">XOM/USD &mdash; Exxon Mobil Corporation</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US30231G1022 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">Permian Basin Pioneer resource synergy, Guyana Stabroek deepwater low-cost barrels, and 42-year dividend growth.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$119.80</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$3,310.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$528B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="XOM/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($119.80)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #15 &bull; NYSE</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 0.51%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">MA/USD &mdash; Mastercard Incorporated</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US57636Q1040 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">Switched volume growth across Europe and Latin America, open-banking rails, and AI fraud-scoring services.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$522.40</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$510.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$484B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="MA/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($522.40)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #16 &bull; NASDAQ</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 0.49%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">COST/USD &mdash; Costco Wholesale Corp.</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US22160K1051 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">93% North America membership fee renewal rate, Kirkland Signature private-label penetration, and global clubs.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$948.20</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$490.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$420B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="COST/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($948.20)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #17 &bull; NYSE</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 2.18%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">HD/USD &mdash; The Home Depot Inc.</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US4370761029 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">SRS Distribution specialty trade contractor platform, US housing equity lock-in renovation cycle, and dividend.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$412.60</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$2,180.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$409B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="HD/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($412.60)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #18 &bull; NYSE</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 2.34%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">PG/USD &mdash; Procter & Gamble Co.</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US7427181091 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">68 consecutive years of dividend increases, essential household brand pricing power, and margin productivity.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$171.90</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$2,340.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$404B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="PG/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($171.90)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #19 &bull; NASDAQ</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 0.00%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">NFLX/USD &mdash; Netflix Inc.</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US64110L1061 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">Ad-supported tier scale above 70M monthly active users, live NFL/WWE event rights, and $6B+ annual free cash flow.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$872.50</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$0.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$374B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="NFLX/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($872.50)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #20 &bull; NASDAQ</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 0.00%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">AMD/USD &mdash; Advanced Micro Devices</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US0079031078 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">Instinct MI325X AI accelerator deployments, 5th-Gen EPYC Turin server CPU market share, and Ryzen AI PC silicon.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$137.80</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$0.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$223B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="AMD/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($137.80)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #21 &bull; EURONEXT</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 1.02%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">ASML/USD &mdash; ASML Holding N.V.</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: NL0010273215 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">100% global monopoly on Extreme Ultraviolet (EUV) and High-NA EXE:5000 semiconductor lithography machines.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$688.40</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$1,020.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$271B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="ASML/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($688.40)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #22 &bull; XETRA</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 0.98%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">SAP.DE/USD &mdash; SAP SE</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: DE0007164600 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">RISE with SAP S/4HANA cloud ERP conversion backlog, 29% cloud revenue growth, and Joule enterprise AI copilot.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$236.90</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$980.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$276B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="SAP.DE/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($236.90)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #23 &bull; LSE</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 4.12%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">SHEL.L/USD &mdash; Shell plc</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: GB00BP6MXD84 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">World's largest private liquefied natural gas (LNG) trading network, 12% FCF yield, and $3.5B quarterly buybacks.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$65.40</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$4,120.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$208B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="SHEL.L/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($65.40)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #24 &bull; TSE</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 2.75%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">7203.T/USD &mdash; Toyota Motor Corporation</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: JP3633400001 &bull; Collateral Haircut: 85.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">Global hybrid-electric vehicle dominance, record North America hybrid demand, and solid-state battery patents.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$178.20</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$2,750.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$238B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="7203.T/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($178.20)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #25 &bull; NYSE ARCA</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 1.24%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">SPY/USD &mdash; SPDR S&P 500 ETF Trust</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US78462F1030 &bull; Collateral Haircut: 92.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">Direct ownership of all 500 S&P large-cap US corporations with 0.09% expense ratio and quarterly cash dividends.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$596.40</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$1,240.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$618B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="SPY/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($596.40)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #26 &bull; NASDAQ</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 0.58%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">QQQ/USD &mdash; Invesco QQQ Trust (Nasdaq-100)</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US46090E1038 &bull; Collateral Haircut: 92.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">Concentrated index exposure to the top 100 Nasdaq non-financial innovators across AI, cloud, and biotech.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$506.80</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$580.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$304B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="QQQ/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($506.80)
+            </button>
+          </div>
+        </div>
+        <div class="crp-sheet" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="ent-badge ent-badge-blue">IFRS-9 RESERVE #27 &bull; NASDAQ</span>
+              <span class="mono-num" style="font-size:11.5px;color:#047857;font-weight:700;">Yield 4.42%</span>
+            </div>
+            <h4 style="margin:4px 0 2px;font-size:16px;">TLT/USD &mdash; iShares 20+ Year Treasury Bond ETF</h4>
+            <div class="mono-num" style="font-size:11px;color:#64748b;margin-bottom:8px;">ISIN: US4642874329 &bull; Collateral Haircut: 98.0%</div>
+            <p style="margin:0 0 10px;font-size:12px;color:#334155;line-height:1.5;">100% US Treasury sovereign long-duration bond portfolio paying monthly coupon distributions with rate-cut upside.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:11px;">
+              <div>
+                <span style="color:#64748b;display:block;">Spot Ask</span>
+                <strong class="mono-num">$93.80</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">$100k Annual Yield</span>
+                <strong class="mono-num" style="color:#047857;">+$4,420.00</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;display:block;">Market Cap / AUM</span>
+                <strong class="mono-num">$59B</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="crp-btn btn-crp-buy-sec" data-sym="TLT/USD" style="width:100%;">
+              Allocate Corporate Treasury Lot ($93.80)
+            </button>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         MODULE 03: SUBSIDIARY COST-CENTERS & SAP/NETSUITE ERP HMAC API KEYS
+         ======================================================================= -->
+    <section class="crp-mod-view" id="crp-mod-costcenters">
+      <div class="ent-grid-2" style="gap:20px;align-items:start;">
+        <div class="crp-sheet">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <h3 style="margin:0;font-size:17px;">Regional Subsidiary &amp; Department Cost-Center Sub-Ledgers</h3>
+            <button type="button" id="crpOpenIntercompanyModalBtn" class="crp-btn-outline">Intercompany Cash-Pooling &amp; Limits</button>
+          </div>
+          <p style="margin:0 0 14px;font-size:12px;color:var(--crp-muted);">Segregate cash across EMEA Payroll, APAC Supplier Payables, and North America Operating Reserves.</p>
+          <div style="display:grid;grid-template-columns:1.3fr 1fr auto;gap:8px;margin-bottom:14px;">
+            <input type="text" id="crpSubLabel" class="crp-input" placeholder="e.g. EMEA Subsidiary Treasury">
+            <select id="crpSubType" class="crp-input">
+              <option value="FX_MACRO">FX Hedging Cost-Center</option>
+              <option value="FIXED_INCOME">T-Bill Cash Reserve</option>
+            </select>
+            <button type="button" id="crpCreateSubBtn" class="crp-btn">+ Provision</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:8px;margin-bottom:14px;">
+            <select id="crpSubTarget" class="crp-input"><option value="">Select Cost-Center...</option></select>
+            <select id="crpSubDir" class="crp-input">
+              <option value="TO_SUB">Master Treasury &rarr; Cost-Center</option>
+              <option value="FROM_SUB">Cost-Center &rarr; Master Treasury</option>
+            </select>
+            <input type="number" id="crpSubAmt" class="crp-input mono-num" placeholder="USD">
+            <button type="button" id="crpTransferSubBtn" class="crp-btn-amber">Sweep</button>
+          </div>
+          <div id="crpCostCentersBox"></div>
+        </div>
+
+        <div class="crp-sheet">
+          <h3 style="margin:0 0 6px;font-size:17px;">Corporate ERP &amp; Treasury HMAC-SHA256 API Keys</h3>
+          <p style="margin:0 0 14px;font-size:12px;color:var(--crp-muted);">Issue authenticated keys for SAP Treasury, Oracle NetSuite, or automated FX invoice hedging scripts.</p>
+          <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:8px;margin-bottom:12px;">
+            <input type="text" id="crpKeyLabel" class="crp-input" placeholder="e.g. NetSuite ERP Connector">
+            <select id="crpKeyScope" class="crp-input">
+              <option value="TREASURY_READ">Treasury &amp; Audit Read</option>
+              <option value="TRADE_EXECUTION">FX Hedge Execution</option>
+            </select>
+            <input type="text" id="crpKeyIp" class="crp-input mono-num" value="*">
+            <button type="button" id="crpCreateKeyBtn" class="crp-btn">Issue Key</button>
+          </div>
+          <div id="crpKeySecretBox" style="display:none;padding:12px;background:#fffbeb;border:1px solid #f59e0b;border-radius:6px;margin-bottom:12px;font-size:12px;">
+            <strong>ONE-TIME ERP HMAC SECRET:</strong>
+            <code id="crpKeySecretVal" class="mono-num" style="display:block;margin-top:4px;"></code>
+          </div>
+          <div id="crpKeysListBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         MODULE 04: CORPORATE FEDWIRE / SWIFT DISBURSEMENTS & BOARD TRIAL-BALANCE
+         ======================================================================= -->
+    <section class="crp-mod-view" id="crp-mod-wires">
+      <div class="ent-grid-2" style="gap:20px;align-items:start;">
+        <div class="crp-sheet">
+          <h3 style="margin:0 0 12px;font-size:17px;">Corporate Fedwire / SWIFT Funding &amp; Vendor Wire Disbursement</h3>
+          <div style="display:grid;gap:10px;margin-bottom:18px;">
+            <div class="ent-grid-2" style="gap:10px;">
+              <select id="crpDepRail" class="crp-input">
+                <option value="FEDWIRE">Corporate Fedwire (Same-Day USD)</option>
+                <option value="SWIFT_WIRE">International Corporate SWIFT</option>
+                <option value="USDT_TRC20">Corporate USDT Treasury</option>
+              </select>
+              <input type="number" id="crpDepAmt" class="crp-input mono-num" value="50000">
+            </div>
+            <input type="text" id="crpDepProof" class="crp-input mono-num" placeholder="Fedwire IMAD/OMAD or SWIFT UETR Reference">
+            <button type="button" id="crpSubmitDepBtn" class="crp-btn">Submit Corporate Wire Notice</button>
+          </div>
+
+          <div style="display:grid;gap:10px;">
+            <div class="ent-grid-2" style="gap:10px;">
+              <input type="number" id="crpPayAmt" class="crp-input mono-num" value="10000">
+              <select id="crpPayAsset" class="crp-input"><option value="USD">Corporate USD Wire</option><option value="USDT">USDT Treasury</option></select>
+            </div>
+            <input type="text" id="crpPayDest" class="crp-input mono-num" placeholder="Vendor / Corporate Beneficiary IBAN or SWIFT">
+            <button type="button" id="crpSubmitPayBtn" class="crp-btn-amber">Queue Maker-Checker Corporate Payout</button>
+          </div>
+        </div>
+
+        <div class="crp-sheet">
+          <h3 style="margin:0 0 12px;font-size:17px;">Audited Corporate Trial-Balance &amp; General Ledger Export</h3>
+          <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+            <a href="/api/v1/reports/statement?format=csv" class="crp-btn" style="text-decoration:none;">Export ERP CSV Ledger</a>
+            <a href="/api/v1/reports/statement?format=html" target="_blank" class="crp-btn-amber" style="text-decoration:none;">Official Board Audit Statement</a>
+          </div>
+          <div class="ent-table-wrap">
+            <table class="ent-table" style="font-size:12px;">
+              <thead><tr><th>Reference</th><th>Entry Type</th><th>Amount USD</th><th>Status</th><th>SWIFT MT103</th></tr></thead>
+              <tbody id="crpLedgerTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 36-Rule IFRS-9 Double-Entry General Ledger Chart of Accounts Mapping -->
+      <div class="crp-sheet" style="margin-top:22px;">
+        <div style="font-size:11px;font-weight:800;color:var(--crp-amber);text-transform:uppercase;">CORPORATE CONTROLLER CHART OF ACCOUNTS</div>
+        <h3 style="margin:4px 0 12px;font-size:17.5px;">36 IFRS-9 Hedge Accounting &amp; Double-Entry General Ledger Invariant Rules</h3>
+        <div class="ent-table-wrap" style="max-height:360px;overflow-y:auto;">
+          <table class="ent-table" style="font-size:12px;">
+            <thead>
+              <tr>
+                <th>GL Rule ID</th>
+                <th>Debit Account (DR)</th>
+                <th>Credit Account (CR)</th>
+                <th>Accounting Policy Treatment</th>
+                <th>Audit Invariant</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-01</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1001-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2001-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-02</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1102-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-03</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1003-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2003-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-04</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1104-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-05</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1005-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2005-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-06</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1106-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-07</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1007-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2007-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-08</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1108-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-09</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1009-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2009-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-10</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1110-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-11</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1011-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2011-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-12</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1112-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-13</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1013-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2013-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-14</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1114-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-15</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1015-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2015-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-16</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1116-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-17</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1017-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2017-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-18</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1118-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-19</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1019-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2019-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-20</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1120-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-21</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1021-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2021-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-22</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1122-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-23</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1023-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2023-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-24</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1124-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-25</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1025-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2025-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-26</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1126-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-27</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1027-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2027-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-28</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1128-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-29</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1029-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2029-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-30</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1130-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-31</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1031-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2031-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-32</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1132-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-33</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1033-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2033-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-34</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1134-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-35</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1035-NOSTRO-FX-SETTLEMENT</td>
+                <td class="mono-num" style="color:#b45309;">CR 2035-AP-VENDOR-LIABILITY</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="mono-num"><strong>IFRS9-RULE-36</strong></td>
+                <td class="mono-num" style="color:#047857;">DR 1136-SOVEREIGN-TBILL-RESERVE</td>
+                <td class="mono-num" style="color:#b45309;">CR 1000-MASTER-OPERATING-CASH</td>
+                <td>Automated Double-Entry Cash-Flow Hedge &amp; Treasury Reserve Posting</td>
+                <td><span class="ent-badge ent-badge-green">DR == CR VERIFIED</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         MODULE 05: CORPORATE TREASURY TIERS ($0 / $149 / $399)
+         ======================================================================= -->
+    <section class="crp-mod-view" id="crp-mod-tier">
+      <div class="crp-sheet">
+        <div style="font-size:11px;font-weight:800;color:var(--crp-amber);text-transform:uppercase;">Corporate Commercial Channels</div>
+        <h3 style="margin:4px 0 14px;font-size:19px;">Corporate Treasury Subscription Tiers (Corporate Standard, Commercial Treasury Desk, Corporate Global Hedging)</h3>
+        <div id="crpTiersGrid" class="ent-grid-3" style="gap:16px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       MODAL 1: ISO-20022 / SWIFT MT103 WIRE ADVICE & SETTLEMENT VOUCHER MODAL
+       ========================================================================= -->
+  <div class="crp-modal-backdrop" id="crpSwiftAdviceModal">
+    <div class="crp-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <span class="ent-badge ent-badge-amber">ISO-20022 PACS.008 / SWIFT MT103 VOUCHER</span>
+          <h3 style="margin:4px 0 0;font-size:20px;" id="crpSwiftModalTitle">Corporate FX Wire &amp; Hedge Settlement Advice</h3>
+        </div>
+        <button type="button" class="crp-btn-outline" data-crp-close-modal="crpSwiftAdviceModal">Close &times;</button>
+      </div>
+      <pre id="crpSwiftMt103Block" class="mono-num" style="background:#0f172a;color:#f8fafc;padding:18px;border-radius:8px;font-size:12px;line-height:1.65;overflow-x:auto;margin-bottom:14px;"></pre>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" id="crpCopySwiftBtn" class="crp-btn">Copy SWIFT MT103 Frame</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: CFO FX SHOCK & EBITDA SENSITIVITY STRESS-TEST MODAL
+       ========================================================================= -->
+  <div class="crp-modal-backdrop" id="crpFxStressModal">
+    <div class="crp-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <span class="ent-badge ent-badge-blue">CFO CURRENCY RISK MATRIX</span>
+          <h3 style="margin:4px 0 0;font-size:20px;">Accounts-Payable FX Shock &amp; EBITDA Sensitivity Stress-Test</h3>
+        </div>
+        <button type="button" class="crp-btn-outline" data-crp-close-modal="crpFxStressModal">Close &times;</button>
+      </div>
+      <p style="margin:0 0 14px;font-size:12.5px;color:var(--crp-muted);">Simulates currency fluctuations (&plusmn;1%, &plusmn;3%, &plusmn;5%, &plusmn;10%) across your open supplier invoice book, comparing Unhedged vs. Forward-Hedged EBITDA variance.</p>
+      <div class="ent-table-wrap" style="margin-bottom:14px;">
+        <table class="ent-table" style="font-size:12.5px;">
+          <thead><tr><th>FX Spot Shock Scenario</th><th>Total Invoice Exposure</th><th>Unhedged Cost Variance</th><th>Forward-Hedged Variance</th><th>Protected EBITDA Savings</th></tr></thead>
+          <tbody id="crpFxStressTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: BATCH ERP INVOICE IMPORTER & 1-CLICK MASS FORWARD HEDGE MODAL
+       ========================================================================= -->
+  <div class="crp-modal-backdrop" id="crpBatchInvoiceModal">
+    <div class="crp-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <span class="ent-badge ent-badge-amber">SAP / NETSUITE / ORACLE ERP BATCH INGESTION</span>
+          <h3 style="margin:4px 0 0;font-size:20px;">Batch Multi-Currency Supplier Invoice Importer</h3>
+        </div>
+        <button type="button" class="crp-btn-outline" data-crp-close-modal="crpBatchInvoiceModal">Close &times;</button>
+      </div>
+      <p style="margin:0 0 10px;font-size:12.5px;color:var(--crp-muted);">Enter one invoice per line in format: <code>INVOICE_REF, VENDOR_NAME, PAIR, NOTIONAL_USD, HEDGE_PCT, DUE_DATE</code></p>
+      <textarea id="crpBatchInvoiceTextarea" class="crp-input mono-num" rows="5" style="margin-bottom:12px;">SAP-2026-901, BMW Munich Powertrain AG, EUR/USD, 125000, 100, 2026-12-15
+NET-2026-902, Rolls-Royce Aero Derby PLC, GBP/USD, 85000, 100, 2027-01-15
+ORA-2026-903, Tokyo Electron Wafer Systems, USD/JPY, 160000, 90, 2027-02-01</textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <label style="font-size:12.5px;font-weight:700;cursor:pointer;">
+          <input type="checkbox" id="crpBatchAutoLockChk" checked> Auto-Lock Forward FX Rates on Import
+        </label>
+        <button type="button" id="crpRunBatchInvoiceBtn" class="crp-btn-amber">Ingest &amp; Stage ERP Invoice Batch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 4: INTERCOMPANY SUBSIDIARY CASH-POOLING & CREDIT LIMIT MODAL
+       ========================================================================= -->
+  <div class="crp-modal-backdrop" id="crpIntercompanySweepModal">
+    <div class="crp-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <span class="ent-badge ent-badge-blue">INTERCOMPANY ZERO-BALANCE CASH POOLING</span>
+          <h3 style="margin:4px 0 0;font-size:20px;">Subsidiary Cost-Center Liquidity Sweep &amp; Signatory Limits</h3>
+        </div>
+        <button type="button" class="crp-btn-outline" data-crp-close-modal="crpIntercompanySweepModal">Close &times;</button>
+      </div>
+      <div id="crpIntercompanyListBox" style="display:grid;gap:10px;margin-bottom:14px;"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 5: IFRS 9 / ASC 815 HEDGE EFFECTIVENESS & ISO-20022 CAMT.053 XML
+       ========================================================================= -->
+  <div class="crp-modal-backdrop" id="crpIfrs9Modal">
+    <div class="crp-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <span class="ent-badge ent-badge-green">IFRS 9 / ASC 815 HEDGE ACCOUNTING COMPLIANCE</span>
+          <h3 style="margin:4px 0 0;font-size:20px;">Dollar-Offset Hedge Effectiveness &amp; ISO-20022 CAMT.053 Statement</h3>
+        </div>
+        <button type="button" class="crp-btn-outline" data-crp-close-modal="crpIfrs9Modal">Close &times;</button>
+      </div>
+      <div id="crpIfrs9MetricsGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;"></div>
+      <pre id="crpCamt053XmlBox" class="mono-num" style="background:#0f172a;color:#f8fafc;padding:14px;border-radius:8px;font-size:11.5px;line-height:1.6;overflow-x:auto;max-height:240px;"></pre>
+    </div>
+  </div>
+
+  <script src="/js/core-sdk.js"></script>
+  <script src="/js/app-corporate.js"></script>
+</body>
+</html>

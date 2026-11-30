@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Owner &amp; Admin Control Panel | Prime</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/enterprise.css">
+</head>
+<body class="adm-shell">
+
+  <!-- Simple Owner & Admin Navigation Sidebar -->
+  <aside class="adm-sidebar" id="admSidebar">
+    <div class="adm-brand">
+      <div class="ent-brand-mark" style="background:linear-gradient(135deg,#0f172a,#2563eb);color:#fff;">SP</div>
+      <div>
+        <div style="font-weight:800;font-size:14.5px;color:#0f172a;" data-brand-name>Prime</div>
+        <div style="font-size:10.5px;color:#059669;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;">Simple Owner Control Panel</div>
+      </div>
+    </div>
+
+    <div class="adm-nav">
+      <!-- Section 1: Home & Quick User Controls -->
+      <div class="adm-nav-label">1. Main Controls (Start Here)</div>
+      <button type="button" class="adm-nav-btn active" data-view="exec">
+        <span style="display:flex;align-items:center;gap:10px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>1. Home &amp; 1-Click Controls</span>
+        </span>
+      </button>
+      <button type="button" class="adm-nav-btn" data-view="clients">
+        <span style="display:flex;align-items:center;gap:10px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></svg>
+          <span>2. All Users &amp; Money Controls</span>
+        </span>
+      </button>
+      <button type="button" class="adm-nav-btn" data-view="whitelabel">
+        <span style="display:flex;align-items:center;gap:10px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>3. External APIs &amp; Wallets</span>
+        </span>
+      </button>
+
+      <!-- Section 2: Money In & Money Out -->
+      <div class="adm-nav-label">2. Money In &amp; Money Out</div>
+      <button type="button" class="adm-nav-btn" data-view="deposits">
+        <span style="display:flex;align-items:center;gap:10px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/></svg>
+          <span>4. Approve Deposits (Money In)</span>
+        </span>
+        <span class="ent-badge ent-badge-blue" id="navBadgeDep">0</span>
+      </button>
+      <button type="button" class="adm-nav-btn" data-view="payouts">
+        <span style="display:flex;align-items:center;gap:10px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>5. Approve Withdrawals (Out)</span>
+        </span>
+        <span class="ent-badge ent-badge-amber" id="navBadgePay">0</span>
+      </button>
+      <button type="button" class="adm-nav-btn" data-view="ledger">
+        <span style="display:flex;align-items:center;gap:10px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>6. Add/Remove Money &amp; Log</span>
+        </span>
+      </button>
+
+      <!-- Section 3: Approve New Users (ID Check) -->
+      <div class="adm-nav-label">3. Approve User IDs</div>
+      <button type="button" class="adm-nav-btn" data-view="kyc-retail">
+        <span style="display:flex;align-items:center;gap:10px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <span>7. Approve Personal/Joint IDs</span>
+        </span>
+        <span class="ent-badge ent-badge-amber" id="navBadgeRetailKyc">0</span>
+      </button>
+      <button type="button" class="adm-nav-btn" data-view="kyb-entity">
+        <span style="display:flex;align-items:center;gap:10px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+          <span>8. Approve Company IDs</span>
+        </span>
+        <span class="ent-badge ent-badge-blue" id="navBadgeEntityKyb">0</span>
+      </button>
+
+      <!-- Section 4: Trading, Savings Plans & Chat -->
+      <div class="adm-nav-label">4. Trades, Plans &amp; Chat</div>
+      <button type="button" class="adm-nav-btn" data-view="dealing">
+        <span style="display:flex;align-items:center;gap:10px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>9. User Trades &amp; Stock Prices</span>
+        </span>
+      </button>
+      <button type="button" class="adm-nav-btn" data-view="cms">
+        <span style="display:flex;align-items:center;gap:10px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>10. Savings Plans, News &amp; Chat</span>
+        </span>
+        <span class="ent-badge ent-badge-blue" id="navBadgeInq">0</span>
+      </button>
+    </div>
+
+    <!-- Quick Links to Open Any of the 4 User Portals -->
+    <div style="padding:10px 14px;border-top:1px solid #e2e8f0;background:#eff6ff;">
+      <div style="font-size:10.5px;font-weight:800;color:#1e40af;text-transform:uppercase;margin-bottom:6px;">Open Any User Portal (Live Preview)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+        <a href="/portal/individual" target="_blank" style="font-size:11px;font-weight:700;color:#1d4ed8;background:#fff;padding:5px 7px;border-radius:6px;border:1px solid #bfdbfe;text-decoration:none;text-align:center;">1. Personal &nearr;</a>
+        <a href="/portal/joint" target="_blank" style="font-size:11px;font-weight:700;color:#6d28d9;background:#fff;padding:5px 7px;border-radius:6px;border:1px solid #ddd6fe;text-decoration:none;text-align:center;">2. Joint &nearr;</a>
+        <a href="/portal/corporate" target="_blank" style="font-size:11px;font-weight:700;color:#b45309;background:#fff;padding:5px 7px;border-radius:6px;border:1px solid #fde68a;text-decoration:none;text-align:center;">3. Corporate &nearr;</a>
+        <a href="/portal/institutional" target="_blank" style="font-size:11px;font-weight:700;color:#047857;background:#fff;padding:5px 7px;border-radius:6px;border:1px solid #a7f3d0;text-decoration:none;text-align:center;">4. Fund/Prime &nearr;</a>
+      </div>
+    </div>
+
+    <div style="padding:12px 16px;border-top:1px solid #e2e8f0;background:#f8fafc;">
+      <div style="font-size:12px;font-weight:700;color:#0f172a;" id="admOpName">Loading Admin...</div>
+      <div style="font-size:11px;color:#64748b;" id="admOpEmail">--</div>
+      <div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;">
+        <span class="ent-badge ent-badge-green" id="admRolePill">OWNER / ADMIN</span>
+        <a href="/dashboard" style="font-size:11.5px;color:#2563eb;font-weight:700;">Go to User App &rarr;</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Operations Viewport -->
+  <div class="adm-main">
+    <header class="adm-topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button type="button" class="preset-btn adm-mobile-toggle" id="btnToggleAdmNav">Menu</button>
+        <span class="ent-status-dot"></span>
+        <strong style="font-size:14px;color:#0f172a;">Owner Control Panel — Easy User Controls &amp; External API Connections</strong>
+        <span class="ent-badge ent-badge-blue" id="admActiveDeskPill">1. HOME &amp; QUICK CONTROLS</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span id="navBadgeKyc" style="display:none;">0</span>
+        <button type="button" class="preset-btn" id="btnOpenAdmTrackModal" style="color:#6d28d9;border-color:rgba(109,40,217,0.3);">Watch All 4 User Portals</button>
+        <button type="button" class="preset-btn" id="btnOpenAdmHedgeModal" style="color:#059669;border-color:rgba(5,150,105,0.3);">Send Trade to External Broker</button>
+        <button type="button" class="preset-btn" id="btnOpenAdmStressModal" style="color:#d97706;border-color:rgba(217,119,6,0.3);">Test Market Crash Safety</button>
+        <button type="button" class="preset-btn" id="btnAdmRefresh">Refresh Now</button>
+        <button type="button" class="preset-btn" id="btnAdmLogout" style="color:#dc2626;border-color:rgba(220,38,38,0.28);">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="adm-content">
+      <div id="admToast" class="ent-alert"></div>
+
+      <!-- =====================================================================
+           SECTION 1: HOME, 1-CLICK USER CONTROLS & 4-PORTAL SWITCHBOARD
+           ===================================================================== -->
+      <section class="adm-view active" id="adm-view-exec">
+
+        <!-- SUPER-SIMPLE 1-CLICK OWNER CONTROL BAR -->
+        <div class="ent-card-dark" style="margin-bottom:18px;border:2px solid #2563eb;background:linear-gradient(135deg,#ffffff 0%,#f0f7ff 100%);">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <span class="ent-badge ent-badge-blue" style="margin-bottom:4px;">FASTEST WAY TO CONTROL ANY USER</span>
+              <h3 style="font-size:17px;font-weight:800;color:#0f172a;">1-Click User Money, Approval &amp; Portal Control</h3>
+              <p style="font-size:12.5px;color:#475569;">Pick any user from the dropdown below, enter a dollar amount (if adding/removing money), and click one button. It updates their account immediately.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="preset-btn" data-jump-view="clients" style="font-weight:700;color:#2563eb;border-color:#93c5fd;">See Full Users List &rarr;</button>
+              <button type="button" class="preset-btn" data-jump-view="whitelabel" style="font-weight:700;color:#059669;border-color:#6ee7b7;">Manage External APIs &rarr;</button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.5fr 0.9fr 1fr;gap:12px;align-items:end;background:#ffffff;padding:14px;border-radius:12px;border:1px solid #cbd5e1;">
+            <div>
+              <label class="ent-label" style="color:#0f172a;font-weight:700;">Step 1: Pick a User Account</label>
+              <select id="quickCtrlUserSelect" class="ent-select-dark" style="font-weight:600;"></select>
+            </div>
+            <div>
+              <label class="ent-label" style="color:#0f172a;font-weight:700;">Step 2: Dollar Amount ($ USD)</label>
+              <input type="number" id="quickCtrlAmount" class="ent-input-dark mono-num" value="1000" min="1" step="50" placeholder="1000.00">
+            </div>
+            <div>
+              <label class="ent-label" style="color:#0f172a;font-weight:700;">Or Switch User's Portal Type</label>
+              <div style="display:flex;gap:6px;">
+                <select id="quickCtrlPortalSelect" class="ent-select-dark">
+                  <option value="INDIVIDUAL">1. Personal Portal</option>
+                  <option value="JOINT">2. Joint Family Portal</option>
+                  <option value="CORPORATE">3. Corporate Business Portal</option>
+                  <option value="INSTITUTIONAL">4. Institutional Fund Portal</option>
+                </select>
+                <button type="button" class="preset-btn" id="btnQuickSwitchPortal" style="white-space:nowrap;font-weight:700;color:#2563eb;border-color:#93c5fd;">Move Portal</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center;">
+            <span style="font-size:12px;font-weight:800;color:#0f172a;text-transform:uppercase;">Step 3: Click an Action:</span>
+            <button type="button" class="ent-btn ent-btn-primary" id="btnQuickAddMoney" style="background:#059669;padding:9px 16px;font-size:12.5px;">+ Add Money to User</button>
+            <button type="button" class="ent-btn ent-btn-primary" id="btnQuickRemoveMoney" style="background:#d97706;padding:9px 16px;font-size:12.5px;">&minus; Remove Money from User</button>
+            <button type="button" class="ent-btn ent-btn-primary" id="btnQuickApproveId" style="background:#2563eb;padding:9px 16px;font-size:12.5px;">&check; Approve User ID (Unlock Trading)</button>
+            <button type="button" class="ent-btn ent-btn-primary" id="btnQuickToggleFreeze" style="background:#dc2626;padding:9px 16px;font-size:12.5px;">Freeze / Unfreeze User Trading</button>
+            <button type="button" class="ent-btn ent-btn-primary" id="btnQuickLoginAsUser" style="background:#7c3aed;padding:9px 16px;font-size:12.5px;">View Portal As This User &nearr;</button>
+            <button type="button" class="preset-btn" id="btnQuickInspectUser" style="padding:9px 14px;font-weight:700;">Open Full User Profile</button>
+          </div>
+
+          <!-- Extra Row: Reset Password, Unlock 2FA/Lockout & Send Direct Alert to Selected User -->
+          <div style="display:grid;grid-template-columns:1fr 1.4fr auto;gap:10px;align-items:end;margin-top:12px;padding-top:12px;border-top:1px dashed #cbd5e1;">
+            <div>
+              <label class="ent-label" style="color:#0f172a;font-weight:700;">Reset User Password or Unlock 2FA/Lockout</label>
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="quickCtrlNewPass" class="ent-input-dark mono-num" placeholder="New password (e.g. Stocker@2026!)">
+                <button type="button" class="preset-btn" id="btnQuickResetPassword" style="white-space:nowrap;font-weight:700;color:#2563eb;border-color:#93c5fd;">Set Password</button>
+                <button type="button" class="preset-btn" id="btnQuickUnlockSecurity" style="white-space:nowrap;font-weight:700;color:#059669;border-color:#6ee7b7;" title="Clears failed login lockouts and resets 2FA">Unlock 2FA</button>
+              </div>
+            </div>
+            <div>
+              <label class="ent-label" style="color:#0f172a;font-weight:700;">Send Direct Message / Alert to User's Screen</label>
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="quickCtrlAlertMsg" class="ent-input-dark" placeholder="Type message shown in user's inbox (e.g. Your bonus has been added!)">
+                <button type="button" class="preset-btn" id="btnQuickSendAlert" style="white-space:nowrap;font-weight:700;color:#6d28d9;border-color:#c4b5fd;">Send Message</button>
+              </div>
+            </div>
+            <div>
+              <button type="button" class="ent-btn ent-btn-primary" data-jump-view="clients" style="background:#059669;color:#ffffff;padding:10px 14px;font-size:12px;white-space:nowrap;">+ Create New User</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 USER-SIDE PORTALS & EXTERNAL API STATUS BAR -->
+        <div class="ent-grid-2" style="margin-bottom:18px;">
+          <!-- Left: Control What Users See Across All 4 Portals -->
+          <div class="ent-card-dark">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <div>
+                <span class="ent-badge ent-badge-green">USER-SIDE CONTROLS</span>
+                <h3 style="font-size:15.5px;font-weight:800;margin-top:3px;">Control the 4 User Portals</h3>
+                <p style="font-size:12px;color:#64748b;">Open any user portal to see what users see, or turn user safety rules on/off.</p>
+              </div>
+              <button type="button" class="preset-btn" id="btnPayDailyProfitHome" style="color:#059669;border-color:#6ee7b7;font-weight:700;">Pay Daily Savings Profit Now</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:12.5px;font-weight:800;color:#0f172a;">1. Personal Portal</div>
+                  <div style="font-size:11px;color:#64748b;">Stocks, FX &amp; Auto-Save</div>
+                </div>
+                <a href="/portal/individual" target="_blank" class="preset-btn" style="padding:5px 10px;font-size:11px;text-decoration:none;color:#2563eb;">Open &nearr;</a>
+              </div>
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:12.5px;font-weight:800;color:#0f172a;">2. Joint Family Portal</div>
+                  <div style="font-size:11px;color:#64748b;">2-Person Shared Account</div>
+                </div>
+                <a href="/portal/joint" target="_blank" class="preset-btn" style="padding:5px 10px;font-size:11px;text-decoration:none;color:#6d28d9;">Open &nearr;</a>
+              </div>
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:12.5px;font-weight:800;color:#0f172a;">3. Corporate Portal</div>
+                  <div style="font-size:11px;color:#64748b;">Company Cash &amp; Invoices</div>
+                </div>
+                <a href="/portal/corporate" target="_blank" class="preset-btn" style="padding:5px 10px;font-size:11px;text-decoration:none;color:#b45309;">Open &nearr;</a>
+              </div>
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:12.5px;font-weight:800;color:#0f172a;">4. Institutional Portal</div>
+                  <div style="font-size:11px;color:#64748b;">Hedge Funds &amp; Algos</div>
+                </div>
+                <a href="/portal/institutional" target="_blank" class="preset-btn" style="padding:5px 10px;font-size:11px;text-decoration:none;color:#047857;">Open &nearr;</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: External API Connections Live Health Summary -->
+          <div class="ent-card-dark">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <div>
+                <span class="ent-badge ent-badge-blue">EXTERNAL API CONNECTIONS</span>
+                <h3 style="font-size:15.5px;font-weight:800;margin-top:3px;">Connected APIs &amp; Payment Gateways</h3>
+                <p style="font-size:12px;color:#64748b;">Live status of your stock price feeds, crypto wallets, bank wires, and external APIs.</p>
+              </div>
+              <button type="button" class="ent-btn ent-btn-primary" data-jump-view="whitelabel" style="padding:7px 12px;font-size:12px;">Setup APIs &amp; Keys &rarr;</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:12px;font-weight:800;color:#0f172a;">Live Stock &amp; FX Price API</div>
+                  <div style="font-size:11px;color:#64748b;" id="homeApiMarketLabel">Polygon / Finnhub Feed</div>
+                </div>
+                <span class="ent-badge ent-badge-green">CONNECTED</span>
+              </div>
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:12px;font-weight:800;color:#0f172a;">Crypto Deposit Wallets API</div>
+                  <div style="font-size:11px;color:#64748b;" id="homeApiCryptoLabel">BTC / ETH / USDT TRC-20</div>
+                </div>
+                <span class="ent-badge ent-badge-green">CONNECTED</span>
+              </div>
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:12px;font-weight:800;color:#0f172a;">Bank Wire &amp; Stripe API</div>
+                  <div style="font-size:11px;color:#64748b;" id="homeApiBankLabel">SWIFT / ACH / Stripe</div>
+                </div>
+                <span class="ent-badge ent-badge-green">CONNECTED</span>
+              </div>
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:12px;font-weight:800;color:#0f172a;">External Broker &amp; ERP API</div>
+                  <div style="font-size:11px;color:#64748b;" id="homeApiBridgeLabel">Equinix / SAP / NetSuite</div>
+                </div>
+                <span class="ent-badge ent-badge-green">CONNECTED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Money Overview Banner -->
+        <div class="lovable-hero-card">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <span class="lovable-track-pill" data-track="INSTITUTIONAL">TOTAL PLATFORM MONEY SUMMARY</span>
+              <span class="ent-badge ent-badge-green" id="admExecEqBadge">ALL ACCOUNTS BALANCED</span>
+              <span class="ent-badge ent-badge-blue">SAFE &amp; VERIFIED</span>
+            </div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#64748b;">Total Money Across All Users (Cash + Savings + Profit)</div>
+            <div class="lovable-metric-display mono-num" id="kpiAum">$0.00</div>
+            <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:#475569;">
+              <span>Available User Cash: <strong class="mono-num" style="color:#0f172a;" id="kpiCash">$0.00</strong></span>
+              <span>In Savings Plans: <strong class="mono-num" style="color:#2563eb;" id="kpiInvested">$0.00</strong></span>
+              <span>Total Profit Paid: <strong class="mono-num" style="color:#059669;" id="kpiYield">$0.00</strong></span>
+            </div>
+
+            <!-- Proportion Bar -->
+            <div style="height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;display:flex;margin-top:14px;">
+              <div id="barCash" style="background:#059669;width:34%;transition:width 0.4s;"></div>
+              <div id="barInvested" style="background:#2563eb;width:33%;transition:width 0.4s;"></div>
+              <div id="barEarnings" style="background:#7c3aed;width:33%;transition:width 0.4s;"></div>
+            </div>
+          </div>
+
+          <!-- Zone 2: Users by Portal Type (INDIVIDUAL / JOINT / CORPORATE / INSTITUTIONAL) -->
+          <div style="border-left:1px solid #e2e8f0;border-right:1px solid #e2e8f0;padding:0 22px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#475569;">Users &amp; Money in Each Portal</span>
+              <span style="font-size:11.5px;color:#64748b;">Total Users: <strong class="mono-num" style="color:#0f172a;" id="kpiUsers">0</strong></span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;" id="admTrackCardsGrid">
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="lovable-track-pill" data-track="INDIVIDUAL" style="font-size:10px;padding:2px 8px;">1. PERSONAL</span>
+                  <strong class="mono-num" style="font-size:13px;color:#0f172a;" id="trkCountINDIVIDUAL">0</strong>
+                </div>
+                <div class="mono-num" style="font-size:12px;color:#475569;margin-top:4px;" id="trkAumINDIVIDUAL">$0.00</div>
+              </div>
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="lovable-track-pill" data-track="JOINT" style="font-size:10px;padding:2px 8px;">2. JOINT</span>
+                  <strong class="mono-num" style="font-size:13px;color:#0f172a;" id="trkCountJOINT">0</strong>
+                </div>
+                <div class="mono-num" style="font-size:12px;color:#475569;margin-top:4px;" id="trkAumJOINT">$0.00</div>
+              </div>
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="lovable-track-pill" data-track="CORPORATE" style="font-size:10px;padding:2px 8px;">3. CORPORATE</span>
+                  <strong class="mono-num" style="font-size:13px;color:#0f172a;" id="trkCountCORPORATE">0</strong>
+                </div>
+                <div class="mono-num" style="font-size:12px;color:#475569;margin-top:4px;" id="trkAumCORPORATE">$0.00</div>
+              </div>
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="lovable-track-pill" data-track="INSTITUTIONAL" style="font-size:10px;padding:2px 8px;">4. FUND / PRIME</span>
+                  <strong class="mono-num" style="font-size:13px;color:#0f172a;" id="trkCountINSTITUTIONAL">0</strong>
+                </div>
+                <div class="mono-num" style="font-size:12px;color:#475569;margin-top:4px;" id="trkAumINSTITUTIONAL">$0.00</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zone 3: Balance Safety Check Ring -->
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:155px;">
+            <div class="lovable-grade-ring-wrap">
+              <svg width="112" height="112" viewBox="0 0 112 112">
+                <circle cx="56" cy="56" r="46" fill="none" stroke="#e2e8f0" stroke-width="9"></circle>
+                <circle id="admLedgerRingArc" cx="56" cy="56" r="46" fill="none" stroke="#059669" stroke-width="9" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="0" transform="rotate(-90 56 56)"></circle>
+              </svg>
+              <div class="lovable-grade-ring-center">
+                <div style="font-size:15px;font-weight:800;color:#059669;" class="mono-num" id="admLedgerRingText">100%</div>
+                <div style="font-size:9.5px;font-weight:700;color:#64748b;letter-spacing:0.06em;">BALANCED</div>
+              </div>
+            </div>
+            <div style="font-size:11px;font-weight:700;color:#475569;margin-top:6px;">Money Books Match</div>
+          </div>
+        </div>
+
+        <!-- 4 To-Do Action Cards -->
+        <div class="lovable-action-grid" style="margin-bottom:20px;">
+          <div class="lovable-action-tile" data-jump-view="kyc-retail" role="button" tabindex="0">
+            <div class="lovable-icon-box" data-tone="amber">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+            <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;">Personal &amp; Joint IDs</div>
+            <div style="font-size:20px;font-weight:800;color:#0f172a;margin:2px 0;" class="mono-num" id="execTileRetailKyc">0 Waiting</div>
+            <div style="font-size:11.5px;color:#475569;">Click to approve Personal/Joint IDs &rarr;</div>
+          </div>
+
+          <div class="lovable-action-tile" data-jump-view="kyb-entity" role="button" tabindex="0">
+            <div class="lovable-icon-box" data-tone="blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+            </div>
+            <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;">Company &amp; Fund IDs</div>
+            <div style="font-size:20px;font-weight:800;color:#0f172a;margin:2px 0;" class="mono-num" id="execTileEntityKyb">0 Waiting</div>
+            <div style="font-size:11.5px;color:#475569;">Click to approve Company accounts &rarr;</div>
+          </div>
+
+          <div class="lovable-action-tile" data-jump-view="payouts" role="button" tabindex="0">
+            <div class="lovable-icon-box" data-tone="emerald">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;">Deposits &amp; Withdrawals</div>
+            <div style="font-size:20px;font-weight:800;color:#0f172a;margin:2px 0;" class="mono-num" id="kpiPendingOps">0 Waiting</div>
+            <div style="font-size:11.5px;color:#475569;">Approve money in or money out &rarr;</div>
+          </div>
+
+          <div class="lovable-action-tile" data-jump-view="dealing" role="button" tabindex="0">
+            <div class="lovable-icon-box" data-tone="purple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;">Active User Trades</div>
+            <div style="font-size:20px;font-weight:800;color:#0f172a;margin:2px 0;" class="mono-num" id="execTileOpenOrders">0 Open Trades</div>
+            <div style="font-size:11.5px;color:#475569;">View or close user trades &amp; edit prices &rarr;</div>
+          </div>
+        </div>
+
+        <!-- Snapshot Grid: Active Trades Summary + Users Waiting for ID Approval -->
+        <div class="ent-grid-2" style="margin-bottom:18px;">
+          <div class="ent-card-dark">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div>
+                <h3 style="font-size:15px;font-weight:700;">Active User Trades by Stock / Currency</h3>
+                <p style="font-size:11.5px;color:#64748b;">Shows how much users are currently buying vs. selling on each market</p>
+              </div>
+              <button type="button" class="preset-btn" data-jump-view="dealing">Manage Trades &rarr;</button>
+            </div>
+            <div class="ent-table-wrap">
+              <table class="ent-table">
+                <thead>
+                  <tr><th>Market</th><th>Buy Volume</th><th>Sell Volume</th><th>Total Value ($)</th><th>User Profit/Loss</th></tr>
+                </thead>
+                <tbody id="admExposureBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="ent-card-dark">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div>
+                <h3 style="font-size:15px;font-weight:700;">Users Waiting for ID Approval</h3>
+                <p style="font-size:11.5px;color:#64748b;">Click Approve to immediately unlock trading and withdrawals for these users</p>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="preset-btn" data-jump-view="kyc-retail">Personal IDs</button>
+                <button type="button" class="preset-btn" data-jump-view="kyb-entity">Company IDs</button>
+              </div>
+            </div>
+            <div id="admOnboardingCards" style="display:flex;flex-direction:column;gap:10px;max-height:310px;overflow-y:auto;"></div>
+          </div>
+        </div>
+
+        <!-- Live Stock, Crypto & Currency Prices Board -->
+        <div class="ent-card-dark" style="margin-bottom:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <div>
+              <h3 style="font-size:15px;font-weight:700;">Live Market Prices (27 Stocks, Crypto, Gold &amp; Currencies)</h3>
+              <p style="font-size:11.5px;color:#64748b;">These are the live prices shown inside all 4 user portals. You can edit any price at any time.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="preset-btn" id="btnOpenAdmHedgeModal2">Send Trade to External Broker</button>
+              <button type="button" class="preset-btn" data-jump-view="dealing">Edit Prices &rarr;</button>
+            </div>
+          </div>
+          <div id="admExecMarketsGrid" class="ent-grid-4" style="gap:12px;"></div>
+        </div>
+
+        <!-- What Users Are Doing Right Now Across All 4 Portals -->
+        <div class="ent-card-dark">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <h3 style="font-size:15px;font-weight:800;">What Users Are Doing Across All 4 Portals</h3>
+              <p style="font-size:11.5px;color:#64748b;">Live count of Personal Auto-Savings Plans, Joint 2-Person Approvals, Corporate Invoices, and Institutional Automated Orders</p>
+            </div>
+            <button type="button" class="ent-btn ent-btn-primary" id="btnOpenAdmTrackModal2" style="padding:8px 14px;font-size:12px;">View Details for All 4 Portals</button>
+          </div>
+          <div class="ent-grid-4" id="admTrackActivitySummaryCards" style="gap:12px;"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 6: ADD/REMOVE MONEY & FULL MONEY HISTORY LOG
+           ===================================================================== -->
+      <section class="adm-view" id="adm-view-ledger">
+        <!-- Simple Add / Remove Money Form FIRST so it is effortless to find -->
+        <div class="ent-card-dark" id="admAdjCard" style="margin-bottom:16px;border:2px solid #059669;">
+          <span class="ent-badge ent-badge-green" style="margin-bottom:4px;">MANUAL BALANCE CONTROL</span>
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:4px;">Add, Subtract, or Set Any User's Money Balance</h3>
+          <p style="font-size:12.5px;color:#475569;margin-bottom:12px;">Enter the user's email or account number (like <code>STKR-...</code>), choose which balance to change, choose Add (+), Subtract (&minus;), or Set Exact (=), and click <strong>Update Balance Now</strong>.</p>
+          <form id="admAdjForm" class="ent-grid-4" style="align-items:end;">
+            <div>
+              <label class="ent-label">User Email or Account #</label>
+              <input type="text" id="adjIdentifier" class="ent-input-dark" placeholder="e.g. client@email.com or STKR-..." required>
+            </div>
+            <div>
+              <label class="ent-label">Which Balance to Change</label>
+              <select id="adjField" class="ent-select-dark">
+                <option value="cash_balance">Available Cash Balance</option>
+                <option value="invested_balance">Savings Plans Balance</option>
+                <option value="earnings_balance">Profit / Earnings Balance</option>
+              </select>
+            </div>
+            <div>
+              <label class="ent-label">Add (+), Subtract (&minus;) or Set (=)</label>
+              <div style="display:flex;gap:6px;">
+                <select id="adjMode" class="ent-select-dark" style="width:125px;">
+                  <option value="credit">Add Money (+)</option>
+                  <option value="debit">Subtract (&minus;)</option>
+                  <option value="set">Set Exact (=)</option>
+                </select>
+                <input type="number" id="adjAmount" class="ent-input-dark mono-num" step="0.01" min="0" placeholder="1000.00" required>
+              </div>
+            </div>
+            <div>
+              <label class="ent-label">Short Note / Reason</label>
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="adjReason" class="ent-input-dark" placeholder="Bonus / Deposit / Adjustment..." required>
+                <button type="submit" class="ent-btn ent-btn-primary" style="padding:10px 16px;white-space:nowrap;">Update Balance Now</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="ent-card-dark">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <h3 style="font-size:16px;font-weight:800;">Complete Money Book &amp; Transaction History Log</h3>
+              <p style="font-size:12px;color:#64748b;">Automatic accounting check confirming every dollar in matches every dollar recorded</p>
+            </div>
+            <span class="ent-badge ent-badge-green" id="ledgerEqBadge">BOOKS 100% BALANCED</span>
+          </div>
+          <div class="ent-grid-3" style="margin-bottom:16px;">
+            <div style="background:#f8fafc;padding:12px 14px;border-radius:10px;border:1px solid #e2e8f0;">
+              <div style="font-size:10.5px;color:#64748b;font-weight:700;">TOTAL MONEY IN (DEBITS)</div>
+              <div class="mono-num" style="font-size:18px;font-weight:800;color:#059669;" id="ledgerTotalDr">$0.00</div>
+            </div>
+            <div style="background:#f8fafc;padding:12px 14px;border-radius:10px;border:1px solid #e2e8f0;">
+              <div style="font-size:10.5px;color:#64748b;font-weight:700;">TOTAL USER BALANCES (CREDITS)</div>
+              <div class="mono-num" style="font-size:18px;font-weight:800;color:#2563eb;" id="ledgerTotalCr">$0.00</div>
+            </div>
+            <div style="background:#f8fafc;padding:12px 14px;border-radius:10px;border:1px solid #e2e8f0;">
+              <div style="font-size:10.5px;color:#64748b;font-weight:700;">DIFFERENCE (SHOULD BE $0.00)</div>
+              <div class="mono-num" style="font-size:18px;font-weight:800;color:#0f172a;" id="ledgerVariance">$0.00</div>
+            </div>
+          </div>
+
+          <h4 style="font-size:13px;font-weight:700;margin-bottom:8px;">Summary by Account Bucket</h4>
+          <div class="ent-table-wrap" style="max-height:240px;overflow-y:auto;margin-bottom:16px;">
+            <table class="ent-table">
+              <thead>
+                <tr><th>Account Bucket</th><th>Total Entries</th><th>Money In</th><th>Money Out</th><th>Net Balance</th></tr>
+              </thead>
+              <tbody id="admTrialBalanceBody"></tbody>
+            </table>
+          </div>
+
+          <h4 style="font-size:13px;font-weight:700;margin-bottom:8px;">Recent Money Movements</h4>
+          <div class="ent-table-wrap" style="max-height:280px;overflow-y:auto;">
+            <table class="ent-table">
+              <thead>
+                <tr><th>Category</th><th>User</th><th>Added</th><th>Removed</th><th>New Balance</th><th>Note</th></tr>
+              </thead>
+              <tbody id="admLedgerBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 7: APPROVE PERSONAL & JOINT USER IDs
+           ===================================================================== -->
+      <section class="adm-view" id="adm-view-kyc-retail">
+        <div class="ent-card-dark" style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                <span class="lovable-track-pill" data-track="INDIVIDUAL">1. PERSONAL PORTAL</span>
+                <span class="lovable-track-pill" data-track="JOINT">2. JOINT FAMILY PORTAL</span>
+              </div>
+              <h3 style="font-size:16px;font-weight:800;">Approve Personal &amp; Joint User IDs</h3>
+              <p style="font-size:12px;color:#64748b;">Review uploaded photo IDs and click <strong>Approve &amp; Unlock Trading</strong> to let the user trade and withdraw funds.</p>
+            </div>
+          </div>
+        </div>
+        <div id="admRetailKycCards" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 8: APPROVE COMPANY & INSTITUTIONAL IDs
+           ===================================================================== -->
+      <section class="adm-view" id="adm-view-kyb-entity">
+        <div class="ent-card-dark" style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                <span class="lovable-track-pill" data-track="CORPORATE">3. CORPORATE PORTAL</span>
+                <span class="lovable-track-pill" data-track="INSTITUTIONAL">4. INSTITUTIONAL FUND PORTAL</span>
+              </div>
+              <h3 style="font-size:16px;font-weight:800;">Approve Company &amp; Institutional Accounts</h3>
+              <p style="font-size:12px;color:#64748b;">Review company registration documents and click <strong>Approve &amp; Unlock Trading</strong> to activate corporate or fund accounts.</p>
+            </div>
+          </div>
+        </div>
+        <div id="admEntityKybCards" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 2: ALL USERS & 1-CLICK MONEY / PORTAL CONTROLS
+           ===================================================================== -->
+      <section class="adm-view" id="adm-view-clients">
+        <!-- Create New User Account in 1 Click -->
+        <div class="ent-card-dark" style="margin-bottom:16px;border:2px solid #059669;background:linear-gradient(135deg,#ffffff 0%,#f0fdf4 100%);">
+          <span class="ent-badge ent-badge-green" style="margin-bottom:4px;">+ CREATE A NEW USER ACCOUNT</span>
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:4px;">Create &amp; Fund a New User Account on Any of the 4 Portals</h3>
+          <p style="font-size:12px;color:#475569;margin-bottom:10px;">Fill in the new user's name, email, password, which portal they belong to, and their starting dollar balance. Their ID is automatically approved so they can log in and trade immediately.</p>
+          <form id="admCreateUserForm" style="display:grid;grid-template-columns:1.1fr 1.2fr 1fr 1fr 0.8fr auto;gap:10px;align-items:end;">
+            <div>
+              <label class="ent-label">User's Full Name</label>
+              <input type="text" id="newUsrName" class="ent-input-dark" placeholder="e.g. John Doe" required>
+            </div>
+            <div>
+              <label class="ent-label">Email Address</label>
+              <input type="email" id="newUsrEmail" class="ent-input-dark" placeholder="john@company.com" required>
+            </div>
+            <div>
+              <label class="ent-label">Login Password</label>
+              <input type="text" id="newUsrPass" class="ent-input-dark mono-num" value="Stocker@2026!" required>
+            </div>
+            <div>
+              <label class="ent-label">Which Portal</label>
+              <select id="newUsrPortal" class="ent-select-dark">
+                <option value="INDIVIDUAL">1. Personal Portal</option>
+                <option value="JOINT">2. Joint Family Portal</option>
+                <option value="CORPORATE">3. Corporate Business Portal</option>
+                <option value="INSTITUTIONAL">4. Institutional Fund Portal</option>
+              </select>
+            </div>
+            <div>
+              <label class="ent-label">Starting Cash ($)</label>
+              <input type="number" id="newUsrCash" class="ent-input-dark mono-num" value="5000" min="0" step="100">
+            </div>
+            <button type="submit" class="ent-btn ent-btn-primary" style="background:#059669;padding:10px 16px;white-space:nowrap;">+ Create User</button>
+          </form>
+        </div>
+
+        <div class="ent-card-dark" id="admUsersCard">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+            <div>
+              <span class="ent-badge ent-badge-blue" style="margin-bottom:4px;">DIRECT USER MANAGEMENT</span>
+              <h3 style="font-size:16px;font-weight:800;">All Users — 1-Click Add Money, Approve ID, Switch Portal or Freeze</h3>
+              <p style="font-size:12px;color:#64748b;">Use the simple buttons on any user row below to add money, remove money, approve their ID, freeze trading, or open their full settings.</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <div style="display:flex;gap:4px;" id="admClientTrackFilterBar">
+                <button type="button" class="preset-btn active" data-track-filter="ALL">All Users</button>
+                <button type="button" class="preset-btn" data-track-filter="INDIVIDUAL">1. Personal</button>
+                <button type="button" class="preset-btn" data-track-filter="JOINT">2. Joint</button>
+                <button type="button" class="preset-btn" data-track-filter="CORPORATE">3. Corporate</button>
+                <button type="button" class="preset-btn" data-track-filter="INSTITUTIONAL">4. Fund/Prime</button>
+              </div>
+              <input type="search" id="admUsersSearch" class="ent-input-dark" placeholder="Search name, email, STKR-#..." style="max-width:260px;padding:7px 12px;">
+            </div>
+          </div>
+          <div class="ent-table-wrap">
+            <table class="ent-table">
+              <thead>
+                <tr>
+                  <th>User &amp; Account #</th>
+                  <th>Which Portal</th>
+                  <th>Plan &amp; Rating</th>
+                  <th>ID Status</th>
+                  <th>Cash &amp; Profit</th>
+                  <th>Savings</th>
+                  <th>1-Click Controls</th>
+                </tr>
+              </thead>
+              <tbody id="admUsersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 4: APPROVE DEPOSITS (MONEY IN)
+           ===================================================================== -->
+      <section class="adm-view" id="adm-view-deposits">
+        <div class="ent-card-dark">
+          <div style="margin-bottom:12px;">
+            <span class="ent-badge ent-badge-green" style="margin-bottom:4px;">MONEY COMING IN</span>
+            <h3 style="font-size:16px;font-weight:800;">Approve User Deposits (Add Money to User Balance)</h3>
+            <p style="font-size:12px;color:#64748b;">When a user sends a bank wire or crypto deposit, click <strong>Approve &amp; Credit Cash</strong> to add the money to their account, or <strong>Reject</strong> to decline it.</p>
+          </div>
+          <div class="ent-table-wrap">
+            <table class="ent-table">
+              <thead>
+                <tr><th>User</th><th>Deposit Amount</th><th>Payment Method &amp; Proof</th><th>Status</th><th>1-Click Decision</th></tr>
+              </thead>
+              <tbody id="admDepositsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 5: APPROVE WITHDRAWALS (MONEY OUT)
+           ===================================================================== -->
+      <section class="adm-view" id="adm-view-payouts">
+        <div class="ent-card-dark">
+          <div style="margin-bottom:12px;">
+            <span class="ent-badge ent-badge-amber" style="margin-bottom:4px;">MONEY GOING OUT</span>
+            <h3 style="font-size:16px;font-weight:800;">Approve User Withdrawals (Send Money or Refund User)</h3>
+            <p style="font-size:12px;color:#64748b;">Click <strong>Approve &amp; Release</strong> to mark a withdrawal as paid, or click <strong>Reject &amp; Refund</strong> to return the money back to the user's balance.</p>
+          </div>
+          <div class="ent-table-wrap">
+            <table class="ent-table">
+              <thead>
+                <tr><th>User</th><th>Withdrawal Amount</th><th>Where to Send Money</th><th>Status</th><th>Reference &amp; 1-Click Action</th></tr>
+              </thead>
+              <tbody id="admPayoutsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 9: USER TRADES & STOCK / CRYPTO PRICES
+           ===================================================================== -->
+      <section class="adm-view" id="adm-view-dealing">
+        <div class="ent-grid-2" style="margin-bottom:16px;">
+          <div class="ent-card-dark">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:4px;">All Open User Trades (1-Click Close Trade)</h3>
+            <p style="font-size:12px;color:#64748b;margin-bottom:12px;">See every active trade across all users. Click <strong>Force Close</strong> to close any user's trade at the current market price.</p>
+            <div class="ent-table-wrap">
+              <table class="ent-table">
+                <thead>
+                  <tr><th>User</th><th>Account</th><th>Market</th><th>Buy/Sell</th><th>Size</th><th>Entry / Current</th><th>Action</th></tr>
+                </thead>
+                <tbody id="admOrdersBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="ent-card-dark">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:4px;">Edit Live Stock, Crypto, Gold &amp; FX Prices</h3>
+            <p style="font-size:12px;color:#64748b;margin-bottom:12px;">Type a new Sell (Bid) or Buy (Ask) price for any market and click <strong>Save</strong> to update all user screens immediately.</p>
+            <div class="ent-table-wrap" style="max-height:380px;overflow-y:auto;">
+              <table class="ent-table">
+                <thead>
+                  <tr><th>Market</th><th>Sell Price (Bid)</th><th>Buy Price (Ask)</th><th>Daily Fee Buy</th><th>Daily Fee Sell</th><th>Rebate</th><th>Save</th></tr>
+                </thead>
+                <tbody id="admMarketsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="ent-grid-2">
+          <div class="ent-card-dark">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:4px;">User Extra Sub-Accounts</h3>
+            <p style="font-size:11.5px;color:#64748b;margin-bottom:10px;">Extra trading sub-accounts created by users inside their portal.</p>
+            <div class="ent-table-wrap" style="max-height:240px;overflow-y:auto;">
+              <table class="ent-table">
+                <thead>
+                  <tr><th>Sub-Account #</th><th>User</th><th>Portal</th><th>Name &amp; Currency</th><th>Leverage</th><th>Balance</th></tr>
+                </thead>
+                <tbody id="admSubAccountsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="ent-card-dark">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:4px;">User Trading Bot API Keys</h3>
+            <p style="font-size:11.5px;color:#64748b;margin-bottom:10px;">API keys created by users who connect external trading apps to their account.</p>
+            <div class="ent-table-wrap" style="max-height:240px;overflow-y:auto;">
+              <table class="ent-table">
+                <thead>
+                  <tr><th>Key ID</th><th>User</th><th>Portal</th><th>Name &amp; Permissions</th><th>Status</th></tr>
+                </thead>
+                <tbody id="admApiKeysBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 10: SAVINGS PLANS, NEWS & USER SUPPORT CHAT
+           ===================================================================== -->
+      <section class="adm-view" id="adm-view-cms">
+        <div class="ent-grid-3" style="margin-bottom:16px;">
+          <!-- Create Savings Plan -->
+          <div class="ent-card-dark">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <div>
+                <h3 style="font-size:14.5px;font-weight:700;">Savings &amp; Profit Plans</h3>
+                <p style="font-size:11px;color:#64748b;">Create plans or pay daily profit now</p>
+              </div>
+              <button type="button" class="preset-btn" id="btnRunRoiCycle" style="color:#059669;border-color:rgba(5,150,105,0.3);font-weight:700;">Pay Daily Profit Now</button>
+            </div>
+            <form id="admPlanForm" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+              <input type="text" id="planTitle" class="ent-input-dark" placeholder="Plan Name (e.g. Daily Income Plan)" required>
+              <div class="ent-grid-2" style="gap:6px;">
+                <input type="text" id="planSubtitle" class="ent-input-dark" placeholder="Type (e.g. Fixed Income)" required>
+                <input type="number" id="planRoi" class="ent-input-dark mono-num" step="0.1" placeholder="Daily Profit % (e.g. 1.5)" required>
+              </div>
+              <div class="ent-grid-3" style="gap:6px;">
+                <input type="number" id="planDays" class="ent-input-dark mono-num" placeholder="Days (e.g. 30)" required>
+                <input type="number" id="planMin" class="ent-input-dark mono-num" placeholder="Min $ (500)" required>
+                <input type="number" id="planMax" class="ent-input-dark mono-num" placeholder="Max $ (50000)" required>
+              </div>
+              <input type="text" id="planFocus" class="ent-input-dark" placeholder="Short description (e.g. US Stocks &amp; Gold)" required>
+              <button type="submit" class="ent-btn ent-btn-primary" style="padding:8px;">Add New Savings Plan</button>
+            </form>
+            <div id="admPlansList" style="display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;"></div>
+          </div>
+
+          <!-- Post News to Users -->
+          <div class="ent-card-dark">
+            <h3 style="font-size:14.5px;font-weight:700;margin-bottom:4px;">Post News to User Portals</h3>
+            <p style="font-size:11px;color:#64748b;margin-bottom:10px;">Appears inside the News feed for all users</p>
+            <form id="admNewsForm" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+              <input type="text" id="newsTitle" class="ent-input-dark" placeholder="News Title / Headline" required>
+              <div class="ent-grid-2" style="gap:6px;">
+                <input type="text" id="newsCat" class="ent-input-dark" placeholder="Topic (Stocks / Crypto)" required>
+                <select id="newsSent" class="ent-select-dark">
+                  <option value="Bullish">Positive (Bullish)</option>
+                  <option value="Neutral">Neutral</option>
+                  <option value="Bearish">Cautious (Bearish)</option>
+                </select>
+              </div>
+              <textarea id="newsSummary" class="ent-textarea-dark" rows="2" placeholder="Write the short news update here..." required></textarea>
+              <button type="submit" class="ent-btn ent-btn-primary" style="padding:8px;">Post News Update</button>
+            </form>
+            <div id="admNewsList" style="display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;"></div>
+          </div>
+
+          <!-- Add Upcoming Market Event -->
+          <div class="ent-card-dark">
+            <h3 style="font-size:14.5px;font-weight:700;margin-bottom:4px;">Add Upcoming Market Event</h3>
+            <p style="font-size:11px;color:#64748b;margin-bottom:10px;">Shown on the Economic Calendar in user portals</p>
+            <form id="admEventForm" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+              <input type="text" id="evTitle" class="ent-input-dark" placeholder="Event Name (e.g. US Jobs Report)" required>
+              <div class="ent-grid-3" style="gap:6px;">
+                <input type="text" id="evCountry" class="ent-input-dark" placeholder="USD" required>
+                <select id="evImpact" class="ent-select-dark">
+                  <option value="HIGH">High Impact</option>
+                  <option value="MEDIUM">Medium</option>
+                  <option value="LOW">Low</option>
+                </select>
+                <input type="text" id="evDate" class="ent-input-dark" placeholder="Fri 13:30 UTC" required>
+              </div>
+              <div class="ent-grid-2" style="gap:6px;">
+                <input type="text" id="evForecast" class="ent-input-dark" placeholder="Expected (185K)">
+                <input type="text" id="evPrevious" class="ent-input-dark" placeholder="Last Time (172K)">
+              </div>
+              <button type="submit" class="ent-btn ent-btn-primary" style="padding:8px;">Add Calendar Event</button>
+            </form>
+            <div id="admEventsList" style="display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;"></div>
+          </div>
+        </div>
+
+        <div class="ent-grid-2">
+          <div class="ent-card-dark">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:10px;">Messages from Website Contact Page</h3>
+            <div class="ent-table-wrap">
+              <table class="ent-table">
+                <thead>
+                  <tr><th>Visitor</th><th>Message</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="admInquiriesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="ent-card-dark">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:10px;">Support Chat Tickets from Logged-In Users</h3>
+            <div class="ent-table-wrap">
+              <table class="ent-table">
+                <thead>
+                  <tr><th>User</th><th>Question / Issue</th><th>Status</th><th>Type Reply &amp; Send</th></tr>
+                </thead>
+                <tbody id="admSupportBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 3: EXTERNAL APIs, PAYMENT CONNECTIONS, WALLETS & APP BRANDING
+           ===================================================================== -->
+      <section class="adm-view" id="adm-view-whitelabel">
+
+        <!-- NEW: SUPER-SIMPLE EXTERNAL API CONNECTIONS HUB (WITH CUSTOM COMPANY SUPPORT) -->
+        <div class="ent-card-dark" style="margin-bottom:18px;border:2px solid #2563eb;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <div>
+              <span class="ent-badge ent-badge-blue" style="margin-bottom:4px;">PLUG &amp; PLAY + CUSTOM COMPANY API CONNECTIONS</span>
+              <h3 style="font-size:17px;font-weight:800;color:#0f172a;">Connect Any Company API, Price Feed, Bank, Crypto Gateway or Custom Webhook</h3>
+              <p style="font-size:12.5px;color:#475569;">You can type <strong>any company name</strong> in any box below (or pick a suggestion), paste their API URL &amp; Key, or use the <strong>"+ Add Your Own Custom Company API"</strong> builder right below to add unlimited new companies.</p>
+            </div>
+            <button type="button" class="ent-btn ent-btn-primary" id="btnSaveAllApiConnections" style="padding:10px 18px;font-size:13px;">Save All API Connections</button>
+          </div>
+
+          <!-- ADD YOUR OWN CUSTOM COMPANY API BUILDER -->
+          <div style="background:linear-gradient(135deg,#f0fdf4 0%,#ecfdf5 100%);border:2px solid #10b981;border-radius:12px;padding:14px;margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <div>
+                <span class="ent-badge ent-badge-green">+ ADD ANY OTHER COMPANY OR CUSTOM API</span>
+                <h4 style="font-size:14.5px;font-weight:800;color:#0f172a;margin-top:3px;">Add a New Custom Company API Connection</h4>
+                <p style="font-size:11.5px;color:#065f46;">Want to connect Paystack, Flutterwave, PayPal, OANDA, MetaTrader, TradingView, HubSpot, Slack, or your own custom server? Add it in 10 seconds:</p>
+              </div>
+            </div>
+            <form id="customApiAddForm" style="display:grid;grid-template-columns:1.1fr 1fr 1.3fr 1.1fr auto;gap:10px;align-items:end;">
+              <div>
+                <label class="ent-label" style="color:#064e3b;font-weight:700;">1. Company / Service Name</label>
+                <input type="text" id="customApiCompanyName" class="ent-input-dark" placeholder="e.g. Paystack / OANDA / My API" required>
+              </div>
+              <div>
+                <label class="ent-label" style="color:#064e3b;font-weight:700;">2. What Does It Do?</label>
+                <select id="customApiCategory" class="ent-select-dark">
+                  <option value="Payment &amp; Card Gateway">Payment &amp; Card Gateway</option>
+                  <option value="Live Stock / Crypto / FX Prices">Live Stock / Crypto / FX Prices</option>
+                  <option value="Crypto Wallet &amp; Blockchain">Crypto Wallet &amp; Blockchain</option>
+                  <option value="External Broker / Trading">External Broker / Trading</option>
+                  <option value="Company Accounting / CRM">Company Accounting / CRM</option>
+                  <option value="SMS / Email / WhatsApp / Alerts">SMS / Email / WhatsApp / Alerts</option>
+                  <option value="Custom Webhook / Other API">Custom Webhook / Other API</option>
+                </select>
+              </div>
+              <div>
+                <label class="ent-label" style="color:#064e3b;font-weight:700;">3. API Base URL or Webhook Link</label>
+                <input type="text" id="customApiBaseUrl" class="ent-input-dark mono-num" placeholder="https://api.company.com/v1" required>
+              </div>
+              <div>
+                <label class="ent-label" style="color:#064e3b;font-weight:700;">4. API Key / Secret Token</label>
+                <input type="text" id="customApiSecretKey" class="ent-input-dark mono-num" placeholder="sk_live_... or Bearer token" required>
+              </div>
+              <button type="submit" class="ent-btn ent-btn-primary" id="btnAddCustomCompanyApi" style="background:#059669;padding:10px 16px;white-space:nowrap;">+ Add Company API</button>
+            </form>
+
+            <!-- Dynamic Grid of User-Added Custom Company APIs -->
+            <div id="customApiCardsGrid" class="ent-grid-3" style="gap:12px;margin-top:12px;"></div>
+          </div>
+
+          <!-- Datalist suggestions so the 6 main cards allow BOTH free typing AND 1-click suggestions -->
+          <datalist id="dlMarketProviders">
+            <option value="Polygon.io + Yahoo Finance Live"></option>
+            <option value="Finnhub Stock &amp; FX API"></option>
+            <option value="AlphaVantage Market Feed"></option>
+            <option value="TwelveData Real-Time WebSocket"></option>
+            <option value="TradingView / Binance / Custom Price Feed"></option>
+          </datalist>
+          <datalist id="dlCryptoProviders">
+            <option value="Coinbase Prime + TronGrid TRC-20"></option>
+            <option value="Binance Institutional Custody"></option>
+            <option value="Fireblocks MPC Wallet API"></option>
+            <option value="BitGo Multi-Sig Custody"></option>
+            <option value="Kraken / Bybit / Custom Node RPC"></option>
+          </datalist>
+          <datalist id="dlBankProviders">
+            <option value="Stripe Treasury + Plaid ACH"></option>
+            <option value="Paystack / Flutterwave Payment Gateway"></option>
+            <option value="PayPal / Wise Business SWIFT API"></option>
+            <option value="JPMorgan Chase / Revolut Business API"></option>
+          </datalist>
+          <datalist id="dlErpProviders">
+            <option value="SAP S/4HANA + Oracle NetSuite"></option>
+            <option value="QuickBooks Enterprise Online"></option>
+            <option value="Xero Corporate Accounting"></option>
+            <option value="Zoho Books / Custom ERP Webhook"></option>
+          </datalist>
+          <datalist id="dlBridgeProviders">
+            <option value="Equinix LD4 Prime STP Bridge"></option>
+            <option value="LMAX Global Institutional ECN"></option>
+            <option value="Interactive Brokers / OANDA / MetaTrader 5"></option>
+            <option value="JPMorgan NY4 Prime Broker"></option>
+          </datalist>
+          <datalist id="dlNotifProviders">
+            <option value="SendGrid Email + Twilio SMS"></option>
+            <option value="Amazon SES + Telegram Admin Bot"></option>
+            <option value="WhatsApp Business + Mailgun + Slack"></option>
+          </datalist>
+
+          <div class="ent-grid-3" style="gap:14px;">
+            <!-- API Card 1: Market Data & Live Stock Prices -->
+            <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:13.5px;color:#0f172a;">1. Live Stock &amp; FX Prices API</strong>
+                <span class="ent-badge ent-badge-green" id="apiStatusBadgeMarket">CONNECTED</span>
+              </div>
+              <p style="font-size:11.5px;color:#64748b;margin-bottom:10px;">Type <strong>any price provider company name</strong> below (or pick from the list), enter their endpoint URL and API key.</p>
+              <label class="ent-label">Company / Provider Name (Type Any Company)</label>
+              <input type="text" id="apiMarketProvider" list="dlMarketProviders" class="ent-input-dark" placeholder="Type any company name..." value="Polygon.io + Yahoo Finance Live" style="margin-bottom:8px;">
+              <label class="ent-label">Custom Endpoint URL (Optional)</label>
+              <input type="text" id="apiMarketUrl" class="ent-input-dark mono-num" placeholder="https://api.polygon.io/v2" value="https://api.polygon.io/v2/aggs" style="margin-bottom:8px;">
+              <label class="ent-label">API Key / Token</label>
+              <input type="text" id="apiMarketKey" class="ent-input-dark mono-num" placeholder="pk_live_polygon_..." value="pk_live_stocker_market_feed_verified" style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <label style="font-size:12px;font-weight:700;color:#0f172a;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                  <input type="checkbox" id="apiMarketEnabled" checked> Active
+                </label>
+                <button type="button" class="preset-btn btn-test-api-conn" data-api-conn="MARKET_DATA" data-provider-el="apiMarketProvider" data-key-el="apiMarketKey" data-badge-el="apiStatusBadgeMarket" style="font-weight:700;color:#2563eb;">Test Connection</button>
+              </div>
+            </div>
+
+            <!-- API Card 2: Crypto Wallets & Blockchain Custody -->
+            <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:13.5px;color:#0f172a;">2. Crypto &amp; Blockchain API</strong>
+                <span class="ent-badge ent-badge-green" id="apiStatusBadgeCrypto">CONNECTED</span>
+              </div>
+              <p style="font-size:11.5px;color:#64748b;margin-bottom:10px;">Type <strong>any crypto exchange or wallet company</strong> below, plus their RPC/Webhook URL and API key.</p>
+              <label class="ent-label">Company / Provider Name (Type Any Company)</label>
+              <input type="text" id="apiCryptoProvider" list="dlCryptoProviders" class="ent-input-dark" placeholder="Type any crypto company..." value="Coinbase Prime + TronGrid TRC-20" style="margin-bottom:8px;">
+              <label class="ent-label">Custom Node / Webhook URL (Optional)</label>
+              <input type="text" id="apiCryptoUrl" class="ent-input-dark mono-num" placeholder="https://api.trongrid.io" value="https://api.trongrid.io/v1/accounts" style="margin-bottom:8px;">
+              <label class="ent-label">API Key / Wallet Webhook Token</label>
+              <input type="text" id="apiCryptoKey" class="ent-input-dark mono-num" placeholder="cb_live_custody_..." value="cb_live_trongrid_custody_verified" style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <label style="font-size:12px;font-weight:700;color:#0f172a;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                  <input type="checkbox" id="apiCryptoEnabled" checked> Active
+                </label>
+                <button type="button" class="preset-btn btn-test-api-conn" data-api-conn="CRYPTO_CUSTODY" data-provider-el="apiCryptoProvider" data-key-el="apiCryptoKey" data-badge-el="apiStatusBadgeCrypto" style="font-weight:700;color:#2563eb;">Test Connection</button>
+              </div>
+            </div>
+
+            <!-- API Card 3: Bank Wire, Card & Payment Gateway -->
+            <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:13.5px;color:#0f172a;">3. Bank Wire &amp; Card Payment API</strong>
+                <span class="ent-badge ent-badge-green" id="apiStatusBadgeBank">CONNECTED</span>
+              </div>
+              <p style="font-size:11.5px;color:#64748b;margin-bottom:10px;">Type <strong>any bank or payment company</strong> (Stripe, Paystack, Flutterwave, Wise, PayPal, etc.).</p>
+              <label class="ent-label">Company / Payment Gateway (Type Any Company)</label>
+              <input type="text" id="apiBankProvider" list="dlBankProviders" class="ent-input-dark" placeholder="Type any bank or payment company..." value="Stripe Treasury + Plaid ACH" style="margin-bottom:8px;">
+              <label class="ent-label">Custom Gateway / Webhook URL (Optional)</label>
+              <input type="text" id="apiBankUrl" class="ent-input-dark mono-num" placeholder="https://api.stripe.com/v1" value="https://api.stripe.com/v1/treasury" style="margin-bottom:8px;">
+              <label class="ent-label">Secret Key / Webhook Signing Key</label>
+              <input type="text" id="apiBankKey" class="ent-input-dark mono-num" placeholder="sk_live_..." value="sk_live_stripe_treasury_verified" style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <label style="font-size:12px;font-weight:700;color:#0f172a;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                  <input type="checkbox" id="apiBankEnabled" checked> Active
+                </label>
+                <button type="button" class="preset-btn btn-test-api-conn" data-api-conn="BANK_PAYMENTS" data-provider-el="apiBankProvider" data-key-el="apiBankKey" data-badge-el="apiStatusBadgeBank" style="font-weight:700;color:#2563eb;">Test Connection</button>
+              </div>
+            </div>
+
+            <!-- API Card 4: Corporate Accounting / CRM -->
+            <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:13.5px;color:#0f172a;">4. Corporate Accounting &amp; CRM API</strong>
+                <span class="ent-badge ent-badge-green" id="apiStatusBadgeErp">CONNECTED</span>
+              </div>
+              <p style="font-size:11.5px;color:#64748b;margin-bottom:10px;">Type <strong>any accounting or CRM company</strong> (SAP, NetSuite, QuickBooks, Xero, Zoho, Salesforce).</p>
+              <label class="ent-label">Company / Software Name (Type Any Company)</label>
+              <input type="text" id="apiErpProvider" list="dlErpProviders" class="ent-input-dark" placeholder="Type any accounting/CRM company..." value="SAP S/4HANA + Oracle NetSuite" style="margin-bottom:8px;">
+              <label class="ent-label">Custom API / Webhook URL</label>
+              <input type="text" id="apiErpUrl" class="ent-input-dark mono-num" placeholder="https://erp.company.com/webhook" value="https://erp-bridge.stockerprime.com/v1/sync" style="margin-bottom:8px;">
+              <label class="ent-label">API Token / Signing Secret</label>
+              <input type="text" id="apiErpKey" class="ent-input-dark mono-num" placeholder="erp_live_token_..." value="erp_live_sap_netsuite_verified" style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <label style="font-size:12px;font-weight:700;color:#0f172a;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                  <input type="checkbox" id="apiErpEnabled" checked> Active
+                </label>
+                <button type="button" class="preset-btn btn-test-api-conn" data-api-conn="CORPORATE_ERP" data-provider-el="apiErpProvider" data-key-el="apiErpKey" data-badge-el="apiStatusBadgeErp" style="font-weight:700;color:#2563eb;">Test Connection</button>
+              </div>
+            </div>
+
+            <!-- API Card 5: External Broker / Hedge Liquidity Bridge -->
+            <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:13.5px;color:#0f172a;">5. External Broker &amp; Liquidity API</strong>
+                <span class="ent-badge ent-badge-green" id="apiStatusBadgeBridge">CONNECTED</span>
+              </div>
+              <p style="font-size:11.5px;color:#64748b;margin-bottom:10px;">Type <strong>any external broker or exchange</strong> (Equinix, LMAX, Interactive Brokers, OANDA, MT5).</p>
+              <label class="ent-label">External Broker Company Name (Type Any Company)</label>
+              <input type="text" id="apiBridgeProvider" list="dlBridgeProviders" class="ent-input-dark" placeholder="Type any external broker..." value="Equinix LD4 Prime STP Bridge" style="margin-bottom:8px;">
+              <label class="ent-label">Broker Endpoint / Server URL</label>
+              <input type="text" id="apiBridgeUrl" class="ent-input-dark mono-num" placeholder="fix://broker.company.com:8443" value="fix://ld4-ny4-bridge.stockerprime.com:8443" style="margin-bottom:8px;">
+              <label class="ent-label">Broker API Key / Session Token</label>
+              <input type="text" id="apiBridgeKey" class="ent-input-dark mono-num" placeholder="brk_live_..." value="fix_session_ld4_prime_verified" style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <label style="font-size:12px;font-weight:700;color:#0f172a;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                  <input type="checkbox" id="apiBridgeEnabled" checked> Active
+                </label>
+                <button type="button" class="preset-btn btn-test-api-conn" data-api-conn="LIQUIDITY_BRIDGE" data-provider-el="apiBridgeProvider" data-key-el="apiBridgeKey" data-badge-el="apiStatusBadgeBridge" style="font-weight:700;color:#2563eb;">Test Connection</button>
+              </div>
+            </div>
+
+            <!-- API Card 6: Email, SMS & Telegram Alerts API -->
+            <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:13.5px;color:#0f172a;">6. Email, SMS &amp; Admin Alerts API</strong>
+                <span class="ent-badge ent-badge-green" id="apiStatusBadgeNotif">CONNECTED</span>
+              </div>
+              <p style="font-size:11.5px;color:#64748b;margin-bottom:10px;">Type <strong>any email, SMS, WhatsApp, or Telegram provider</strong> to send user and admin alerts.</p>
+              <label class="ent-label">Messaging Company Name (Type Any Company)</label>
+              <input type="text" id="apiNotifProvider" list="dlNotifProviders" class="ent-input-dark" placeholder="Type any email/SMS/chat company..." value="SendGrid Email + Twilio SMS" style="margin-bottom:8px;">
+              <label class="ent-label">Custom Webhook / Server URL (Optional)</label>
+              <input type="text" id="apiNotifUrl" class="ent-input-dark mono-num" placeholder="https://api.sendgrid.com/v3" value="https://api.sendgrid.com/v3/mail/send" style="margin-bottom:8px;">
+              <label class="ent-label">API Key / Bot Token</label>
+              <input type="text" id="apiNotifKey" class="ent-input-dark mono-num" placeholder="SG.live_key_..." value="SG.stocker_notifications_live_verified" style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <label style="font-size:12px;font-weight:700;color:#0f172a;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                  <input type="checkbox" id="apiNotifEnabled" checked> Active
+                </label>
+                <button type="button" class="preset-btn btn-test-api-conn" data-api-conn="NOTIFICATIONS" data-provider-el="apiNotifProvider" data-key-el="apiNotifKey" data-badge-el="apiStatusBadgeNotif" style="font-weight:700;color:#2563eb;">Test Connection</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deposit Wallets, App Name & Staff Permissions -->
+        <div class="ent-grid-2" style="margin-bottom:16px;">
+          <div class="ent-card-dark">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:4px;">Your App Name, Contact Details &amp; Deposit Wallet Addresses</h3>
+            <p style="font-size:12px;color:#64748b;margin-bottom:12px;">Whatever wallet addresses and bank wire details you save here are shown automatically to users when they click <strong>Deposit</strong>.</p>
+            <form id="admSettingsForm" style="display:flex;flex-direction:column;gap:10px;">
+              <div class="ent-grid-2">
+                <div>
+                  <label class="ent-label">Company / App Name</label>
+                  <input type="text" id="setBrandName" class="ent-input-dark" required>
+                </div>
+                <div>
+                  <label class="ent-label">Short Badge / Tagline</label>
+                  <input type="text" id="setTagline" class="ent-input-dark" required>
+                </div>
+              </div>
+              <div class="ent-grid-2">
+                <div>
+                  <label class="ent-label">Customer Support Email</label>
+                  <input type="email" id="setSupportEmail" class="ent-input-dark" required>
+                </div>
+                <div>
+                  <label class="ent-label">Customer Support Phone</label>
+                  <input type="text" id="setSupportPhone" class="ent-input-dark" required>
+                </div>
+              </div>
+              <div class="ent-grid-2">
+                <div>
+                  <label class="ent-label">Your Bitcoin (BTC) Deposit Wallet Address</label>
+                  <input type="text" id="setBtcAddr" class="ent-input-dark mono-num" required>
+                </div>
+                <div>
+                  <label class="ent-label">Your USDT (TRC20 / ERC20) Deposit Wallet Address</label>
+                  <input type="text" id="setUsdtAddr" class="ent-input-dark mono-num" required>
+                </div>
+              </div>
+              <div>
+                <label class="ent-label">Your Bank Name &amp; SWIFT / Routing Details (For Wire Deposits)</label>
+                <input type="text" id="setBankWire" class="ent-input-dark" required>
+              </div>
+              <div>
+                <label class="ent-label">Top Banner Message Shown to Users</label>
+                <input type="text" id="setAnnouncement" class="ent-input-dark" required>
+              </div>
+              <button type="submit" class="ent-btn ent-btn-primary">Save App Name &amp; Deposit Wallets</button>
+            </form>
+          </div>
+
+          <div class="ent-card-dark">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:4px;">Team &amp; Staff Permissions</h3>
+            <p style="font-size:12px;color:#64748b;margin-bottom:10px;">Give a user helper/staff access or keep them as a normal Trader.</p>
+            <div class="ent-table-wrap" style="max-height:360px;overflow-y:auto;">
+              <table class="ent-table">
+                <thead>
+                  <tr><th>User</th><th>Current Access</th><th>Change Access To</th><th>Save</th></tr>
+                </thead>
+                <tbody id="admRbacBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="ent-grid-2">
+          <div class="ent-card-dark">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:4px;">External API &amp; Webhook Connection Log</h3>
+            <p style="font-size:11.5px;color:#64748b;margin-bottom:10px;">Every time you test an API connection or receive a payment notification, it appears here.</p>
+            <div class="ent-table-wrap" style="max-height:260px;overflow-y:auto;">
+              <table class="ent-table">
+                <thead>
+                  <tr><th>API Provider</th><th>Reference ID</th><th>Event</th><th>Verified</th><th>Status</th></tr>
+                </thead>
+                <tbody id="admWebhookBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="ent-card-dark">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:4px;">Admin Activity History Log</h3>
+            <p style="font-size:11.5px;color:#64748b;margin-bottom:10px;">Shows a simple history of recent admin actions.</p>
+            <div id="admAuditLogs" style="display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto;"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 1: FULL USER PROFILE & PORTAL SETTINGS
+       ========================================================================= -->
+  <div class="adm-modal-backdrop" id="userDetailModal">
+    <div class="adm-modal" style="max-width:960px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <span class="ent-badge ent-badge-blue" id="udTrackBadge">1. PERSONAL PORTAL</span>
+          <h3 style="font-size:17px;font-weight:800;margin-top:4px;" id="udTitle">User Profile &amp; Controls</h3>
+        </div>
+        <button type="button" class="preset-btn" id="btnCloseUserModal">Close</button>
+      </div>
+      <div id="udProfileSummary" style="margin-bottom:14px;"></div>
+
+      <div class="ent-card-dark" style="margin-bottom:14px;background:#f8fafc;">
+        <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#475569;margin-bottom:10px;">
+          Change User's Portal Type, Plan, Rating, Leverage, or Freeze Trading
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;">
+          <div>
+            <label class="ent-label">Which Portal User Sees</label>
+            <select id="udTrackSelect" class="ent-select-dark">
+              <option value="INDIVIDUAL">1. Personal Portal (Individual)</option>
+              <option value="JOINT">2. Joint Family Portal (2-Person)</option>
+              <option value="CORPORATE">3. Corporate Business Portal</option>
+              <option value="INSTITUTIONAL">4. Institutional Fund Portal</option>
+            </select>
+          </div>
+          <div>
+            <label class="ent-label">Membership Plan</label>
+            <select id="udTierSelect" class="ent-select-dark">
+              <option value="Core Retail">Core Retail ($0/mo • Personal)</option>
+              <option value="Pro Trader">Pro Trader ($49/mo • Personal)</option>
+              <option value="Private VIP">Private VIP ($199/mo • Personal)</option>
+              <option value="Joint Core">Joint Core ($29/mo • Joint)</option>
+              <option value="Joint Wealth">Joint Wealth ($149/mo • Joint)</option>
+              <option value="Corporate Treasury">Corporate Treasury ($299/mo • Corporate)</option>
+              <option value="Corporate Hedging">Corporate Hedging ($599/mo • Corporate)</option>
+              <option value="Institutional Prime">Institutional Prime ($950/mo • Institutional)</option>
+              <option value="Prime Clearing">Prime Clearing ($2,500/mo • Institutional)</option>
+            </select>
+          </div>
+          <div>
+            <label class="ent-label">Account Rating</label>
+            <select id="udGradeSelect" class="ent-select-dark">
+              <option value="AAA">Grade AAA (Top)</option>
+              <option value="AA+">Grade AA+</option>
+              <option value="AA">Grade AA</option>
+              <option value="A">Grade A</option>
+              <option value="BBB">Grade BBB</option>
+              <option value="BB">Grade BB</option>
+            </select>
+          </div>
+          <div>
+            <label class="ent-label">Max Leverage (1:X)</label>
+            <input type="number" id="udLevInput" class="ent-input-dark mono-num" min="1" max="500" style="width:95px;">
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;padding-bottom:8px;">
+            <input type="checkbox" id="udFrozenChk">
+            <label for="udFrozenChk" style="font-size:12px;font-weight:700;color:#dc2626;cursor:pointer;">Freeze User Trading</label>
+          </div>
+          <button type="button" class="ent-btn ent-btn-primary" id="btnSaveUserTier" style="padding:9px 16px;">Save User Settings</button>
+        </div>
+      </div>
+
+      <div class="ent-grid-2">
+        <div>
+          <h4 style="font-size:13px;font-weight:700;margin-bottom:6px;">User's Recent Trades</h4>
+          <div id="udOrdersBox" style="max-height:180px;overflow-y:auto;font-size:12px;"></div>
+        </div>
+        <div>
+          <h4 style="font-size:13px;font-weight:700;margin-bottom:6px;">User's Recent Money History</h4>
+          <div id="udLedgerBox" style="max-height:180px;overflow-y:auto;font-size:12px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ID DOCUMENT VIEWER -->
+  <div class="adm-modal-backdrop" id="kycPreviewModal">
+    <div class="adm-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <h3 style="font-size:15px;font-weight:700;" id="kycModalTitle">Uploaded ID Document</h3>
+          <div style="font-size:11.5px;color:#64748b;" id="kycModalMeta"></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <a id="kycModalDownload" class="preset-btn" href="/api/v1/system/health" download>Download File</a>
+          <button type="button" class="preset-btn" id="btnCloseKycModal">Close</button>
+        </div>
+      </div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;text-align:center;">
+        <img id="kycModalImg" alt="KYC Preview" style="max-width:100%;max-height:520px;display:none;margin:0 auto;border-radius:8px;">
+        <iframe id="kycModalFrame" title="KYC PDF Preview" style="width:100%;height:520px;border:none;display:none;"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: REJECT WITHDRAWAL & REFUND USER -->
+  <div class="adm-modal-backdrop" id="payoutRejectModal">
+    <div class="adm-modal" style="max-width:480px;">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">Reject Withdrawal &amp; Return Money to User</h3>
+      <p style="font-size:12px;color:#64748b;margin-bottom:12px;" id="rejPayTitle"></p>
+      <label class="ent-label">Reason Shown to User</label>
+      <textarea id="rejPayNote" class="ent-textarea-dark" rows="3" placeholder="Incorrect bank details / please verify wallet address..."></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+        <button type="button" class="preset-btn" id="btnCancelRejPay">Cancel</button>
+        <button type="button" class="ent-btn ent-btn-primary" id="btnConfirmRejPay" style="background:var(--danger);">Reject &amp; Refund User</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 4: WATCH ALL 4 USER PORTALS ACTIVITY
+       ========================================================================= -->
+  <div class="adm-modal-backdrop" id="admTrackSupervisionModal">
+    <div class="adm-modal" style="max-width:1040px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <span class="ent-badge ent-badge-blue">LIVE USER ACTIVITY ACROSS ALL 4 PORTALS</span>
+          <h3 style="font-size:17px;font-weight:800;margin-top:4px;">What Users Are Doing in Each Portal</h3>
+        </div>
+        <button type="button" class="preset-btn" data-adm-close-modal="admTrackSupervisionModal">Close &times;</button>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <button type="button" class="preset-btn adm-trk-tab active" data-trk-tab="DCA">1. Personal Auto-Savings Plans</button>
+        <button type="button" class="preset-btn adm-trk-tab" data-trk-tab="COSIGN">2. Joint 2-Person Approvals</button>
+        <button type="button" class="preset-btn adm-trk-tab" data-trk-tab="INVOICES">3. Corporate Invoices</button>
+        <button type="button" class="preset-btn adm-trk-tab" data-trk-tab="ALGOS">4. Institutional Automated Orders</button>
+      </div>
+
+      <div id="admTrackSupervisionBody" style="max-height:440px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 5: SEND TRADE TO EXTERNAL BROKER (HEDGING)
+       ========================================================================= -->
+  <div class="adm-modal-backdrop" id="admDealingBookModal">
+    <div class="adm-modal" style="max-width:920px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <span class="ent-badge ent-badge-green">EXTERNAL BROKER CONNECTION</span>
+          <h3 style="font-size:17px;font-weight:800;margin-top:4px;">Send User Trade Volume to External Broker (Hedging)</h3>
+        </div>
+        <button type="button" class="preset-btn" data-adm-close-modal="admDealingBookModal">Close &times;</button>
+      </div>
+
+      <div style="height:175px;background:#0f172a;border-radius:12px;padding:10px;margin-bottom:14px;">
+        <canvas id="admHouseExposureCanvas" style="width:100%;height:100%;display:block;"></canvas>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.2fr 1.2fr 1fr auto;gap:10px;align-items:end;background:#f8fafc;padding:14px;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:14px;">
+        <div>
+          <label class="ent-label">Choose Market</label>
+          <select id="admHedgeSymbolSel" class="ent-select-dark">
+            <option value="EUR/USD">EUR/USD</option>
+            <option value="NVDA/USD">NVDA/USD</option>
+            <option value="AAPL/USD">AAPL/USD</option>
+            <option value="XAU/USD">XAU/USD</option>
+            <option value="BTC/USD">BTC/USD</option>
+            <option value="SPY/USD">SPY/USD</option>
+          </select>
+        </div>
+        <div>
+          <label class="ent-label">Choose External Broker</label>
+          <select id="admHedgeVenueSel" class="ent-select-dark">
+            <option value="EQUINIX_LD4_STP">Equinix LD4 Prime Broker</option>
+            <option value="LMAX_GLOBAL_INSTITUTIONAL">LMAX Global Exchange</option>
+            <option value="JPM_FX_PRIME_NY4">JPMorgan NY4 Prime Broker</option>
+            <option value="XETRA_DARK_CROSS">XETRA Direct Exchange</option>
+          </select>
+        </div>
+        <div>
+          <label class="ent-label">% of Trade to Send</label>
+          <input type="number" id="admHedgeRatioIn" class="ent-input-dark mono-num" value="100" min="10" max="100" step="10">
+        </div>
+        <button type="button" id="btnExecHouseStpHedge" class="ent-btn ent-btn-primary">Send to External Broker</button>
+      </div>
+
+      <div id="admHedgeReceiptsBox" style="display:grid;gap:8px;max-height:220px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 6: TEST MARKET CRASH SAFETY
+       ========================================================================= -->
+  <div class="adm-modal-backdrop" id="admStressCallModal">
+    <div class="adm-modal" style="max-width:940px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <span class="ent-badge ent-badge-amber">SAFETY CHECK</span>
+          <h3 style="font-size:17px;font-weight:800;margin-top:4px;">Test How User Accounts Handle a Sudden Market Drop or Jump</h3>
+        </div>
+        <button type="button" class="preset-btn" data-adm-close-modal="admStressCallModal">Close &times;</button>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#f8fafc;padding:12px 14px;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:14px;">
+        <span style="font-size:12.5px;font-weight:700;">Click a Market Scenario to Test:</span>
+        <button type="button" class="preset-btn adm-shock-btn" data-shock="-5">Market Drops -5%</button>
+        <button type="button" class="preset-btn adm-shock-btn" data-shock="-10">Market Drops -10%</button>
+        <button type="button" class="preset-btn adm-shock-btn" data-shock="-20" style="color:#dc2626;">Big Crash -20%</button>
+        <button type="button" class="preset-btn adm-shock-btn" data-shock="10" style="color:#059669;">Market Jumps +10%</button>
+      </div>
+
+      <div id="admStressTestSummary" style="margin-bottom:12px;font-size:13px;"></div>
+      <div class="ent-table-wrap" style="max-height:320px;overflow-y:auto;">
+        <table class="ent-table">
+          <thead>
+            <tr><th>User &amp; Account #</th><th>Portal</th><th>Cash Balance</th><th>Money in Trades</th><th>Profit/Loss in Test</th><th>Remaining Balance</th><th>Safety %</th><th>Status</th></tr>
+          </thead>
+          <tbody id="admStressTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 7: RECEIPT VIEWER
+       ========================================================================= -->
+  <div class="adm-modal-backdrop" id="admGlJournalInspectorModal">
+    <div class="adm-modal" style="max-width:740px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <span class="ent-badge ent-badge-green">VERIFIED TRANSACTION RECEIPT</span>
+          <h3 style="font-size:17px;font-weight:800;margin-top:4px;" id="admGlVoucherTitle">Transaction Proof</h3>
+        </div>
+        <button type="button" class="preset-btn" data-adm-close-modal="admGlJournalInspectorModal">Close &times;</button>
+      </div>
+      <pre id="admGlVoucherPre" class="mono-num" style="background:#0f172a;color:#f8fafc;padding:16px;border-radius:10px;font-size:12px;line-height:1.65;overflow-x:auto;"></pre>
+    </div>
+  </div>
+
+  <script src="/js/core-sdk.js"></script>
+  <script src="/js/admin-app.js"></script>
+</body>
+</html>

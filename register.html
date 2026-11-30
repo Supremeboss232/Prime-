@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Your Account — Pick Your Portal | Prime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <style>
+    .auth-alert { padding: 11px 14px; border-radius: 12px; font-size: 13px; margin-bottom: 16px; display: none; font-weight: 600; }
+    .auth-alert.err { display: block; background: rgba(244,63,94,0.16); border: 1px solid rgba(244,63,94,0.45); color: #fecaca; }
+    .auth-alert.ok { display: block; background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.45); color: #a7f3d0; }
+  </style>
+</head>
+<body class="lovable-auth-body">
+
+  <!-- Minimal Top Bar -->
+  <header class="lov-topbar">
+    <a href="/" class="ent-brand">
+      <div class="ent-brand-mark" data-company-badge>SP</div>
+      <div class="ent-brand-text">
+        <span class="ent-brand-title" data-company-name>Prime</span>
+        <span class="ent-brand-sub">Fast 60-Second Account Setup</span>
+      </div>
+    </a>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="lov-pill-btn violet" data-lov-open="regComparePortalsModal">Compare 4 Portals</button>
+      <a href="/login" class="lov-pill-btn">Sign In &rarr;</a>
+    </div>
+  </header>
+
+  <!-- Centered Compact Lovable Register Stage -->
+  <main class="lov-stage-wrap">
+    <div class="lov-card lov-card-wide">
+      <span class="lov-kicker"><span class="ent-status-dot"></span> Step 1: Pick Your Account Type</span>
+      <h1 class="lov-title">Open Your Account</h1>
+      <p id="regTrackSubtitle" class="lov-sub">1. Personal Account — Buy stocks, currencies &amp; gold with automatic savings plans.</p>
+
+      <div id="regAlert" class="auth-alert"></div>
+
+      <!-- 4-Portal Interactive Tiles (Compact 2x2 Grid) -->
+      <div class="lov-track-grid" id="regTrackCards">
+        <button type="button" class="lov-track-tile track-card-btn active" data-track="INDIVIDUAL">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+            <strong>1. Personal Account</strong>
+            <span class="ent-badge ent-badge-green" style="font-size:9.5px;">MOST POPULAR</span>
+          </div>
+          <span>For one person buying stocks, crypto, FX &amp; building savings.</span>
+        </button>
+
+        <button type="button" class="lov-track-tile track-card-btn" data-track="JOINT">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+            <strong>2. Joint Family Account</strong>
+            <span class="ent-badge ent-badge-blue" style="font-size:9.5px;">2 OWNERS</span>
+          </div>
+          <span>Shared 50/50 account for couples, partners, or family members.</span>
+        </button>
+
+        <button type="button" class="lov-track-tile track-card-btn" data-track="CORPORATE">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+            <strong>3. Corporate Business</strong>
+            <span class="ent-badge ent-badge-amber" style="font-size:9.5px;">COMPANY</span>
+          </div>
+          <span>For businesses paying foreign invoices &amp; holding company cash.</span>
+        </button>
+
+        <button type="button" class="lov-track-tile track-card-btn" data-track="INSTITUTIONAL">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+            <strong>4. Institutional Fund</strong>
+            <span class="ent-badge ent-badge-blue" style="font-size:9.5px;">PRIME / VIP</span>
+          </div>
+          <span>For investment funds, high-volume traders &amp; trading bots.</span>
+        </button>
+      </div>
+
+      <!-- Overlapping Modal Launchers for Extra Details (So the main card stays super clean!) -->
+      <div class="lov-pill-bar">
+        <button type="button" class="lov-pill-btn emerald" id="btnOpenRegTrackDetailsModal" data-lov-open="regTrackDetailsModal">
+          Plan, Phone &amp; Country Settings (<span id="regSummaryBadgeText">Personal Basic • US</span>) &#9881;
+        </button>
+        <button type="button" class="lov-pill-btn violet" id="btnOpenRegPartnerModal" data-lov-open="regPartnerModal" style="display:none;">
+          + Add Partner / Company Details
+        </button>
+      </div>
+
+      <!-- Ultra-Clean 3-Field Core Registration Form -->
+      <form id="registerForm" style="display:grid;gap:12px;">
+        <input type="hidden" id="regEntity" name="entity_type" value="INDIVIDUAL">
+
+        <div>
+          <label for="regName" id="regNameLabel" style="display:block;font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:5px;">Your Full Legal Name</label>
+          <input id="regName" name="full_name" type="text" required class="ent-input-dark" placeholder="e.g. Alex Morgan" style="border-radius:12px;padding:12px 14px;">
+        </div>
+
+        <div class="ent-grid-2" style="gap:12px;">
+          <div>
+            <label for="regEmail" style="display:block;font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:5px;">Email Address</label>
+            <input id="regEmail" name="email" type="email" required class="ent-input-dark" placeholder="you@email.com" style="border-radius:12px;padding:12px 14px;">
+          </div>
+          <div>
+            <label for="regPassword" style="display:block;font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:5px;">Create Password (8+ chars)</label>
+            <input id="regPassword" name="password" type="password" required minlength="8" class="ent-input-dark" placeholder="Upper, lower &amp; number" style="border-radius:12px;padding:12px 14px;">
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             OVERLAPPING MODAL A (INSIDE FORM): PLAN, COUNTRY, PHONE & REFERRAL
+             =================================================================== -->
+        <div class="lov-modal-backdrop" id="regTrackDetailsModal">
+          <div class="lov-modal-window">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div>
+                <span class="lov-kicker" style="margin-bottom:4px;">CUSTOMIZE MEMBERSHIP &amp; REGION</span>
+                <h3 style="margin:0;font-size:18px;font-weight:800;">Membership Plan, Country &amp; Phone</h3>
+              </div>
+              <button type="button" class="lov-pill-btn" data-lov-close="regTrackDetailsModal">Done &check;</button>
+            </div>
+
+            <div style="display:grid;gap:12px;">
+              <div>
+                <label for="regTier" id="regTierLabel" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:5px;">Membership Plan</label>
+                <select id="regTier" name="account_tier" class="ent-input-dark ent-select" style="border-radius:12px;">
+                  <option value="Personal Basic">Personal Basic ($0/mo • 10:1)</option>
+                  <option value="Personal Plus">Personal Plus ($29/mo • 20:1)</option>
+                  <option value="Personal Pro Trader">Personal Pro Trader ($99/mo • 30:1)</option>
+                </select>
+              </div>
+              <div class="ent-grid-2" style="gap:10px;">
+                <div>
+                  <label for="regCountry" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:5px;">Country</label>
+                  <input id="regCountry" name="country" type="text" required value="United States" class="ent-input-dark" style="border-radius:12px;">
+                </div>
+                <div>
+                  <label for="regPhone" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:5px;">Phone Number (Optional)</label>
+                  <input id="regPhone" name="phone" type="text" class="ent-input-dark" placeholder="+1 000 000 0000" style="border-radius:12px;">
+                </div>
+              </div>
+              <div>
+                <label for="regRef" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:5px;">Referral / Invite Code (Optional)</label>
+                <input id="regRef" name="referral_code" type="text" class="ent-input-dark mono-num" placeholder="Optional invite code" style="border-radius:12px;">
+              </div>
+            </div>
+
+            <div style="margin-top:16px;display:flex;justify-content:flex-end;">
+              <button type="button" class="ent-btn ent-btn-primary" data-lov-close="regTrackDetailsModal" style="padding:10px 18px;border-radius:12px;">Save Plan &amp; Return &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             OVERLAPPING MODAL B (INSIDE FORM, LAYER 2): JOINT PARTNER OR COMPANY
+             =================================================================== -->
+        <div class="lov-modal-backdrop lov-layer-2" id="regPartnerModal">
+          <div class="lov-modal-window">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div>
+                <span class="lov-kicker" style="margin-bottom:4px;">PORTAL-SPECIFIC DETAILS</span>
+                <h3 style="margin:0;font-size:18px;font-weight:800;" id="regPartnerModalTitle">Joint Partner or Company Details</h3>
+              </div>
+              <button type="button" class="lov-pill-btn" data-lov-close="regPartnerModal">Done &check;</button>
+            </div>
+
+            <!-- Dynamic Joint Co-Applicant Fields -->
+            <div id="regJointFields" style="display:none;gap:12px;">
+              <div>
+                <label for="regCoName" style="display:block;font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">Second Owner / Partner's Full Legal Name</label>
+                <input id="regCoName" name="co_applicant_name" type="text" class="ent-input-dark" placeholder="Spouse or Co-Owner Full Name" style="border-radius:12px;">
+              </div>
+              <div>
+                <label for="regCoEmail" style="display:block;font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">Second Owner / Partner's Email</label>
+                <input id="regCoEmail" name="co_applicant_email" type="email" class="ent-input-dark" placeholder="partner@email.com" style="border-radius:12px;">
+              </div>
+            </div>
+
+            <!-- Dynamic Corporate / Institutional Fields -->
+            <div id="regCorpFields" style="display:none;gap:12px;">
+              <div>
+                <label for="regCompanyName" id="regCompanyLabel" style="display:block;font-size:12px;font-weight:700;color:#34d399;margin-bottom:4px;">Company or Fund Legal Name</label>
+                <input id="regCompanyName" name="company_name" type="text" class="ent-input-dark" placeholder="e.g. Apex Global Holdings LLC" style="border-radius:12px;">
+              </div>
+              <div>
+                <label for="regRegNum" id="regRegNumLabel" style="display:block;font-size:12px;font-weight:700;color:#34d399;margin-bottom:4px;">Company Registration # or Tax ID</label>
+                <input id="regRegNum" name="registration_number" type="text" class="ent-input-dark mono-num" placeholder="e.g. LLC-902819 or LEI" style="border-radius:12px;">
+              </div>
+            </div>
+
+            <div style="margin-top:16px;display:flex;justify-content:flex-end;">
+              <button type="button" class="ent-btn ent-btn-primary" data-lov-close="regPartnerModal" style="padding:10px 18px;border-radius:12px;">Save Details &amp; Return &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="regSubmitBtn" class="ent-btn ent-btn-primary" style="width:100%;padding:13px;border-radius:14px;font-size:14px;font-weight:800;margin-top:4px;">Create My Personal Account &rarr;</button>
+      </form>
+
+      <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(148,163,184,0.18);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#94a3b8;flex-wrap:wrap;gap:8px;">
+        <span>Already have an account?</span>
+        <a href="/login" style="color:#34d399;font-weight:800;text-decoration:none;">Sign In Here &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       OVERLAPPING MODAL C (LAYER 2): COMPARE ALL 4 PORTALS SIDE-BY-SIDE
+       ========================================================================= -->
+  <div class="lov-modal-backdrop lov-layer-2" id="regComparePortalsModal">
+    <div class="lov-modal-window" style="max-width:580px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <span class="lov-kicker" style="margin-bottom:4px;">WHICH PORTAL IS RIGHT FOR YOU?</span>
+          <h3 style="margin:0;font-size:18px;font-weight:800;">Compare the 4 Account Types</h3>
+        </div>
+        <button type="button" class="lov-pill-btn" data-lov-close="regComparePortalsModal">Close &times;</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;">
+        <div style="padding:12px;border-radius:14px;background:rgba(15,23,42,0.85);border:1px solid rgba(16,185,129,0.35);">
+          <strong style="color:#34d399;font-size:13.5px;display:block;margin-bottom:4px;">1. Personal Account</strong>
+          <p style="margin:0;color:#cbd5e1;line-height:1.45;">Best for individuals. Includes 27 stocks &amp; ETFs, recurring auto-save plans, dividend calendar, and $0/mo basic plan.</p>
+        </div>
+        <div style="padding:12px;border-radius:14px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.35);">
+          <strong style="color:#38bdf8;font-size:13.5px;display:block;margin-bottom:4px;">2. Joint Family Account</strong>
+          <p style="margin:0;color:#cbd5e1;line-height:1.45;">Best for couples &amp; families. 50/50 shared ownership with 2-person approval safety on large withdrawals.</p>
+        </div>
+        <div style="padding:12px;border-radius:14px;background:rgba(15,23,42,0.85);border:1px solid rgba(245,158,11,0.35);">
+          <strong style="color:#fbbf24;font-size:13.5px;display:block;margin-bottom:4px;">3. Corporate Business</strong>
+          <p style="margin:0;color:#cbd5e1;line-height:1.45;">Best for companies. Pay foreign supplier invoices, lock exchange rates, and create department sub-accounts.</p>
+        </div>
+        <div style="padding:12px;border-radius:14px;background:rgba(15,23,42,0.85);border:1px solid rgba(167,139,250,0.35);">
+          <strong style="color:#c4b5fd;font-size:13.5px;display:block;margin-bottom:4px;">4. Institutional Fund</strong>
+          <p style="margin:0;color:#cbd5e1;line-height:1.45;">Best for funds &amp; pro desks. Multi-chart execution terminal, automated TWAP/VWAP orders, and trading APIs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/core-sdk.js"></script>
+  <script src="/js/enterprise-ui.js"></script>
+  <script src="/js/auth-pages.js"></script>
+</body>
+</html>

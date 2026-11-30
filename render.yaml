@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: prime-institutional-broker-engine
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/v1/system/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SUPABASE_URL
+        value: https://vzklbpudzszvzqdltmnv.supabase.co
+      - key: CourierSUPABASE_URL
+        value: https://vzklbpudzszvzqdltmnv.supabase.co
+      - key: POSTGRES_HOST
+        value: db.vzklbpudzszvzqdltmnv.supabase.co
+      - key: POSTGRES_DATABASE
+        value: postgres
+      - key: POSTGRES_USER
+        value: postgres
+      - key: POSTGRES_PASSWORD
+        sync: false
+      - key: POSTGRES_URL
+        sync: false
+      - key: POSTGRES_URL_NON_POOLING
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: PII_ENCRYPTION_KEY
+        sync: false
+      - key: WEBHOOK_KYC_SECRET
+        sync: false
+      - key: WEBHOOK_TREASURY_SECRET
+        sync: false
+      - key: WEBHOOK_CUSTODY_SECRET
+        sync: false

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Financial Calculators &amp; Yield Simulators — Prime</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+        <link href="/lib/animate/animate.min.css" rel="stylesheet">
+        <link href="/lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+        <link href="/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+        <link href="/css/enterprise.css" rel="stylesheet">
+        <link href="/css/bootstrap.min.css" rel="stylesheet">
+        <link href="/css/style.css" rel="stylesheet">
+    </head>
+
+    <body>
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status"><span class="sr-only">Loading...</span></div>
+        </div>
+
+        <div id="tfx-live-ticker-tape" class="tfx-ticker-tape">
+            <span class="text-primary fw-bold"><span class="tfx-pulse-dot me-2"></span>Connecting to Live Global Forex &amp; Crypto Liquidity Stream...</span>
+        </div>
+
+        <div class="container-fluid topbar bg-light px-5 d-none d-lg-block">
+            <div class="row gx-0 align-items-center">
+                <div class="col-lg-8 text-center text-lg-start mb-2 mb-lg-0">
+                    <div class="d-flex flex-wrap">
+                        <a href="/contact" class="text-muted small me-4"><i class="fas fa-map-marker-alt text-primary me-2"></i><span data-company-address>Global Institutional Financial Desk</span></a>
+                        <a href="/contact" class="text-muted small me-4"><i class="fas fa-phone-alt text-primary me-2"></i><span data-company-phone>+1 (312) 981-0499</span></a>
+                        <a href="/contact" class="text-muted small me-0"><i class="fas fa-envelope text-primary me-2"></i><span data-company-email>operations@prime.global</span></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <div class="d-inline-flex align-items-center" style="height: 45px;">
+                        <a href="/register"><small class="me-3 text-dark fw-bold"><i class="fa fa-user-plus text-primary me-2"></i>Register</small></a>
+                        <a href="/login"><small class="me-3 text-dark fw-bold"><i class="fa fa-sign-in-alt text-primary me-2"></i>Login</small></a>
+                        <a href="/dashboard"><small class="text-dark fw-bold tfx-topbar-user-label"><i class="fa fa-home text-primary me-2"></i>My Dashboard</small></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid position-relative p-0">
+                        <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
+                <a href="/" class="navbar-brand p-0">
+                    <h1 class="text-primary"><i class="fas fa-search-dollar me-3"></i><span data-company-name>Prime</span></h1>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto py-0">
+                        <a href="/" class="nav-item nav-link">Home</a>
+                        <a href="/markets" class="nav-item nav-link">Markets</a>
+                        <a href="/platforms" class="nav-item nav-link">Platforms</a>
+                        <a href="/accounts" class="nav-item nav-link">Accounts &amp; Vaults</a>
+                        <a href="/tools" class="nav-item nav-link active">Tools</a>
+                        <a href="/research" class="nav-item nav-link">Research</a>
+                        <a href="/about" class="nav-item nav-link">About</a>
+                        <a href="/contact" class="nav-item nav-link">Contact</a>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 my-3 my-lg-0 flex-shrink-0">
+                        <a href="/login" class="btn btn-light rounded-pill py-2 px-4">Client Portal</a>
+                        <a href="/register" class="btn btn-primary rounded-pill py-2 px-4">Open Account</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container-fluid bg-breadcrumb">
+                <div class="container text-center py-5" style="max-width: 900px;">
+                    <h4 class="text-white display-4 mb-4 wow fadeInDown" data-wow-delay="0.1s">Margin, Pip Value &amp; Savings Calculators</h4>
+                    <ol class="breadcrumb d-flex justify-content-center mb-0 wow fadeInDown" data-wow-delay="0.3s">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/platforms">Pages</a></li>
+                        <li class="breadcrumb-item active text-primary">Calculators</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid py-5">
+            <div class="container py-5">
+                <div class="row g-5">
+                    <div class="col-lg-6">
+                        <div class="bg-light p-5 rounded h-100">
+                            <h4 class="text-primary">ECN Trade Sizing</h4>
+                            <h3 class="mb-3">Margin &amp; Pip Value Calculator</h3>
+                            <p class="text-muted mb-4">Select an instrument, trade size in lots, and account leverage to calculate required margin and pip value.</p>
+                            <div class="mb-3">
+                                <label for="calcInstrument" class="form-label fw-bold">Trading Instrument</label>
+                                <select class="form-select" id="calcInstrument">
+                                    <option value="EUR/USD">EUR/USD — Euro / US Dollar</option>
+                                    <option value="GBP/USD">GBP/USD — British Pound / US Dollar</option>
+                                    <option value="USD/JPY">USD/JPY — US Dollar / Japanese Yen</option>
+                                    <option value="XAU/USD">XAU/USD — Spot Gold ($/oz)</option>
+                                    <option value="BTC/USD">BTC/USD — Bitcoin / USD</option>
+                                    <option value="NVDA/USD">NVDA/USD — NVIDIA Corp Equity</option>
+                                </select>
+                            </div>
+                            <div class="row g-3 mb-4">
+                                <div class="col-6">
+                                    <label for="calcLots" class="form-label fw-bold">Trade Size (Lots)</label>
+                                    <input type="number" class="form-control" id="calcLots" value="1.00" min="0.01" step="0.01">
+                                </div>
+                                <div class="col-6">
+                                    <label for="calcLeverage" class="form-label fw-bold">Account Leverage</label>
+                                    <select class="form-select" id="calcLeverage">
+                                        <option value="500">1:500 (Prime)</option>
+                                        <option value="200">1:200 (Pro)</option>
+                                        <option value="100" selected>1:100 (Standard)</option>
+                                        <option value="50">1:50 (Conservative)</option>
+                                        <option value="20">1:20 (Crypto)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-4">
+                                    <div class="p-3 bg-white rounded border">
+                                        <div class="small text-muted">Notional Value</div>
+                                        <div id="calcOutNotional" class="fw-bold fs-6 mt-1">$108,450.00</div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-3 bg-white rounded border">
+                                        <div class="small text-muted">Required Margin</div>
+                                        <div id="calcOutMargin" class="fw-bold fs-6 text-primary mt-1">$1,084.50</div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-3 bg-white rounded border">
+                                        <div class="small text-muted">Pip Value</div>
+                                        <div id="calcOutPip" class="fw-bold fs-6 mt-1">$10.00</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="bg-light p-5 rounded h-100">
+                            <h4 class="text-primary">Fixed-Term Savings</h4>
+                            <h3 class="mb-3">Savings Plan ROI Simulator</h3>
+                            <p class="text-muted mb-4">Estimate guaranteed daily yield accruals and maturity payouts across our fixed-term savings plans.</p>
+                            <div class="mb-3">
+                                <label for="calcVaultPlan" class="form-label fw-bold">Savings Plan Tier</label>
+                                <select class="form-select" id="calcVaultPlan">
+                                    <option value="0.0035|30">Starter Fixed Income (0.35% Daily &bull; 30 Days)</option>
+                                    <option value="0.0065|60" selected>Balanced Multi-Asset (0.65% Daily &bull; 60 Days)</option>
+                                    <option value="0.0095|90">Prime Sovereign Treasury (0.95% Daily &bull; 90 Days)</option>
+                                    <option value="0.0125|180">Institutional Alpha Mandate (1.25% Daily &bull; 180 Days)</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label for="calcVaultAmount" class="form-label fw-bold">Principal Allocation (USD)</label>
+                                <input type="number" class="form-control" id="calcVaultAmount" value="25000" min="500" step="500">
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-4">
+                                    <div class="p-3 bg-white rounded border">
+                                        <div class="small text-muted">Daily Payout</div>
+                                        <div id="calcVaultDaily" class="fw-bold fs-6 text-primary mt-1">+$162.50 / day</div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-3 bg-white rounded border">
+                                        <div class="small text-muted">Net Term Yield</div>
+                                        <div id="calcVaultProfit" class="fw-bold fs-6 text-primary mt-1">+$9,750.00</div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-3 bg-white rounded border">
+                                        <div class="small text-muted">Total Maturity</div>
+                                        <div id="calcVaultTotal" class="fw-bold fs-6 mt-1">$34,750.00</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+                <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
+            <div class="container py-5 border-start-0 border-end-0" style="border: 1px solid; border-color: rgb(255, 255, 255, 0.08);">
+                <div class="row g-5">
+                    <div class="col-md-6 col-lg-6 col-xl-4">
+                        <div class="footer-item">
+                            <a href="/" class="p-0">
+                                <h4 class="text-white"><i class="fas fa-search-dollar me-3"></i><span data-company-name>Prime</span></h4>
+                            </a>
+                            <p class="text-primary fw-bold mb-2" data-company-legal>Prime Markets LLC</p>
+                            <p class="mb-4" data-company-tagline>Institutional Prime Brokerage, Digital Asset Custody &amp; Structured Wealth Administration.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-2">
+                        <div class="footer-item">
+                            <h4 class="text-white mb-4">Trading</h4>
+                            <a href="/markets"><i class="fas fa-angle-right me-2"></i> Markets</a>
+                            <a href="/platforms"><i class="fas fa-angle-right me-2"></i> Platforms</a>
+                            <a href="/tools"><i class="fas fa-angle-right me-2"></i> Tools</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-3">
+                        <div class="footer-item">
+                            <h4 class="text-white mb-4">Onboarding</h4>
+                            <a href="/accounts"><i class="fas fa-angle-right me-2"></i> Account Tiers</a>
+                            <a href="/onboarding"><i class="fas fa-angle-right me-2"></i> KYC Intake</a>
+                            <a href="/dashboard"><i class="fas fa-angle-right me-2"></i> Terminal</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-3">
+                        <div class="footer-item">
+                            <h4 class="text-white mb-4">Governance</h4>
+                            <a href="/about"><i class="fas fa-angle-right me-2"></i> About Us</a>
+                            <a href="/legal"><i class="fas fa-angle-right me-2"></i> Risk Disclosures</a>
+                            <a href="/contact"><i class="fas fa-angle-right me-2"></i> Contact Desk</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+            </div>
+        </div>
+
+        <div class="container-fluid copyright py-4">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-md-6 text-center text-md-start mb-md-0">
+                        <span class="text-body"><a href="/" class="border-bottom text-white"><i class="fas fa-copyright text-light me-2"></i><span data-company-name>Prime</span></a>, All rights reserved.</span>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end text-body">
+                        <span data-company-license>Tier-1 Segregated Institutional Custody</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="/" class="btn btn-primary btn-lg-square rounded-circle back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/lib/wow/wow.min.js"></script>
+        <script src="/lib/easing/easing.min.js"></script>
+        <script src="/lib/waypoints/waypoints.min.js"></script>
+        <script src="/lib/counterup/counterup.min.js"></script>
+        <script src="/lib/lightbox/js/lightbox.min.js"></script>
+        <script src="/lib/owlcarousel/owl.carousel.min.js"></script>
+        <script src="/js/main.js"></script>
+        <script src="/js/core-sdk.js"></script>
+        <script src="/js/enterprise-ui.js"></script>
+    </body>
+</html>
